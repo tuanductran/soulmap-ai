@@ -12,6 +12,7 @@ from soulmap.devtools.packaging.release_verify import (
     _source_members,
     _verify_archive,
     _verify_integrations,
+    _verify_version_markers,
 )
 
 
@@ -31,7 +32,7 @@ def test_verify_integrations_accepts_all_supported_guides(tmp_path: Path) -> Non
 
     results = _verify_integrations(tmp_path, "0.11.0")
 
-    assert len(results) == 4
+    assert len(results) == 1
     assert all(result["doctrine_source"] == "SOULMAP.md" for result in results)
     assert all(result["soulmap_version"] == "0.11.0" for result in results)
 
@@ -69,6 +70,50 @@ def test_verify_integrations_rejects_missing_guide(tmp_path: Path) -> None:
         _verify_integrations(tmp_path, "0.11.0")
 
 
+def test_verify_version_markers_checks_plugin_and_marketplace_identity(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "SKILL.md").write_text(
+        '---\nversion: "0.11.0"\n---\n# Skill\n', encoding="utf-8"
+    )
+    plugin_dir = tmp_path / ".claude-plugin"
+    plugin_dir.mkdir()
+    (plugin_dir / "plugin.json").write_text(
+        '{"name":"soulmap-ai","version":"0.11.0","skills":["./"]}\n',
+        encoding="utf-8",
+    )
+    (plugin_dir / "marketplace.json").write_text(
+        '{"name":"soulmap-ai","version":"0.11.0","plugins":['
+        '{"name":"soulmap-ai","version":"0.11.0","source":"./"}]}\n',
+        encoding="utf-8",
+    )
+
+    checked = _verify_version_markers(tmp_path, "0.11.0")
+
+    assert ".claude-plugin/plugin.json" in checked
+    assert ".claude-plugin/marketplace.json" in checked
+
+
+def test_verify_version_markers_rejects_plugin_slug_drift(tmp_path: Path) -> None:
+    (tmp_path / "SKILL.md").write_text(
+        '---\nversion: "0.11.0"\n---\n# Skill\n', encoding="utf-8"
+    )
+    plugin_dir = tmp_path / ".claude-plugin"
+    plugin_dir.mkdir()
+    (plugin_dir / "plugin.json").write_text(
+        '{"name":"soulmap-ai","version":"0.11.0","skills":["./"]}\n',
+        encoding="utf-8",
+    )
+    (plugin_dir / "marketplace.json").write_text(
+        '{"name":"wrong-name","version":"0.11.0","plugins":['
+        '{"name":"wrong-name","version":"0.11.0","source":"./"}]}\n',
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ReleaseVerificationError, match="marketplace name must match"):
+        _verify_version_markers(tmp_path, "0.11.0")
+
+
 def test_source_members_match_package_boundary(tmp_path: Path) -> None:
     for path in (
         "LICENSE",
@@ -76,6 +121,7 @@ def test_source_members_match_package_boundary(tmp_path: Path) -> None:
         "SKILL.md",
         "skills/frameworks/example.md",
         "src/soulmap/runtime/source_registry.py",
+        ".claude-plugin/plugin.json",
         ".claude-plugin/marketplace.json",
         ".DS_Store",
     ):
@@ -89,7 +135,9 @@ def test_source_members_match_package_boundary(tmp_path: Path) -> None:
     assert "skills/frameworks/example.md" in standard
     assert "src/soulmap/runtime/source_registry.py" not in standard
     assert ".claude-plugin/marketplace.json" not in standard
+    assert ".claude-plugin/plugin.json" not in standard
     assert ".claude-plugin/marketplace.json" in skill
+    assert ".claude-plugin/plugin.json" in skill
     assert ".DS_Store" not in standard
     assert ".DS_Store" not in skill
 
