@@ -39,6 +39,7 @@ def test_claude_integration_guide_documents_only_claude_workflows() -> None:
         "Claude.ai Custom Skills",
         "claude plugin validate",
         "Claude API Skills",
+        "Compatibility policy",
         "plugin.json",
         "skills",
         "CLAUDE.md",
