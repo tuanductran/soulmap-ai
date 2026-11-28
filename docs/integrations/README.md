@@ -22,8 +22,8 @@ uv run soulmap dev --once
 
 The build produces:
 
-- **dist/soulmap-ai.skill** — Claude Code plugin-aware archive. It contains the canonical knowledge files plus **.claude-plugin/plugin.json** and the Git marketplace catalog.
-- **dist/soulmap-ai.zip** — portable knowledge archive. It contains **SKILL.md**, **SOULMAP.md**, **LICENSE**, and the supporting **skills/** directory, without Claude-specific plugin metadata.
+- **dist/soulmap-ai.skill** - Claude Code plugin-aware archive. It contains the canonical knowledge files plus **.claude-plugin/plugin.json** and the Git marketplace catalog.
+- **dist/soulmap-ai.zip** - portable knowledge archive. It contains **SKILL.md**, **SOULMAP.md**, **LICENSE**, and the supporting **skills/** directory, without Claude-specific plugin metadata.
 
 ## Claude Code plugin
 
@@ -51,7 +51,7 @@ Claude Code reads the plugin manifest from **.claude-plugin/plugin.json**. Other
 
 ### Manifest fields used by SoulMap
 
-The manifest follows Anthropic's [Plugins reference — plugin manifest schema](https://code.claude.com/docs/en/plugins-reference).
+The manifest follows Anthropic's [Plugins reference - plugin manifest schema](https://code.claude.com/docs/en/plugins-reference).
 
 | Field | Purpose in this plugin |
 | --- | --- |
@@ -107,6 +107,27 @@ Official references: [How to create custom skills](https://support.claude.com/en
 ## Claude API
 
 Claude API Skills are a separate integration surface from Claude.ai Custom Skills and Claude Code plugins. Follow the current [Claude API Skills guide](https://platform.claude.com/docs/en/build-with-claude/skills-guide) for its API upload contract; do not assume that a Claude.ai ZIP or a Claude Code plugin archive can be submitted unchanged.
+
+## Compatibility policy
+
+Treat **SOULMAP.md** as the canonical doctrine and **soulmap_version** front matter as the exact package compatibility marker. The Markdown contract checks both; this policy defines the required human review after that static check.
+
+| Change type | Required Claude action |
+| --- | --- |
+| Editorial patch with no behavior, safety, upload-set, or Claude workflow change | Review the affected guide only; no Claude deployment update is required. |
+| Doctrine, safety, framework-priority, routing, or response-boundary change | Review the root Skill and all Claude guides, rebuild the artifacts, update active Claude deployments, and complete manual acceptance. |
+| Knowledge upload-set or packaging-boundary change | Review the **.skill** and **.zip** member sets, verify referenced resources are present, and update the affected Claude distribution surfaces. |
+| Claude UI, lifecycle, limits, or supported-file-type change | Update the affected guide, record the verification date, and complete manual acceptance on that Claude surface. |
+| Unsupported or behaviorally incompatible Claude surface | Mark that Claude surface unsupported rather than weakening doctrine or claiming compatibility without evidence. |
+
+## Updating Claude deployments
+
+When a new SoulMap release ships:
+
+1. Run **uv run soulmap build** and verify both artifacts.
+2. For Claude Code, validate the extracted plugin archive, test it with **claude --plugin-dir**, and update the Git marketplace or submit the plugin through Anthropic's current review process.
+3. For Claude.ai Custom Skills, create the named-folder ZIP from the standard archive, rename **SKILL.md** to lowercase **skill.md** in the staging copy, then upload and enable it.
+4. For Claude API Skills, follow the separate API upload contract in the [Claude API Skills guide](https://platform.claude.com/docs/en/build-with-claude/skills-guide); do not reuse either Claude Code or Claude.ai archives without checking that contract.
 
 ## Packaging and release rules
 
