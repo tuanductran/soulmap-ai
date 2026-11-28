@@ -39,23 +39,22 @@ The Python wheel and source distribution are for local development, testing, and
 
 The plugin manifest lives at **.claude-plugin/plugin.json**. It gives Claude Code the stable plugin identifier, display name, version, publisher metadata, and the explicit root Skill declaration.
 
-Build and validate the extracted plugin artifact rather than the repository checkout. The checkout has a root **CLAUDE.md** for maintainer instructions; Claude Code warns about that file in a plugin root. The plugin-directory validator also does not inspect a root **SKILL.md**, so validate the root Skill separately through a directory named **skills**. This parent-directory check requires Claude Code **v2.1.233 or later**.
+Build and validate the extracted plugin artifact rather than the repository checkout. The repository root also contains a maintainer **CLAUDE.md**; Claude Code does not load that file as plugin context, and it is excluded from the release archives.
 
 ~~~bash
 uv run soulmap build
 tmp_dir="$(mktemp -d)"
-mkdir -p "$tmp_dir/skills"
-unzip -q dist/soulmap-ai.skill -d "$tmp_dir/skills/soulmap-ai"
-claude plugin validate "$tmp_dir/skills/soulmap-ai/.claude-plugin/plugin.json" --strict
-claude plugin validate "$tmp_dir/skills/soulmap-ai/.claude-plugin/marketplace.json" --strict
-claude plugin validate "$tmp_dir/skills/soulmap-ai" --strict
-claude plugin validate "$tmp_dir/skills" --strict
+unzip -q dist/soulmap-ai.skill -d "$tmp_dir/soulmap-ai"
+claude plugin validate "$tmp_dir/soulmap-ai" --strict
+claude --plugin-dir "$tmp_dir/soulmap-ai"
 ~~~
+
+The manifest explicitly sets **skills: ["./"]** because the repository also has a default **skills/** directory containing supporting Markdown resources. Claude Code adds the plugin root as an additional Skill directory, which exposes the root **SKILL.md** while preserving the default scan. The **./** path is used instead of **.** for compatibility with Claude Code versions before v2.1.221. The validator checks the plugin manifest and declared component frontmatter; the local plugin launch is the runtime smoke test.
 
 For a local smoke test, load the extracted plugin directory:
 
 ~~~bash
-claude --plugin-dir "$tmp_dir/skills/soulmap-ai"
+claude --plugin-dir "$tmp_dir/soulmap-ai"
 ~~~
 
 The Git marketplace catalog supports repository-based Claude Code distribution. Public community submission is a separate review process; follow the [Claude Code plugin sharing and submission guide](https://code.claude.com/docs/en/plugins), with the [Claude.ai submission form](https://claude.ai/admin-settings/directory/submissions/plugins/new) for eligible Team/Enterprise organizations or the [Anthropic Console submission form](https://platform.claude.com/plugins/submit) for individual authors.
