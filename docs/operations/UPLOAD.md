@@ -24,10 +24,10 @@ Use it when you need the Claude Code plugin manifest and marketplace metadata. E
 
 The portable knowledge archive contains:
 
-- **SKILL.md** — the single canonical Skill entrypoint.
-- **SOULMAP.md** — the behavioral contract, product doctrine, and safety boundaries.
-- **skills/** — supporting reflective frameworks, safety, voice, and other canonical knowledge.
-- **LICENSE** — the project license.
+- **SKILL.md** - the single canonical Skill entrypoint.
+- **SOULMAP.md** - the behavioral contract, product doctrine, and safety boundaries.
+- **skills/** - supporting reflective frameworks, safety, voice, and other canonical knowledge.
+- **LICENSE** - the project license.
 
 It intentionally excludes **.claude-plugin/**, developer tooling, tests, and internal templates. Use it for Claude.ai Custom Skills staging or for other AI assistants that can inspect ZIP files or read the extracted Markdown files.
 
