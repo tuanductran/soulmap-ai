@@ -139,7 +139,7 @@ If this checkout also contains local workflow layers, treat them as supplemental
 
 This layer does not replace [AGENTS.md](AGENTS.md).
 
-For skill-package metadata preserved only in `.skill` artifacts, see
+For Claude Code plugin metadata preserved only in the `.skill` artifact, see
 [.claude-plugin/README.md](.claude-plugin/README.md).
 
 ## Release posture
