@@ -7,7 +7,7 @@ This directory contains the metadata Claude Code reads for the SoulMap plugin.
 - **plugin.json** is the plugin manifest. It defines the canonical plugin identity, release metadata, discovery information, and the root Skill location.
 - **marketplace.json** is the Git-based marketplace catalog retained for repository-based Claude Code distribution compatibility.
 
-The canonical manifest reference is the [Claude Code Plugins reference](https://code.claude.com/docs/en/plugins-reference).
+The canonical manifest reference is the [Claude Code Plugins reference](https://code.Claude.com/docs/en/plugins-reference).
 
 ## Manifest contract
 
@@ -23,6 +23,6 @@ The canonical manifest reference is the [Claude Code Plugins reference](https://
 - The standard **dist/soulmap-ai.zip** excludes **.claude-plugin/** and remains the platform-neutral Markdown knowledge archive.
 - This README is repository-only and excluded from both archives.
 - Do not move plugin components such as **skills/**, **commands/**, or **hooks/** inside **.claude-plugin/**. The directory is for plugin metadata; components live at the plugin root.
-- Validate the extracted plugin directory with **claude plugin validate --strict**, then smoke-test it with **claude --plugin-dir**. Validate the built artifact rather than the repository checkout: the repository's root **CLAUDE.md** is maintainer context, is not loaded as plugin context, and is excluded from the release archives. The manifest uses **skills: ["./"]** because the repository also has a default **skills/** resource directory; this adds the plugin root as an additional Skill path. See the Claude integration guide for the exact commands.
+- Validate the extracted plugin directory with `claude plugin validate --strict`, then smoke-test it with `claude --plugin-dir`. Validate the built artifact rather than the repository checkout: the repository's root **CLAUDE.md** is maintainer context, is not loaded as plugin context, and is excluded from the release archives. The manifest uses **skills: ["./"]** because the repository also has a default **skills/** resource directory; this adds the plugin root as an additional Skill path. See the Claude integration guide for the exact commands.
 
-The Git marketplace catalog supports repository-based Claude Code distribution. Public community submission is a separate review process; follow the current [Claude Code plugin submission guide](https://code.claude.com/docs/en/plugins) and use the [Claude.ai submission form](https://claude.ai/admin-settings/directory/submissions/plugins/new) or [Anthropic Console form](https://platform.claude.com/plugins/submit), as appropriate for the publishing account.
+The Git marketplace catalog supports repository-based Claude Code distribution. Public community submission is a separate review process; follow the current [Claude Code plugin submission guide](https://code.Claude.com/docs/en/plugins) and use the [Claude.ai submission form](https://Claude.ai/admin-settings/directory/submissions/plugins/new) or [Anthropic Console form](https://platform.Claude.com/plugins/submit), as appropriate for the publishing account.
