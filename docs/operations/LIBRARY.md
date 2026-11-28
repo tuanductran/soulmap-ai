@@ -21,7 +21,7 @@ Domains such as inner work, relationships, spirituality, wellbeing, and life and
 
 ## Skill inventory
 
-`.claude-plugin/marketplace.json` is the machine-readable catalog of the shipped Claude Code plugin. Its single `skills` path must match `.claude-plugin/plugin.json`; it is also the source used to derive the Library distribution manifest, so there is no second root catalog to keep synchronized.
+`.claude-plugin/marketplace.json` is the machine-readable catalog of the shipped Claude Code plugin. It provides plugin identity and source but intentionally does not override Skill paths. The Library manifest reads its canonical Skill inventory from `.claude-plugin/plugin.json` and catalog metadata from `.claude-plugin/marketplace.json`.
 
 The root documents remain authoritative:
 
