@@ -51,7 +51,7 @@ Claude Code reads the plugin manifest from **.claude-plugin/plugin.json**. Other
 
 ### Manifest fields used by SoulMap
 
-The manifest follows Anthropic's [plugin manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference).
+The manifest follows Anthropic's [Plugins reference — plugin manifest schema](https://code.claude.com/docs/en/plugins-reference).
 
 | Field | Purpose in this plugin |
 | --- | --- |
