@@ -13,7 +13,7 @@ The canonical manifest reference is the [Claude Code Plugins reference](https://
 
 - The manifest lives at **.claude-plugin/plugin.json**.
 - The plugin identifier is **soulmap-ai**; **displayName** is the user-facing label and requires Claude Code **v2.1.143 or later**.
-- The single shipped Skill entrypoint is the repository-root **SKILL.md**. The plugin manifest and marketplace entry both declare **skills: ["./"]**. Since the marketplace entry's **source** resolves to the marketplace root (**./**), this custom path replaces the default Skill scan. That is intentional: the root **SKILL.md** is the only Skill entrypoint; files under **skills/** remain supporting Markdown resources. Release verification requires the plugin and marketplace Skill paths to match.
+- The single current Skill entrypoint is the repository-root **SKILL.md**. Only **plugin.json** declares **skills: ["./"]**, adding the plugin root to the default **skills/** scan. The marketplace entry intentionally omits a **skills** override: a marketplace-root override would replace the default scan and could make marketplace installs differ from local **--plugin-dir** use. The Library builder reads Skill paths from **plugin.json**, and release verification rejects marketplace Skill-path overrides. Files under **skills/** remain supporting Markdown resources; future **skills/<name>/SKILL.md** entries remain discoverable through the default scan.
 - Supporting reflective knowledge remains in the root **skills/** directory. These Markdown files are resources referenced by the root Skill, not independent Skill entrypoints.
 - The manifest is metadata only. Product doctrine and behavioral guidance stay in **SOULMAP.md** and **skills/**.
 
