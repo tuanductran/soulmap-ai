@@ -113,8 +113,9 @@ Verify:
   `scripts/verify_artifact_hashes.py` before uploading artifacts.
 - As a minimum smoke check, both plugin metadata files are present inside the `.skill`
   artifact and absent from the standard ZIP.
-- Validate the extracted `.skill` artifact with `claude plugin validate` against the
-  plugin directory and a parent directory named `skills` to check its root `SKILL.md`.
+- Validate the extracted `.skill` artifact's `plugin.json` and `marketplace.json` files
+  directly, then the plugin directory and a parent directory named `skills` to check its
+  root `SKILL.md`.
   Do not validate the repository checkout directly because its root `CLAUDE.md` triggers
   a warning and the plugin-directory validator does not inspect the root Skill.
 - `uv run python scripts/verify_extracted_artifacts.py` passes after extraction: the ZIP and
