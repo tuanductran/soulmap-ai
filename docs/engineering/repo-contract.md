@@ -93,7 +93,7 @@ alone to delete material.
   verifiable in the repo.
 - If a rule is release-critical, it must be backed by code, tests, evals, or an
   explicit manual-review note.
-- Integration guides must declare their canonical doctrine source and exact package
+- The Claude integration guide must declare its canonical doctrine source and exact package
   compatibility in front matter; `markdown-contract` verifies those fields against
   `SOULMAP.md` and `pyproject.toml`.
 - `.claude/` is the canonical local workflow layer. It is not part of the shipped archive, but it must still be documented and structurally validated.
