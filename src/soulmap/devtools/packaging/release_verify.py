@@ -171,10 +171,10 @@ def _verify_version_markers(repo_root: Path, version: str) -> list[str]:
             raise ReleaseVerificationError(
                 '.claude-plugin/marketplace.json: plugin source must be "./"'
             )
-        if plugin.get("skills") != manifest.get("skills"):
+        if "skills" in plugin:
             raise ReleaseVerificationError(
-                ".claude-plugin/marketplace.json: plugin Skill paths must match "
-                ".claude-plugin/plugin.json"
+                ".claude-plugin/marketplace.json: Skill paths must be declared only "
+                "in .claude-plugin/plugin.json"
             )
         if plugin.get("version") != version:
             raise ReleaseVerificationError(
