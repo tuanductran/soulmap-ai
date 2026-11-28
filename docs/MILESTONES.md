@@ -74,7 +74,7 @@ The project deliberately
 does not treat the following as completed or implicitly committed work:
 
 - third-party platform deployment claims without operator evidence;
-- additional platform adapters unless a platform-specific workstream is justified;
+- additional non-Claude platform adapters unless an explicit maintainer decision changes the Claude-first scope;
 - model-based runtime safety classification without a superseding ADR;
 - persistent personal-memory infrastructure, RAG, MCP discovery, or digital-twin behavior
   unless a new architectural decision explicitly revisits those boundaries.
