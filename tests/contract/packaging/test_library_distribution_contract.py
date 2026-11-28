@@ -31,8 +31,9 @@ def test_marketplace_declares_one_root_skill() -> None:
     assert plugin["name"] == "soulmap-ai"
     assert plugin["source"] == "./"
     assert plugin["version"] == marketplace["version"]
+    assert plugin["skills"] == ["./"]
     assert manifest["name"] == plugin["name"]
-    assert manifest["skills"] == ["./"]
+    assert manifest["skills"] == plugin["skills"]
     assert manifest["version"] == project_version
     assert (REPO_ROOT / "SKILL.md").is_file()
 
