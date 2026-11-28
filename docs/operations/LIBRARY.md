@@ -41,7 +41,7 @@ uv run soulmap library-manifest
 This builds:
 
 - `dist/soulmap-ai.zip` - standard knowledge archive
-- `dist/soulmap-ai.skill` - Claude Code plugin-aware archive with `.claude-plugin/`
+- `dist/soulmap-ai.skill` - Claude Code plugin-aware archive with plugin manifest and marketplace metadata
 - `dist/soulmap-ai-library.json` - generated Library manifest containing project version, skill inventory, release URL, compatibility metadata, and SHA-256 digests
 
 The manifest is derived from the shipped skill inventory and `pyproject.toml`. Do not hand-edit it.
