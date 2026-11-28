@@ -15,6 +15,7 @@ from soulmap.devtools.packaging.build_skill import build_skill, build_zip
 from soulmap.devtools.support.repo import REPO_ROOT
 
 MARKETPLACE_PATH = Path(".claude-plugin/marketplace.json")
+PLUGIN_MANIFEST_PATH = Path(".claude-plugin/plugin.json")
 MANIFEST_NAME = "soulmap-ai-library.json"
 
 
