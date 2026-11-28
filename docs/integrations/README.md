@@ -72,19 +72,21 @@ The manifest is optional in Claude Code generally, but SoulMap keeps it explicit
 
 ### Validate and test
 
-Run the authoritative Claude Code manifest validator:
+Validate the built plugin artifact, not the repository checkout. The checkout contains a root **CLAUDE.md** for maintainer instructions; Claude Code warns about that file in a plugin root, and the plugin validator does not inspect a root **SKILL.md** during the same plugin-directory run.
 
 ~~~bash
-claude plugin validate . --strict
+uv run soulmap build
+tmp_dir="$(mktemp -d)"
+mkdir -p "$tmp_dir/skills"
+unzip -q dist/soulmap-ai.skill -d "$tmp_dir/skills/soulmap-ai"
+claude plugin validate "$tmp_dir/skills/soulmap-ai" --strict
+claude plugin validate "$tmp_dir/skills" --strict
+claude --plugin-dir "$tmp_dir/skills/soulmap-ai"
 ~~~
 
-Then load the repository as a local plugin for a smoke test:
+The first validation checks the plugin manifest and plugin components. The second checks the root **SKILL.md** as a Skill inside a directory named **skills**. This two-pass check is necessary because the plugin validator does not inspect a root-level **SKILL.md** during a plugin-directory run. Use a Claude Code version that supports validating component directories.
 
-~~~bash
-claude --plugin-dir .
-~~~
-
-Test representative prompts and confirm the root Skill can load the linked doctrine and supporting knowledge. The CLI validator checks the manifest and component paths; it does not replace the repository's own tests, safety evaluations, packaging checks, or a live behavior review.
+Test representative prompts and confirm the Skill loads the linked doctrine and supporting knowledge. CLI validation does not replace the repository's tests, safety evaluations, packaging checks, or a live behavior review.
 
 ### Marketplace and directory publishing
 
