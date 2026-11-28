@@ -161,7 +161,7 @@ def test_verify_version_markers_rejects_marketplace_skill_override(
 
     with pytest.raises(
         ReleaseVerificationError,
-        match="Skill paths must be declared only in .claude-plugin/plugin.json",
+        match=r"Skill paths must be declared only in \.claude-plugin/plugin\.json",
     ):
         _verify_version_markers(tmp_path, "0.11.0")
 
