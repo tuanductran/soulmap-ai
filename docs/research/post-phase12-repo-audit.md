@@ -2,7 +2,7 @@
 
 **Audit date:** 2026-08-18
 
-> **Current distribution note (2026-11):** This report is a historical snapshot from 2026-08-18. PR #1082 subsequently removed the standalone ChatGPT, Gemini, and Poe integration guides and made Claude the only maintained native integration. The standard ZIP remains portable Markdown; see the [current Claude integration guide](../integrations/README.md) and [distribution guide](../operations/UPLOAD.md). The findings below describe the repository as it stood on the audit date.
+> **Current distribution note (2026-11):** This report is a historical snapshot from 2026-08-18. PR #1082 updates the distribution policy by removing the standalone ChatGPT, Gemini, and Poe integration guides and making Claude the only maintained native integration. The standard ZIP remains portable Markdown; see the [current Claude integration guide](../integrations/README.md) and [distribution guide](../operations/UPLOAD.md). The findings below describe the repository as it stood on the audit date.
 
 ## Scope
 
