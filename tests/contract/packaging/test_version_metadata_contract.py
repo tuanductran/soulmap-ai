@@ -108,7 +108,6 @@ def test_supporting_knowledge_directories_do_not_define_skill_manifests() -> Non
     )
 
 
-
 def test_claude_plugin_manifest_matches_marketplace_identity_and_root_skill() -> None:
     """The plugin manifest, marketplace entry, and root Skill share one identity."""
     expected = _package_version()
@@ -116,7 +115,11 @@ def test_claude_plugin_manifest_matches_marketplace_identity_and_root_skill() ->
     marketplace = json.loads(MARKETPLACE.read_text(encoding="utf-8"))
     plugins = marketplace["plugins"]
 
+    assert manifest["$schema"] == (
+        "https://json.schemastore.org/claude-code-plugin-manifest.json"
+    )
     assert manifest["name"] == "soulmap-ai"
+    assert manifest["displayName"] == "SoulMap AI"
     assert manifest["version"] == expected
     assert manifest["skills"] == ["./"]
     assert marketplace["name"] == manifest["name"]
