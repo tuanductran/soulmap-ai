@@ -17,7 +17,7 @@ def _read_json(path: Path) -> dict:
     return payload
 
 
-def test_marketplace_declares_one_root_skill() -> None:
+def test_plugin_manifest_declares_the_root_skill_without_marketplace_override() -> None:
     marketplace = _read_json(MARKETPLACE)
     with (REPO_ROOT / "pyproject.toml").open("rb") as handle:
         project_version = tomllib.load(handle)["project"]["version"]
@@ -31,9 +31,9 @@ def test_marketplace_declares_one_root_skill() -> None:
     assert plugin["name"] == "soulmap-ai"
     assert plugin["source"] == "./"
     assert plugin["version"] == marketplace["version"]
-    assert plugin["skills"] == ["./"]
+    assert "skills" not in plugin
     assert manifest["name"] == plugin["name"]
-    assert manifest["skills"] == plugin["skills"]
+    assert manifest["skills"] == ["./"]
     assert manifest["version"] == project_version
     assert (REPO_ROOT / "SKILL.md").is_file()
 
