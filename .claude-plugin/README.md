@@ -7,7 +7,7 @@ This directory contains the metadata Claude Code reads for the SoulMap plugin.
 - **plugin.json** is the plugin manifest. It defines the canonical plugin identity, release metadata, discovery information, and the root Skill location.
 - **marketplace.json** is the Git-based marketplace catalog retained for repository-based Claude Code distribution compatibility.
 
-The canonical manifest reference is the [Claude Code plugin manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference).
+The canonical manifest reference is the [Claude Code Plugins reference](https://code.claude.com/docs/en/plugins-reference).
 
 ## Manifest contract
 
