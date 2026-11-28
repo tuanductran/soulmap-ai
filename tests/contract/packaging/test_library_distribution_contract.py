@@ -17,7 +17,7 @@ def _read_json(path: Path) -> dict:
     return payload
 
 
-def test_plugin_manifest_declares_the_root_skill_without_marketplace_override() -> None:
+def test_plugin_manifest_is_the_skill_path_source() -> None:
     marketplace = _read_json(MARKETPLACE)
     with (REPO_ROOT / "pyproject.toml").open("rb") as handle:
         project_version = tomllib.load(handle)["project"]["version"]
