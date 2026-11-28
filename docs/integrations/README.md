@@ -64,9 +64,9 @@ The manifest follows Anthropic's [Plugins reference - plugin manifest schema](ht
 | **homepage**, **repository** | Canonical documentation and source locations. |
 | **license** | SPDX license identifier: **MIT**. |
 | **keywords** | Search and discovery terms. |
-| **skills** | Explicitly includes the repository root with **["./"]**, where the single canonical **SKILL.md** lives. |
+| **skills** | Adds the repository root with **["./"]** to the default **skills/** scan, where the single canonical **SKILL.md** lives. |
 
-The root Skill points to the supporting Markdown in **skills/**. Those files are knowledge resources, not separate plugin Skills. The marketplace entry mirrors the same **skills: ["./"]** path for Library inventory; release verification requires it to match **plugin.json**. Keep exactly one shipped Skill entrypoint.
+The root Skill points to the supporting Markdown in **skills/**. Those files are knowledge resources, not separate plugin Skills. The marketplace entry intentionally omits a **skills** override: a marketplace-root override would replace the default scan and could make marketplace installs differ from local **--plugin-dir** use. The Library builder reads Skill paths from **plugin.json**; release verification rejects marketplace Skill-path overrides. Today the root **SKILL.md** is the only Skill entrypoint, while future **skills/<name>/SKILL.md** entries remain discoverable through the default scan.
 
 The manifest is optional in Claude Code generally, but SoulMap keeps it explicit so plugin identity, version, metadata, and root Skill discovery are machine-readable. Only **name** is required by the manifest schema; the additional fields above are intentional project metadata.
 
