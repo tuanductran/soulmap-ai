@@ -115,8 +115,10 @@ Verify:
   artifact and absent from the standard ZIP.
 - Validate the extracted `.skill` artifact with `claude plugin validate <plugin-dir> --strict`,
   then smoke-test it with `claude --plugin-dir <plugin-dir>`.
-  The manifest declares `skills: ["./"]` because the repository also contains a default
-  `skills/` resource directory; this adds the plugin root as an additional Skill path.
+  The manifest declares `skills: ["./"]` because the repository also contains a `skills/`
+  resource directory. Since the marketplace source is `./`, this custom path replaces the
+  default Skill scan; the root `SKILL.md` is the only Skill entrypoint, while `skills/`
+  contains supporting Markdown resources.
   The root `CLAUDE.md` is maintainer context, is not loaded as plugin context, and is
   excluded from the release archives.
 - `uv run python scripts/verify_extracted_artifacts.py` passes after extraction: the ZIP and
