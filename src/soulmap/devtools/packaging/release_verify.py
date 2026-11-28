@@ -317,7 +317,7 @@ def verify_release(repo_root: Path) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     """Run release verification and write a machine-readable summary."""
     parser = argparse.ArgumentParser(
-        description="Build and verify SoulMap release artifacts and integration contracts."
+        description="Build and verify SoulMap release artifacts and Claude integration contracts."
     )
     parser.add_argument(
         "--root",
