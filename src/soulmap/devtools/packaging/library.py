@@ -80,9 +80,7 @@ def _read_plugin_manifest(repo_root: Path) -> dict[str, Any]:
         root = repo_root.resolve()
         target = (root / Path(*relative_path.parts)).resolve()
         if not target.is_relative_to(root):
-            raise ValueError(
-                f"Plugin Skill path escapes the repository: {skill_path}"
-            )
+            raise ValueError(f"Plugin Skill path escapes the repository: {skill_path}")
         if relative_path.parts and relative_path.parts[0] != "skills":
             raise ValueError(
                 "Plugin Skill paths must target the repository root or "
