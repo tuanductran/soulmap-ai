@@ -42,6 +42,7 @@ def test_claude_integration_guide_documents_only_claude_workflows() -> None:
         "plugin.json",
         "skills",
         "CLAUDE.md",
+        "v2.1.143 or later",
     ):
         assert anchor in guide
 
