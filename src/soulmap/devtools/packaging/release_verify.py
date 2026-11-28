@@ -127,7 +127,8 @@ def _verify_version_markers(repo_root: Path, version: str) -> list[str]:
         )
     if manifest.get("version") != version:
         raise ReleaseVerificationError(
-            f".claude-plugin/plugin.json: version must be {version}, got {manifest.get('version', '<missing>')}"
+            f".claude-plugin/plugin.json: version must be {version}, "
+            f"got {manifest.get('version', '<missing>')}"
         )
     if manifest.get("skills") != ["./"]:
         raise ReleaseVerificationError(
@@ -148,7 +149,8 @@ def _verify_version_markers(repo_root: Path, version: str) -> list[str]:
         )
     if payload.get("version") != version:
         raise ReleaseVerificationError(
-            f".claude-plugin/marketplace.json: version must be {version}, got {payload.get('version', '<missing>')}"
+            f".claude-plugin/marketplace.json: version must be {version}, "
+            f"got {payload.get('version', '<missing>')}"
         )
     plugins = payload.get("plugins")
     if not isinstance(plugins, list) or len(plugins) != 1:
