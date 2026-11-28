@@ -21,13 +21,14 @@ Domains such as inner work, relationships, spirituality, wellbeing, and life and
 
 ## Skill inventory
 
-`.claude-plugin/marketplace.json` is the machine-readable inventory of shipped skill packages. It is the source used to derive the Library distribution manifest; there is no second root catalog to keep synchronized.
+`.claude-plugin/marketplace.json` is the machine-readable catalog of the shipped Claude Code plugin. It is the source used to derive the Library distribution manifest; there is no second root catalog to keep synchronized.
 
 The root documents remain authoritative:
 
 - `SKILL.md` - top-level Skill entry point
 - `SOULMAP.md` - behavioral contract and non-negotiable safety rules
-- `.claude-plugin/marketplace.json` - shipped skill inventory and package metadata
+- `.claude-plugin/plugin.json` - Claude Code plugin identity and root Skill declaration
+- `.claude-plugin/marketplace.json` - Claude Code marketplace catalog and package metadata
 
 ## Generate the Library manifest
 
@@ -40,7 +41,7 @@ uv run soulmap library-manifest
 This builds:
 
 - `dist/soulmap-ai.zip` - standard knowledge archive
-- `dist/soulmap-ai.skill` - skill-oriented archive with `.claude-plugin/`
+- `dist/soulmap-ai.skill` - Claude Code plugin-aware archive with `.claude-plugin/`
 - `dist/soulmap-ai-library.json` - generated Library manifest containing project version, skill inventory, release URL, compatibility metadata, and SHA-256 digests
 
 The manifest is derived from the shipped skill inventory and `pyproject.toml`. Do not hand-edit it.
