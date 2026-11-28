@@ -68,7 +68,7 @@ def test_other_platforms_are_link_only_in_the_upload_guide() -> None:
     )
 
     assert "provided as links only" in upload
-    for platform in ("ChatGPT", "Manus", "Gemini", "Microsoft Copilot", "Perplexity"):
+    for platform in ("Claude", "ChatGPT", "Manus", "Gemini", "Microsoft Copilot", "Perplexity"):
         assert f"[{platform}](" in upload
         assert f"## {platform}" not in upload
 
