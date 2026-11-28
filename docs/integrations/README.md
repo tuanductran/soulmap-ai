@@ -82,7 +82,7 @@ claude plugin validate "$tmp_dir/soulmap-ai" --strict
 claude --plugin-dir "$tmp_dir/soulmap-ai"
 ~~~
 
-The manifest explicitly sets **skills: ["./"]** because the repository also has a default **skills/** directory containing supporting Markdown resources. Claude Code adds the plugin root as an additional Skill directory, which exposes the root **SKILL.md** while preserving the default scan. The **./** path is used instead of **.** because **.** failed manifest validation before Claude Code v2.1.221. The **displayName** field requires Claude Code v2.1.143 or later. The validator checks the plugin manifest and declared component frontmatter; the local plugin launch is the runtime smoke test.
+The manifest explicitly sets **skills: ["./"]** because the repository also has a **skills/** directory. In general, custom **skills** paths add to the default scan; for a marketplace entry whose **source** resolves to the marketplace root (**./** here), a declared **skills** path replaces the default scan. This is intentional: the root **SKILL.md** is the only Skill entrypoint, while files under **skills/** remain supporting Markdown resources referenced by that Skill, not separately registered Skills. The **./** path is used instead of **.** because **.** failed manifest validation before Claude Code v2.1.221. The **displayName** field requires Claude Code v2.1.143 or later. The validator checks the plugin manifest and declared component frontmatter; the local plugin launch is the runtime smoke test.
 
 Test representative prompts and confirm the Skill loads the linked doctrine and supporting knowledge. CLI validation does not replace the repository's tests, safety evaluations, packaging checks, or a live behavior review.
 
