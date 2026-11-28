@@ -96,7 +96,7 @@ def test_verify_version_markers_checks_plugin_and_marketplace_identity(
 
 def test_verify_version_markers_rejects_plugin_slug_drift(tmp_path: Path) -> None:
     (tmp_path / "SKILL.md").write_text(
-        '---\nversion: "0.11.0"\n---\n# Skill\n', encoding="utf-8"
+        '---\nname: "soulmap-ai"\nversion: "0.11.0"\n---\n# Skill\n', encoding="utf-8"
     )
     plugin_dir = tmp_path / ".claude-plugin"
     plugin_dir.mkdir()
