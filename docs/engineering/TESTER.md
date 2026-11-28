@@ -105,13 +105,18 @@ uv run python scripts/verify_extracted_artifacts.py
 Verify:
 
 - `dist/soulmap-ai.zip` exists and excludes `.claude-plugin/`.
-- `dist/soulmap-ai.skill` exists and preserves `.claude-plugin/` as-is.
+- `dist/soulmap-ai.skill` exists and preserves `.claude-plugin/plugin.json` and
+  `.claude-plugin/marketplace.json` as-is.
 - `dist/soulmap-ai-library.json` exists and contains the current project version, release URL,
   both artifact paths, byte sizes, and SHA-256 digests matching the generated files.
 - The CI `build` job and release workflow both run
   `scripts/verify_artifact_hashes.py` before uploading artifacts.
-- As a minimum smoke check, `.claude-plugin/marketplace.json` is still present inside the
-  `.skill` artifact.
+- As a minimum smoke check, both plugin metadata files are present inside the `.skill`
+  artifact and absent from the standard ZIP.
+- Validate the extracted `.skill` artifact with `claude plugin validate` against the
+  plugin directory and a parent directory named `skills` to check its root `SKILL.md`.
+  Do not validate the repository checkout directly because its root `CLAUDE.md` triggers
+  a warning and the plugin-directory validator does not inspect the root Skill.
 - `uv run python scripts/verify_extracted_artifacts.py` passes after extraction: the ZIP and
   `.skill` contain the expected shipped files, keep their plugin boundary, and contain no
   repository-only paths or implementation references inside `skills/`.
