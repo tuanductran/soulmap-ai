@@ -51,7 +51,7 @@ Claude Code reads the plugin manifest from **.claude-plugin/plugin.json**. Other
 
 ### Manifest fields used by SoulMap
 
-The manifest follows Anthropic's [Plugins reference - plugin manifest schema](https://code.claude.com/docs/en/plugins-reference).
+The manifest follows Anthropic's [Plugins reference - plugin manifest schema](https://code.Claude.com/docs/en/plugins-reference).
 
 | Field | Purpose in this plugin |
 | --- | --- |
@@ -88,13 +88,13 @@ Test representative prompts and confirm the Skill loads the linked doctrine and 
 
 ### Marketplace and directory publishing
 
-The Git marketplace catalog remains available in **.claude-plugin/marketplace.json** for repository-based Claude Code distribution. Public community submission is a separate review process; follow the current [Claude Code plugin sharing and submission guide](https://code.claude.com/docs/en/plugins). Anthropic lists a [Claude.ai submission form](https://claude.ai/admin-settings/directory/submissions/plugins/new) for eligible Team/Enterprise organizations and an [Anthropic Console form](https://platform.claude.com/plugins/submit) for individual authors.
+The Git marketplace catalog remains available in **.claude-plugin/marketplace.json** for repository-based Claude Code distribution. Public community submission is a separate review process; follow the current [Claude Code plugin sharing and submission guide](https://code.Claude.com/docs/en/plugins). Anthropic lists a [Claude.ai submission form](https://Claude.ai/admin-settings/directory/submissions/plugins/new) for eligible Team/Enterprise organizations and an [Anthropic Console form](https://platform.Claude.com/plugins/submit) for individual authors.
 
 ## Claude.ai Custom Skills
 
 Claude.ai Custom Skills use a different upload wrapper from the Claude Code plugin archive. The custom Skill ZIP must contain a named folder at its root and a lowercase **skill.md** file inside that folder.
 
-1. Build the standard archive using **uv run soulmap build**.
+1. Build the standard archive using `uv run soulmap build`.
 2. Extract **dist/soulmap-ai.zip** into a staging directory named **soulmap-ai/**.
 3. In that staging copy only, rename **SKILL.md** to **skill.md**. Do not rename the canonical repository file.
 4. ZIP the **soulmap-ai/** folder itself so it is the single top-level entry in the resulting archive.
@@ -102,11 +102,11 @@ Claude.ai Custom Skills use a different upload wrapper from the Claude Code plug
 
 Do not upload **dist/soulmap-ai.skill** as a Claude.ai Custom Skills ZIP. That archive preserves Claude Code plugin metadata and has files at its archive root; it is not the named-folder wrapper required by Claude.ai.
 
-Official references: [How to create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) and [Use Skills in Claude](https://support.claude.com/en/articles/12512180).
+Official references: [How to create custom skills](https://support.Claude.com/en/articles/12512198-how-to-create-custom-skills) and [Use Skills in Claude](https://support.Claude.com/en/articles/12512180).
 
 ## Claude API
 
-Claude API Skills are a separate integration surface from Claude.ai Custom Skills and Claude Code plugins. Follow the current [Claude API Skills guide](https://platform.claude.com/docs/en/build-with-claude/skills-guide) for its API upload contract; do not assume that a Claude.ai ZIP or a Claude Code plugin archive can be submitted unchanged.
+Claude API Skills are a separate integration surface from Claude.ai Custom Skills and Claude Code plugins. Follow the current [Claude API Skills guide](https://platform.Claude.com/docs/en/build-with-claude/skills-guide) for its API upload contract; do not assume that a Claude.ai ZIP or a Claude Code plugin archive can be submitted unchanged.
 
 ## Compatibility policy
 
@@ -124,10 +124,10 @@ Treat **SOULMAP.md** as the canonical doctrine and **soulmap_version** front mat
 
 When a new SoulMap release ships:
 
-1. Run **uv run soulmap build** and verify both artifacts.
-2. For Claude Code, validate the extracted plugin archive, test it with **claude --plugin-dir**, and update the Git marketplace or submit the plugin through Anthropic's current review process.
+1. Run `uv run soulmap build` and verify both artifacts.
+2. For Claude Code, validate the extracted plugin archive, test it with `claude --plugin-dir`, and update the Git marketplace or submit the plugin through Anthropic's current review process.
 3. For Claude.ai Custom Skills, create the named-folder ZIP from the standard archive, rename **SKILL.md** to lowercase **skill.md** in the staging copy, then upload and enable it.
-4. For Claude API Skills, follow the separate API upload contract in the [Claude API Skills guide](https://platform.claude.com/docs/en/build-with-claude/skills-guide); do not reuse either Claude Code or Claude.ai archives without checking that contract.
+4. For Claude API Skills, follow the separate API upload contract in the [Claude API Skills guide](https://platform.Claude.com/docs/en/build-with-claude/skills-guide); do not reuse either Claude Code or Claude.ai archives without checking that contract.
 
 ## Packaging and release rules
 
