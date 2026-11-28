@@ -90,16 +90,16 @@ Review these before approving release behavior:
 - [`../engineering/repo-contract.md`](../engineering/repo-contract.md)
 - [`../engineering/safety-enforcement-matrix.md`](../engineering/safety-enforcement-matrix.md)
 - [`../../templates/launch-readiness-checklist.md`](../../templates/launch-readiness-checklist.md) (internal-only, not shipped)
-- [`../integrations/README.md`](../integrations/README.md#compatibility-policy) when a change affects an active platform deployment
+- [`../integrations/README.md`](../integrations/README.md#compatibility-policy) when a change affects an active Claude deployment
 
 Keep `uv run python tests/eval_regression/test_safety_evals.py` in this checklist as a direct detector red-team
 harness. It is intentionally script-driven and does not replace the main `pytest`
 suite.
 
-For an active platform deployment, record the manual acceptance evidence required
+For an active Claude deployment, record the manual acceptance evidence required
 by the launch-readiness checklist after the static contract is green. Do not treat
-passing repository tests as evidence that a third-party platform deployed or
-retrieved the guides correctly.
+passing repository tests as evidence that a Claude surface loaded the guides or
+behaved correctly after deployment.
 
 If Markdown structure or packaging rules changed, also run:
 
