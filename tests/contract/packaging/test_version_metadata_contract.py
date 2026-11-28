@@ -126,6 +126,7 @@ def test_claude_plugin_manifest_matches_marketplace_identity_and_root_skill() ->
     assert len(plugins) == 1
     assert plugins[0]["name"] == manifest["name"]
     assert plugins[0]["source"] == "./"
+    assert plugins[0]["skills"] == manifest["skills"]
     assert plugins[0]["version"] == expected
 
 
