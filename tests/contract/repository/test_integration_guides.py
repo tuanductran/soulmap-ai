@@ -37,10 +37,11 @@ def test_claude_integration_guide_documents_only_claude_workflows() -> None:
     for anchor in (
         "Claude Code plugin",
         "Claude.ai Custom Skills",
-        "claude plugin validate . --strict",
+        "claude plugin validate",
         "Claude API Skills",
         "plugin.json",
         "skills",
+        "CLAUDE.md",
     ):
         assert anchor in guide
 
@@ -56,6 +57,18 @@ def test_removed_non_claude_integration_guides_stay_removed() -> None:
         "poe-system-prompt.md",
     ):
         assert not (integration_root / filename).exists()
+    assert {path.name for path in integration_root.glob("*.md")} == {"README.md"}
+
+
+def test_other_platforms_are_link_only_in_the_upload_guide() -> None:
+    upload = (REPO_ROOT / "docs" / "operations" / "UPLOAD.md").read_text(
+        encoding="utf-8"
+    )
+
+    assert "provided as links only" in upload
+    for platform in ("ChatGPT", "Manus", "Gemini", "Microsoft Copilot", "Perplexity"):
+        assert f"[{platform}](" in upload
+        assert f"## {platform}" not in upload
 
 
 def test_integration_readme_upload_references_ship_in_standard_archive() -> None:
