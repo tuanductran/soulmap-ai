@@ -39,16 +39,21 @@ The Python wheel and source distribution are for local development, testing, and
 
 The plugin manifest lives at **.claude-plugin/plugin.json**. It gives Claude Code the stable plugin identifier, display name, version, publisher metadata, and the explicit root Skill declaration.
 
-From the repository root, validate the manifest:
+Build and validate the extracted plugin artifact rather than the repository checkout. The checkout has a root **CLAUDE.md** for maintainer instructions; Claude Code warns about that file in a plugin root. The plugin-directory validator also does not inspect a root **SKILL.md**, so validate the root Skill separately through a directory named **skills**.
 
 ~~~bash
-claude plugin validate . --strict
+uv run soulmap build
+tmp_dir="$(mktemp -d)"
+mkdir -p "$tmp_dir/skills"
+unzip -q dist/soulmap-ai.skill -d "$tmp_dir/skills/soulmap-ai"
+claude plugin validate "$tmp_dir/skills/soulmap-ai" --strict
+claude plugin validate "$tmp_dir/skills" --strict
 ~~~
 
-For a local smoke test, start Claude Code with the repository as a plugin directory:
+For a local smoke test, load the extracted plugin directory:
 
 ~~~bash
-claude --plugin-dir .
+claude --plugin-dir "$tmp_dir/skills/soulmap-ai"
 ~~~
 
 The Git marketplace catalog supports repository-based Claude Code distribution. Public community submission is a separate review process; follow the [Claude Code plugin sharing and submission guide](https://code.claude.com/docs/en/plugins), with the [Claude.ai submission form](https://claude.ai/admin-settings/directory/submissions/plugins/new) for eligible Team/Enterprise organizations or the [Anthropic Console submission form](https://platform.claude.com/plugins/submit) for individual authors.
