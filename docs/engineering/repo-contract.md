@@ -66,7 +66,7 @@ preserve test semantics and package/distribution boundaries.
 - Release artifact truth lives in `dist/soulmap-ai.zip`, `dist/soulmap-ai.skill`,
   `dist/soulmap-ai-library.json`, and the tests that verify them.
 - Python wheel/sdist output is local tooling only; it must not be described as the AI Skill
-  installation surface. AI-tool imports use the generated `.skill` or `.zip` artifacts.
+  installation surface. Claude Code plugin installs use the generated `.skill` artifact; portable knowledge imports use the standard `.zip` archive.
 
 ## Repeatable repository consistency audit
 
