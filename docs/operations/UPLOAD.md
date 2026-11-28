@@ -46,6 +46,8 @@ uv run soulmap build
 tmp_dir="$(mktemp -d)"
 mkdir -p "$tmp_dir/skills"
 unzip -q dist/soulmap-ai.skill -d "$tmp_dir/skills/soulmap-ai"
+claude plugin validate "$tmp_dir/skills/soulmap-ai/.claude-plugin/plugin.json" --strict
+claude plugin validate "$tmp_dir/skills/soulmap-ai/.claude-plugin/marketplace.json" --strict
 claude plugin validate "$tmp_dir/skills/soulmap-ai" --strict
 claude plugin validate "$tmp_dir/skills" --strict
 ~~~
