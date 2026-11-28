@@ -310,9 +310,7 @@ def test_read_plugin_manifest_accepts_skill_directory_under_skills_root(
         _plugin_manifest(["./skills/example"]),
     )
 
-    assert library._read_plugin_manifest(tmp_path)["skills"] == [
-        "./skills/example"
-    ]
+    assert library._read_plugin_manifest(tmp_path)["skills"] == ["./skills/example"]
 
 
 @pytest.mark.parametrize(
