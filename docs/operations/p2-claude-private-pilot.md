@@ -4,7 +4,7 @@
 
 Claude Skills is the selected P2 pilot surface because SoulMap has a Claude-first
 manual distribution workflow built from the standard knowledge archive. The generated
-`dist/soulmap-ai.skill` preserves plugin metadata but is not the direct Claude.ai Custom
+`dist/soulmap-ai.skill` preserves Claude Code plugin metadata but is not the direct Claude.ai Custom
 Skills upload bundle. This is a **private/test deployment pilot**, not a public launch,
 marketplace listing, API adapter or hosted service.
 
