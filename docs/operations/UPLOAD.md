@@ -39,7 +39,7 @@ The Python wheel and source distribution are for local development, testing, and
 
 The plugin manifest lives at **.claude-plugin/plugin.json**. It gives Claude Code the stable plugin identifier, display name, version, publisher metadata, and the explicit root Skill declaration.
 
-Build and validate the extracted plugin artifact rather than the repository checkout. The checkout has a root **CLAUDE.md** for maintainer instructions; Claude Code warns about that file in a plugin root. The plugin-directory validator also does not inspect a root **SKILL.md**, so validate the root Skill separately through a directory named **skills**.
+Build and validate the extracted plugin artifact rather than the repository checkout. The checkout has a root **CLAUDE.md** for maintainer instructions; Claude Code warns about that file in a plugin root. The plugin-directory validator also does not inspect a root **SKILL.md**, so validate the root Skill separately through a directory named **skills**. This parent-directory check requires Claude Code **v2.1.233 or later**.
 
 ~~~bash
 uv run soulmap build
