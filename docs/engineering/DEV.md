@@ -140,7 +140,7 @@ for the package comparison and decision boundary.
 ## What gets generated
 
 - `dist/soulmap-ai.zip`: standard knowledge archive without `.claude-plugin/`.
-- `dist/soulmap-ai.skill`: Claude Code plugin-aware archive with `.claude-plugin/` preserved.
+- `dist/soulmap-ai.skill`: Claude Code plugin-aware archive with `plugin.json` and `marketplace.json` preserved.
 - `.soulmap/zip/` and `.soulmap/skill/`: verified extracted trees refreshed by `uv run soulmap dev`.
 - `dist/soulmap-ai-library.json`: versioned Library manifest with release metadata and
   SHA-256 digests when `uv run soulmap library-manifest` is used.
