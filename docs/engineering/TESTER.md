@@ -115,7 +115,7 @@ Verify:
   artifact and absent from the standard ZIP.
 - Validate the extracted `.skill` artifact's `plugin.json` and `marketplace.json` files
   directly, then the plugin directory and a parent directory named `skills` to check its
-  root `SKILL.md`.
+  root `SKILL.md` (Claude Code v2.1.233 or later).
   Do not validate the repository checkout directly because its root `CLAUDE.md` triggers
   a warning and the plugin-directory validator does not inspect the root Skill.
 - `uv run python scripts/verify_extracted_artifacts.py` passes after extraction: the ZIP and
