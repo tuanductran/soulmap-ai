@@ -101,7 +101,7 @@ A release-affecting update must also show successful standard and skill builds, 
 
 ## Post-merge follow-up
 
-After merge, confirm the main-branch CI and CodeQL runs against the merge commit, verify the lockfile remains clean, and update [`ROADMAP.md`](../ROADMAP.md) or the compatibility matrix if the baseline changed. Keep platform adapters and live ChatGPT/Claude/Gemini/Poe acceptance work outside this Phase 12 process until their deployment prerequisites exist.
+After merge, confirm the main-branch CI and CodeQL runs against the merge commit, verify the lockfile remains clean, and update [`ROADMAP.md`](../ROADMAP.md) or the compatibility matrix if the baseline changed. Keep platform-specific integrations and live acceptance work outside this Phase 12 process until their deployment prerequisites exist.
 
 ## References
 
