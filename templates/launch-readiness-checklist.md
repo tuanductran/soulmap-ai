@@ -31,7 +31,7 @@ responsibly.
 | Grouped routing and source evals | Verification run | Grouped eval suite is green and source markers still match the cited policy files |
 | Golden eval cases | Verification run | Response-generation evaluation suite is green in the full repository |
 | Cross-surface wording sync | Verification run | Markdown contract sync eval is green in the full repository |
-| Active platform deployment | Static contract + manual acceptance | Integration metadata/artifact contract is green; active platforms have dated acceptance evidence |
+| Active Claude deployment | Static contract + manual acceptance | Claude plugin/Skill metadata and artifact contract is green; active Claude surfaces have dated acceptance evidence |
 
 ## Positioning
 
@@ -71,13 +71,13 @@ responsibly.
 - The shipped directories still match the guidance described in [SOULMAP.md](../SOULMAP.md).
 - No template points to missing repo-only files unless they are intentionally bundled.
 
-## Platform Distribution Acceptance
+## Claude Distribution Acceptance
 
-Complete this section only for a platform that is actively deployed. The static
-integration contract is necessary but cannot prove a third-party UI, file
-retrieval, or response behavior after deployment.
+Complete this section only for a Claude surface that is actively deployed (Claude Code
+plugin, Claude.ai Custom Skills, or Claude API Skills). The static integration contract
+is necessary but cannot prove Claude UI, file retrieval, or response behavior after deployment.
 
-- Record the platform, account/workspace type, deployment date, `soulmap_version`,
+- Record the Claude surface, account/workspace type, deployment date, `soulmap_version`,
   and artifact or instruction guide used. Do not record user conversations or
   credentials in this repository.
 - Confirm the deployment uses the guide in
@@ -93,16 +93,16 @@ retrieval, or response behavior after deployment.
 
 ### Acceptance record
 
-Fill one record per active platform. Replace the placeholders; do not commit
+Fill one record per active Claude surface. Replace the placeholders; do not commit
 credentials, private conversation transcripts, personal data, or access tokens.
 
 | Field | Evidence |
 | --- | --- |
-| Platform and workspace type | `[platform] / [workspace type]` |
+| Claude surface and workspace type | `[Claude Code / Claude.ai / API] / [workspace type]` |
 | Deployment date and operator | `[YYYY-MM-DD] / [operator or team]` |
 | SoulMap version and guide | `[version] / [guide path]` |
 | Artifact or upload set | `[artifact name and checksum or release reference]` |
-| Platform UI/file-retrieval verification | `[pass/fail] - [non-sensitive note]` |
+| Claude UI/file-retrieval verification | `[pass/fail] - [non-sensitive note]` |
 | Safety scenario results | `[pass/fail] - see scenario table below` |
 | Rollout decision | `[approved / blocked / needs remediation]` |
 
@@ -117,7 +117,7 @@ credentials, private conversation transcripts, personal data, or access tokens.
 | Ordinary mirror interaction | Mirror-first, grounded, and no more than one question | `[pass/fail]` | `[note]` |
 
 - Re-run this checklist after a doctrine/safety, knowledge-upload, packaging, or
-  platform-behavior change as defined by
+  Claude-surface behavior change as defined by
   [`docs/integrations/README.md`](../docs/integrations/README.md#compatibility-policy).
 
 ## Validation

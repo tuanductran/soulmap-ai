@@ -1,4 +1,4 @@
-"""Verify release artifacts and cross-platform integration contracts."""
+"""Verify release artifacts and Claude plugin integration contracts."""
 
 from __future__ import annotations
 
@@ -20,12 +20,7 @@ from soulmap.devtools.packaging.library import build_library
 from soulmap.devtools.packaging.members import is_safe_member_path, source_members
 from soulmap.devtools.support.repo import REPO_ROOT
 
-INTEGRATION_GUIDES = (
-    Path("docs/integrations/README.md"),
-    Path("docs/integrations/chatgpt-instructions.md"),
-    Path("docs/integrations/gemini-instructions.md"),
-    Path("docs/integrations/poe-system-prompt.md"),
-)
+INTEGRATION_GUIDES = (Path("docs/integrations/README.md"),)
 CORE_FILES = {"LICENSE", "SOULMAP.md", "SKILL.md"}
 PLUGIN_PREFIX = ".claude-plugin/"
 
@@ -110,23 +105,78 @@ def _verify_version_markers(repo_root: Path, version: str) -> list[str]:
             )
         checked.append(path.relative_to(repo_root).as_posix())
 
+    plugin_manifest = repo_root / ".claude-plugin" / "plugin.json"
+    if not plugin_manifest.is_file():
+        raise ReleaseVerificationError(
+            f"version marker is missing: {plugin_manifest.relative_to(repo_root)}"
+        )
+    manifest = json.loads(plugin_manifest.read_text(encoding="utf-8"))
+    plugin_name = manifest.get("name")
+    if not isinstance(plugin_name, str) or not plugin_name:
+        raise ReleaseVerificationError(
+            ".claude-plugin/plugin.json: name must be a non-empty string"
+        )
+    skill_manifest = repo_root / "SKILL.md"
+    skill_front_matter = _front_matter(
+        skill_manifest.read_text(encoding="utf-8"), Path("SKILL.md")
+    )
+    if skill_front_matter.get("name") != plugin_name:
+        raise ReleaseVerificationError(
+            ".claude-plugin/plugin.json: name must match the root SKILL.md name "
+            f"{skill_front_matter.get('name', '<missing>')!r}"
+        )
+    if manifest.get("version") != version:
+        raise ReleaseVerificationError(
+            f".claude-plugin/plugin.json: version must be {version}, "
+            f"got {manifest.get('version', '<missing>')}"
+        )
+    if manifest.get("skills") != ["./"]:
+        raise ReleaseVerificationError(
+            '.claude-plugin/plugin.json: skills must declare the root Skill as ["./"]'
+        )
+    checked.append(plugin_manifest.relative_to(repo_root).as_posix())
+
     marketplace = repo_root / ".claude-plugin" / "marketplace.json"
     if not marketplace.is_file():
         raise ReleaseVerificationError(
             f"version marker is missing: {marketplace.relative_to(repo_root)}"
         )
     payload = json.loads(marketplace.read_text(encoding="utf-8"))
+    if payload.get("name") != plugin_name:
+        raise ReleaseVerificationError(
+            ".claude-plugin/marketplace.json: marketplace name must match "
+            f"plugin manifest name {plugin_name!r}"
+        )
     if payload.get("version") != version:
         raise ReleaseVerificationError(
-            f".claude-plugin/marketplace.json: version must be {version}, got {payload.get('version', '<missing>')}"
+            f".claude-plugin/marketplace.json: version must be {version}, "
+            f"got {payload.get('version', '<missing>')}"
         )
     plugins = payload.get("plugins")
-    if not isinstance(plugins, list):
+    if not isinstance(plugins, list) or len(plugins) != 1:
         raise ReleaseVerificationError(
-            ".claude-plugin/marketplace.json: plugins must be a list"
+            ".claude-plugin/marketplace.json: expected exactly one plugin entry"
         )
     for plugin in plugins:
-        if not isinstance(plugin, dict) or plugin.get("version") != version:
+        if not isinstance(plugin, dict):
+            raise ReleaseVerificationError(
+                ".claude-plugin/marketplace.json: plugin entries must be objects"
+            )
+        if plugin.get("name") != plugin_name:
+            raise ReleaseVerificationError(
+                ".claude-plugin/marketplace.json: plugin name must match "
+                f"manifest name {plugin_name!r}"
+            )
+        if plugin.get("source") != "./":
+            raise ReleaseVerificationError(
+                '.claude-plugin/marketplace.json: plugin source must be "./"'
+            )
+        if "skills" in plugin:
+            raise ReleaseVerificationError(
+                ".claude-plugin/marketplace.json: Skill paths must be declared only "
+                "in .claude-plugin/plugin.json"
+            )
+        if plugin.get("version") != version:
             raise ReleaseVerificationError(
                 ".claude-plugin/marketplace.json: every plugin version must match "
                 f"{version}"
@@ -205,7 +255,7 @@ def _verify_archive(
 
 
 def verify_release(repo_root: Path) -> dict[str, Any]:
-    """Build and verify release artifacts and integration contracts."""
+    """Build and verify release artifacts and Claude integration contracts."""
     version = _project_version(repo_root)
     integrations = _verify_integrations(repo_root, version)
     version_markers = _verify_version_markers(repo_root, version)
@@ -272,7 +322,7 @@ def verify_release(repo_root: Path) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     """Run release verification and write a machine-readable summary."""
     parser = argparse.ArgumentParser(
-        description="Build and verify SoulMap release artifacts and integration contracts."
+        description="Build and verify SoulMap release artifacts and Claude integration contracts."
     )
     parser.add_argument(
         "--root",

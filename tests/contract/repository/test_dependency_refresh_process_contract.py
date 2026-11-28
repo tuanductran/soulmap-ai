@@ -33,7 +33,7 @@ REQUIRED_POLICY_ANCHORS = (
     "pytest-timeout",
     "one maintenance purpose per pull request",
     "do not add a scanner",
-    "platform adapters",
+    "platform-specific integrations",
 )
 
 

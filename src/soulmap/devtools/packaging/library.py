@@ -15,11 +15,12 @@ from soulmap.devtools.packaging.build_skill import build_skill, build_zip
 from soulmap.devtools.support.repo import REPO_ROOT
 
 MARKETPLACE_PATH = Path(".claude-plugin/marketplace.json")
+PLUGIN_MANIFEST_PATH = Path(".claude-plugin/plugin.json")
 MANIFEST_NAME = "soulmap-ai-library.json"
 
 
 def _read_marketplace(repo_root: Path) -> dict[str, Any]:
-    """Read the shipped Skill inventory from marketplace metadata."""
+    """Read the Claude Code marketplace catalog, not the Skill inventory."""
     path = repo_root / MARKETPLACE_PATH
     if not path.is_file():
         raise FileNotFoundError(f"Marketplace metadata is missing: {path}")
@@ -35,14 +36,33 @@ def _read_marketplace(repo_root: Path) -> dict[str, Any]:
         name = plugin.get("name")
         if not isinstance(name, str) or not name.strip():
             raise ValueError("Marketplace plugin names must be non-empty strings")
-        skills = plugin.get("skills")
-        if not isinstance(skills, list) or len(skills) != 1:
+        if plugin.get("source") != "./":
+            raise ValueError("Marketplace plugin source must be repository root ('./')")
+        if "skills" in plugin:
             raise ValueError(
-                "Each marketplace plugin must define exactly one skill path"
+                "Marketplace entries must not override Skill paths; declare them in "
+                ".claude-plugin/plugin.json"
             )
-        skill_path = skills[0]
+    return payload
+
+
+def _read_plugin_manifest(repo_root: Path) -> dict[str, Any]:
+    """Read and validate the canonical Claude Code plugin Skill inventory."""
+    path = repo_root / PLUGIN_MANIFEST_PATH
+    if not path.is_file():
+        raise FileNotFoundError(f"Plugin manifest is missing: {path}")
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        raise ValueError("Plugin manifest must contain a JSON object")
+    name = payload.get("name")
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError("Plugin manifest name must be a non-empty string")
+    skills = payload.get("skills")
+    if not isinstance(skills, list) or len(skills) != 1:
+        raise ValueError("Plugin manifest must define exactly one Skill path")
+    for skill_path in skills:
         if not isinstance(skill_path, str) or not skill_path.startswith("./"):
-            raise ValueError("Marketplace skill paths must be repository-relative")
+            raise ValueError("Plugin Skill paths must be repository-relative")
         path_value = skill_path[2:]
         relative_path = PurePosixPath(path_value)
         windows_path = PureWindowsPath(path_value)
@@ -54,28 +74,26 @@ def _read_marketplace(repo_root: Path) -> dict[str, Any]:
             or ".." in relative_path.parts
         ):
             raise ValueError(
-                f"Marketplace skill path must stay inside the repository: {skill_path}"
+                f"Plugin Skill path must stay inside the repository: {skill_path}"
             )
 
         root = repo_root.resolve()
         target = (root / Path(*relative_path.parts)).resolve()
         if not target.is_relative_to(root):
-            raise ValueError(
-                f"Marketplace skill path escapes the repository: {skill_path}"
-            )
+            raise ValueError(f"Plugin Skill path escapes the repository: {skill_path}")
         if relative_path.parts and relative_path.parts[0] != "skills":
             raise ValueError(
-                "Marketplace Skill paths must target the repository root or "
+                "Plugin Skill paths must target the repository root or "
                 f"skills/: {skill_path}"
             )
         if not target.is_dir():
             raise ValueError(
-                f"Marketplace skill path is not a directory: {path_value or '.'}"
+                f"Plugin Skill path is not a directory: {path_value or '.'}"
             )
         entrypoint = target / "SKILL.md"
         if entrypoint.is_symlink():
             raise ValueError(
-                f"Marketplace Skill entrypoint must not be a symlink: {skill_path}"
+                f"Plugin Skill entrypoint must not be a symlink: {skill_path}"
             )
         resolved_entrypoint = entrypoint.resolve()
         if (
@@ -83,7 +101,7 @@ def _read_marketplace(repo_root: Path) -> dict[str, Any]:
             or not resolved_entrypoint.is_file()
         ):
             raise ValueError(
-                "Marketplace skill path must contain an in-repository "
+                "Plugin Skill path must contain an in-repository "
                 f"SKILL.md: {path_value or '.'}"
             )
     return payload
@@ -119,27 +137,44 @@ def _artifact_metadata(repo_root: Path, path: Path, *, skill: bool) -> dict[str,
     }
 
 
-def _library_entries(marketplace: dict[str, Any]) -> list[dict[str, Any]]:
-    """Normalize marketplace Skills into the Library's public inventory."""
-    entries: list[dict[str, Any]] = []
-    for plugin in marketplace["plugins"]:
-        skill_path = plugin["skills"][0][2:]
-        entries.append(
-            {
-                "id": Path(skill_path).name if skill_path else "soulmap-ai",
-                "plugin_name": plugin["name"],
-                "path": skill_path or ".",
-                "kind": "knowledge-skill",
-                "status": "stable",
-            }
-        )
-    return entries
+def _library_entries(
+    marketplace: dict[str, Any], plugin_manifest: dict[str, Any]
+) -> list[dict[str, Any]]:
+    """Normalize the canonical plugin Skill paths into the Library inventory."""
+    plugins = marketplace["plugins"]
+    if len(plugins) != 1:
+        raise ValueError("The SoulMap Library expects exactly one marketplace plugin")
+    plugin = plugins[0]
+    if plugin["name"] != plugin_manifest["name"]:
+        raise ValueError("Marketplace plugin name must match plugin manifest name")
+    skill_path = plugin_manifest["skills"][0][2:]
+    return [
+        {
+            "id": Path(skill_path).name if skill_path else plugin_manifest["name"],
+            "plugin_name": plugin["name"],
+            "path": skill_path or ".",
+            "kind": "knowledge-skill",
+            "status": "stable",
+        }
+    ]
 
 
 def build_library(repo_root: Path) -> Path:
     """Build distribution artifacts and write the versioned Library manifest."""
     marketplace = _read_marketplace(repo_root)
+    plugin_manifest = _read_plugin_manifest(repo_root)
     version = _project_version(repo_root)
+    plugins = marketplace["plugins"]
+    if len(plugins) != 1:
+        raise ValueError("The SoulMap Library expects exactly one marketplace plugin")
+    if marketplace.get("name") != plugin_manifest["name"]:
+        raise ValueError("Marketplace name must match plugin manifest name")
+    if marketplace.get("version") != version:
+        raise ValueError("Marketplace version must match project version")
+    if plugin_manifest.get("version") != version:
+        raise ValueError("Plugin manifest version must match project version")
+    if plugins[0].get("version") != version:
+        raise ValueError("Marketplace plugin version must match project version")
     zip_path = build_zip(repo_root)
     skill_path = build_skill(repo_root)
 
@@ -152,10 +187,11 @@ def build_library(repo_root: Path) -> Path:
         "source_of_truth": {
             "behavioral_contract": "SOULMAP.md",
             "root_skill": "SKILL.md",
-            "skill_inventory": ".claude-plugin/marketplace.json",
+            "skill_inventory": ".claude-plugin/plugin.json",
+            "marketplace_catalog": ".claude-plugin/marketplace.json",
         },
         "distribution": {
-            "catalog_status": "derived-from-shipped-skill-inventory",
+            "catalog_status": "derived-from-claude-plugin-metadata",
             "installation_mode": "manual-upload",
             "automatic_installation": False,
             "release_url_template": "https://github.com/tuanductran/soulmap-ai/releases/tag/v{version}",
@@ -164,7 +200,7 @@ def build_library(repo_root: Path) -> Path:
             "root_manifest": "SKILL.md",
             "skills_root": "skills",
         },
-        "entries": _library_entries(marketplace),
+        "entries": _library_entries(marketplace, plugin_manifest),
         "release_url": f"https://github.com/tuanductran/soulmap-ai/releases/tag/v{version}",
         "artifacts": [
             _artifact_metadata(repo_root, zip_path, skill=False),

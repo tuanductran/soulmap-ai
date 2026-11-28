@@ -140,7 +140,7 @@ for the package comparison and decision boundary.
 ## What gets generated
 
 - `dist/soulmap-ai.zip`: standard knowledge archive without `.claude-plugin/`.
-- `dist/soulmap-ai.skill`: skill package with `.claude-plugin/` preserved.
+- `dist/soulmap-ai.skill`: Claude Code plugin-aware archive with `plugin.json` and `marketplace.json` preserved.
 - `.soulmap/zip/` and `.soulmap/skill/`: verified extracted trees refreshed by `uv run soulmap dev`.
 - `dist/soulmap-ai-library.json`: versioned Library manifest with release metadata and
   SHA-256 digests when `uv run soulmap library-manifest` is used.
@@ -157,12 +157,13 @@ dynamic consumers may exist; no files are deleted. The watcher runs until Ctrl+C
 
 ## Claude plugin packaging
 
-This repo also ships Claude plugin marketplace metadata:
+This repo ships Claude Code plugin metadata:
 
-- `.claude-plugin/marketplace.json`
+- `.claude-plugin/plugin.json`: canonical plugin manifest and root Skill declaration.
+- `.claude-plugin/marketplace.json`: repository-based marketplace catalog.
 
 `uv run soulmap build` always creates both distribution artifacts. The `.skill` archive
-preserves `.claude-plugin/`; the standard ZIP excludes it.
+preserves both metadata files; the standard ZIP excludes `.claude-plugin/`.
 
 `.soulmap/` is generated output and is ignored by Git.
 
@@ -325,7 +326,7 @@ This layer does not replace [`../SOULMAP.md`](../../SOULMAP.md), which remains t
 SoulMap doctrine and
 shipped package contract.
 
-For `.skill` packaging metadata only, see
+For Claude Code plugin metadata, see
 [../.claude-plugin/README.md](../../.claude-plugin/README.md).
 
 ## Orchestration Layer

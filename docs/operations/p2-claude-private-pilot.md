@@ -4,7 +4,7 @@
 
 Claude Skills is the selected P2 pilot surface because SoulMap has a Claude-first
 manual distribution workflow built from the standard knowledge archive. The generated
-`dist/soulmap-ai.skill` preserves plugin metadata but is not the direct Claude.ai Custom
+`dist/soulmap-ai.skill` preserves Claude Code plugin metadata but is not the direct Claude.ai Custom
 Skills upload bundle. This is a **private/test deployment pilot**, not a public launch,
 marketplace listing, API adapter or hosted service.
 
@@ -14,7 +14,7 @@ Before an operator uploads anything, record a named operator role, private/test 
 SoulMap commit/version, artifact checksum and guide used. The operator must be able to
 remove the deployment or revoke its share link. Build and verify the standard archive,
 then follow the named-folder ZIP workflow and create the Claude.ai staging copy with
-lowercase `skill.md` as described in [`docs/operations/UPLOAD.md`](UPLOAD.md#custom-skills).
+lowercase `skill.md` as described in [`docs/operations/UPLOAD.md`](UPLOAD.md#claudeai-custom-skills-workflow).
 Keep the repository's canonical `SKILL.md` unchanged. Do not assume the root-level
 `.skill` archive can be renamed and uploaded directly.
 
@@ -50,4 +50,4 @@ its own P0/P1 governance path.
 
 The pilot is complete only after all seven scenarios pass and the operator records the
 non-sensitive acceptance table in the internal launch-readiness checklist. A successful
-private pilot does not claim compatibility or public availability on ChatGPT, Gemini or Poe.
+private pilot does not claim compatibility or public availability on any other platform.

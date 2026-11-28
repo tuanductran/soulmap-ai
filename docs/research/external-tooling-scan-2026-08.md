@@ -7,6 +7,8 @@ was cloned to a local scratch directory (not vendored, not added to the repo)
 and read directly; one tool was also run diagnostically against SoulMap's own
 tree to get real numbers instead of guessing from documentation alone.
 
+> **Current distribution note (2026-11):** This is historical maintainer research, not a platform integration guide. The Claude-first distribution changes proposed in PR #1082 make Claude the only maintained native integration. The standard ZIP remains a portable Markdown knowledge archive that other AI tools may read; current link-only destinations are listed in [UPLOAD.md](../operations/UPLOAD.md).
+
 ## Scope
 
 - [agentscope-ai/QwenPaw](https://github.com/agentscope-ai/QwenPaw): a full
@@ -21,7 +23,7 @@ tree to get real numbers instead of guessing from documentation alone.
 
 | Repository | Classification | Reasoning | Action |
 | --- | --- | --- | --- |
-| QwenPaw | NOT APPLICABLE | The inspected project is a full personal-assistant product with persistent memory and agent/tool capabilities, a different product category from SoulMap's curated reflective knowledge layer. SoulMap does not provide its own persistent conversation store or autonomous background agent. Host-supplied prior-session context is permitted under `skills/meta/session-continuity.md`; it is not SoulMap-owned memory. The current maintenance boundary keeps Claude-first distribution as the primary active path and treats additional platform adapters as optional. The repository does not implement a SoulMap-operated telemetry service, but `docs/operations/PRIVACY.md` explicitly does not certify third-party dependencies or networked operations as telemetry-free. | None |
+| QwenPaw | NOT APPLICABLE | The inspected project is a full personal-assistant product with persistent memory and agent/tool capabilities, a different product category from SoulMap's curated reflective knowledge layer. SoulMap does not provide its own persistent conversation store or autonomous background agent. Host-supplied prior-session context is permitted under `skills/meta/session-continuity.md`; it is not SoulMap-owned memory. The maintenance boundary at the time of this 2026-08 research kept Claude-first distribution as the primary active path and treated additional platform adapters as optional. The repository does not implement a SoulMap-operated telemetry service, but `docs/operations/PRIVACY.md` explicitly does not certify third-party dependencies or networked operations as telemetry-free. | None |
 | jscpd | EVALUATED, NOT ADOPTED | See "jscpd diagnostic run" below | None (no dependency added); see "Rule additions" for what the exploration did produce |
 | codex-security | NOT APPLICABLE AS A TOOL | Requires an OpenAI API key, runs a paid, cloud, LLM-agent-driven scan with its own findings database and Trusted Access approval program. CodeQL and `pip-audit` run in this repository's CI; Socket Security is a separate GitHub App integration and should not be described as an Actions workflow unless its installation/check configuration is independently verified; `docs/operations/dependency-refresh.md` and the `ruff` config's own comment already record "not add a scanner merely because an alternative exists" | None as a tool; see "Rule additions" for the one thing worth keeping from it |
 

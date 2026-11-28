@@ -20,6 +20,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[3]
 PYPROJECT = REPO_ROOT / "pyproject.toml"
 MARKETPLACE = REPO_ROOT / ".claude-plugin" / "marketplace.json"
+PLUGIN_MANIFEST = REPO_ROOT / ".claude-plugin" / "plugin.json"
 
 _FRONTMATTER_VERSION_RE = re.compile(r'^version:\s*"([^"]+)"\s*$', re.MULTILINE)
 
@@ -105,3 +106,36 @@ def test_supporting_knowledge_directories_do_not_define_skill_manifests() -> Non
     assert not manifests, (
         f"supporting directories contain Skill entrypoints: {manifests}"
     )
+
+
+def test_claude_plugin_manifest_matches_marketplace_identity_and_root_skill() -> None:
+    """The plugin manifest, marketplace entry, and root Skill share one identity."""
+    expected = _package_version()
+    manifest = json.loads(PLUGIN_MANIFEST.read_text(encoding="utf-8"))
+    marketplace = json.loads(MARKETPLACE.read_text(encoding="utf-8"))
+    plugins = marketplace["plugins"]
+
+    assert manifest["$schema"] == (
+        "https://json.schemastore.org/claude-code-plugin-manifest.json"
+    )
+    assert manifest["name"] == "soulmap-ai"
+    assert manifest["displayName"] == "SoulMap AI"
+    assert manifest["version"] == expected
+    assert manifest["skills"] == ["./"]
+    assert marketplace["name"] == manifest["name"]
+    assert len(plugins) == 1
+    assert plugins[0]["name"] == manifest["name"]
+    assert plugins[0]["source"] == "./"
+    assert "skills" not in plugins[0]
+    assert plugins[0]["version"] == expected
+
+
+def test_root_skill_name_matches_claude_plugin_identity() -> None:
+    """Claude.ai's named-folder upload uses the same name as the root Skill."""
+    manifest = json.loads(PLUGIN_MANIFEST.read_text(encoding="utf-8"))
+    skill = (REPO_ROOT / "SKILL.md").read_text(encoding="utf-8")
+    header = skill.split("---", 2)[1] if skill.startswith("---") else ""
+    match = re.search(r'^name:\s*"([^"]+)"\s*$', header, re.MULTILINE)
+
+    assert match is not None
+    assert match.group(1) == manifest["name"]
