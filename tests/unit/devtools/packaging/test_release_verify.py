@@ -134,7 +134,7 @@ def test_verify_version_markers_rejects_root_skill_name_drift(
     )
 
     with pytest.raises(
-        ReleaseVerificationError, match="must match the root SKILL.md name"
+        ReleaseVerificationError, match=r"must match the root SKILL\.md name"
     ):
         _verify_version_markers(tmp_path, "0.11.0")
 
