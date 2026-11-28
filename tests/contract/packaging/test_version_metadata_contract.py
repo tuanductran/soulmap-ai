@@ -129,16 +129,13 @@ def test_claude_plugin_manifest_matches_marketplace_identity_and_root_skill() ->
     assert plugins[0]["version"] == expected
 
 
+
 def test_root_skill_name_matches_claude_plugin_identity() -> None:
     """Claude.ai's named-folder upload uses the same name as the root Skill."""
     manifest = json.loads(PLUGIN_MANIFEST.read_text(encoding="utf-8"))
     skill = (REPO_ROOT / "SKILL.md").read_text(encoding="utf-8")
     header = skill.split("---", 2)[1] if skill.startswith("---") else ""
-    match = re.search(r'^name:\s*"([^"]+)"\s*, header, re.MULTILINE)
-
-    assert match is not None
-    assert match.group(1) == manifest["name"]
-, header, re.MULTILINE)
+    match = re.search(r'^name:\s*"([^"]+)"\s*$', header, re.MULTILINE)
 
     assert match is not None
     assert match.group(1) == manifest["name"]
