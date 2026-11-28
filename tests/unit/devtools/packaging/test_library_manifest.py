@@ -198,7 +198,7 @@ def test_read_plugin_manifest_requires_one_repository_relative_skill_path(
     payload["skills"] = skills
     _write(tmp_path, ".claude-plugin/plugin.json", json.dumps(payload))
 
-    with pytest.raises(ValueError, match="exactly one Skill path|repository-relative"):
+    with pytest.raises(ValueError, match=r"exactly one Skill path|repository-relative"):
         library._read_plugin_manifest(tmp_path)
 
 
