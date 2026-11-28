@@ -66,10 +66,11 @@ Claude.ai expects a ZIP containing a named Skill directory at the top level, wit
 
 The **.skill** artifact is not a substitute for this named-folder ZIP. See Anthropic's [custom Skill packaging instructions](https://support.Claude.com/en/articles/12512198-how-to-create-custom-skills).
 
-## Other AI assistants
+## AI assistant links
 
-The standard ZIP contains ordinary Markdown knowledge. The following services are provided as links only; this repository does not maintain platform-specific setup guides or claim direct Skill execution for them.
+The standard ZIP contains ordinary Markdown knowledge. Claude is the primary native integration described above. The other services are provided as links only; this repository does not maintain platform-specific setup guides or claim direct Skill execution for them.
 
+- [Claude](https://Claude.ai/)
 - [ChatGPT](https://chatgpt.com/)
 - [Manus](https://manus.im/)
 - [Gemini](https://gemini.google.com/)
