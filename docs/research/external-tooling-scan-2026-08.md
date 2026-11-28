@@ -8,7 +8,7 @@ and read directly; one tool was also run diagnostically against SoulMap's own
 tree to get real numbers instead of guessing from documentation alone.
 
 
-> **Current distribution note (2026-11):** This is historical maintainer research, not a platform integration guide. Claude is now the only maintained native integration. The standard ZIP remains a portable Markdown knowledge archive that other AI tools may read; current link-only destinations are listed in [UPLOAD.md](../operations/UPLOAD.md).
+> **Current distribution note (2026-11):** This is historical maintainer research, not a platform integration guide. The Claude-first distribution changes proposed in PR #1082 make Claude the only maintained native integration. The standard ZIP remains a portable Markdown knowledge archive that other AI tools may read; current link-only destinations are listed in [UPLOAD.md](../operations/UPLOAD.md).
 
 ## Scope
 
