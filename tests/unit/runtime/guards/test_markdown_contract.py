@@ -188,7 +188,7 @@ def _write_integration_guide(
 ) -> Path:
     guide_dir = root / "docs" / "integrations"
     guide_dir.mkdir(parents=True)
-    source = guide_dir / "chatgpt-instructions.md"
+    source = guide_dir / "example-integration.md"
     source.write_text(
         "---\n"
         'title: "Integration guide"\n'
@@ -216,13 +216,13 @@ def test_markdown_contract_accepts_matching_integration_metadata(
 def test_markdown_contract_flags_missing_integration_metadata(tmp_path: Path) -> None:
     guide_dir = tmp_path / "docs" / "integrations"
     guide_dir.mkdir(parents=True)
-    source = guide_dir / "poe-system-prompt.md"
+    source = guide_dir / "example-integration.md"
     source.write_text(
         "---\n"
-        'title: "Poe guide"\n'
+        'title: "Example guide"\n'
         'description: "A platform guide."\n'
         "---\n\n"
-        "# Poe guide\n",
+        "# Example guide\n",
         encoding="utf-8",
     )
 
