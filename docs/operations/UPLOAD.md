@@ -16,7 +16,7 @@ The commands create the release archives and the separate Library manifest. The 
 
 ### dist/soulmap-ai.skill
 
-The Claude Code plugin-aware archive contains the canonical knowledge files plus the complete **.claude-plugin/** metadata directory, including **plugin.json** and **marketplace.json**.
+The Claude Code plugin-aware archive contains the canonical knowledge files plus the two runtime metadata files **.claude-plugin/plugin.json** and **.claude-plugin/marketplace.json**. The repository-only **.claude-plugin/README.md** is excluded.
 
 Use it when you need the Claude Code plugin manifest and marketplace metadata. Extract it before using a local plugin directory or running Claude Code validation. It is not the direct-upload ZIP format for Claude.ai Custom Skills.
 
