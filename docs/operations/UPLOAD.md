@@ -49,13 +49,8 @@ claude plugin validate "$tmp_dir/soulmap-ai" --strict
 claude --plugin-dir "$tmp_dir/soulmap-ai"
 ~~~
 
-The manifest explicitly sets **skills: ["./"]** because the repository also has a default **skills/** directory containing supporting Markdown resources. Claude Code adds the plugin root as an additional Skill directory, which exposes the root **SKILL.md** while preserving the default scan. The **./** path is used instead of **.** for compatibility with Claude Code versions before v2.1.221. The validator checks the plugin manifest and declared component frontmatter; the local plugin launch is the runtime smoke test.
+The manifest explicitly sets **skills: ["./"]** because the repository also has a default **skills/** directory containing supporting Markdown resources. Claude Code adds the plugin root as an additional Skill directory, which exposes the root **SKILL.md** while preserving the default scan. The **./** path is used instead of **.** because **.** failed manifest validation before Claude Code v2.1.221. The **displayName** field requires Claude Code v2.1.143 or later. The validator checks the plugin manifest and declared component frontmatter; the local plugin launch is the runtime smoke test.
 
-For a local smoke test, load the extracted plugin directory:
-
-~~~bash
-claude --plugin-dir "$tmp_dir/soulmap-ai"
-~~~
 
 The Git marketplace catalog supports repository-based Claude Code distribution. Public community submission is a separate review process; follow the [Claude Code plugin sharing and submission guide](https://code.claude.com/docs/en/plugins), with the [Claude.ai submission form](https://claude.ai/admin-settings/directory/submissions/plugins/new) for eligible Team/Enterprise organizations or the [Anthropic Console submission form](https://platform.claude.com/plugins/submit) for individual authors.
 
