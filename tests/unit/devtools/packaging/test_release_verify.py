@@ -84,7 +84,7 @@ def test_verify_version_markers_checks_plugin_and_marketplace_identity(
     )
     (plugin_dir / "marketplace.json").write_text(
         '{"name":"soulmap-ai","version":"0.11.0","plugins":['
-        '{"name":"soulmap-ai","version":"0.11.0","source":"./"}]}\n',
+        '{"name":"soulmap-ai","version":"0.11.0","source":"./","skills":["./"]}]}\n',
         encoding="utf-8",
     )
 
@@ -129,12 +129,38 @@ def test_verify_version_markers_rejects_root_skill_name_drift(
     )
     (plugin_dir / "marketplace.json").write_text(
         '{"name":"soulmap-ai","version":"0.11.0","plugins":['
-        '{"name":"soulmap-ai","version":"0.11.0","source":"./"}]}\n',
+        '{"name":"soulmap-ai","version":"0.11.0","source":"./","skills":["./"]}]}\n',
         encoding="utf-8",
     )
 
     with pytest.raises(
         ReleaseVerificationError, match=r"must match the root SKILL\.md name"
+    ):
+        _verify_version_markers(tmp_path, "0.11.0")
+
+
+def test_verify_version_markers_rejects_marketplace_skill_path_drift(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "SKILL.md").write_text(
+        '---\nname: "soulmap-ai"\nversion: "0.11.0"\n---\n# Skill\n',
+        encoding="utf-8",
+    )
+    plugin_dir = tmp_path / ".claude-plugin"
+    plugin_dir.mkdir()
+    (plugin_dir / "plugin.json").write_text(
+        '{"name":"soulmap-ai","version":"0.11.0","skills":["./"]}\n',
+        encoding="utf-8",
+    )
+    (plugin_dir / "marketplace.json").write_text(
+        '{"name":"soulmap-ai","version":"0.11.0","plugins":['
+        '{"name":"soulmap-ai","version":"0.11.0","source":"./",'
+        '"skills":["./skills/other"]}]}\n',
+        encoding="utf-8",
+    )
+
+    with pytest.raises(
+        ReleaseVerificationError, match="plugin Skill paths must match"
     ):
         _verify_version_markers(tmp_path, "0.11.0")
 
