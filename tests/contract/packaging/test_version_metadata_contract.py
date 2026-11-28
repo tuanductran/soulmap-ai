@@ -129,7 +129,6 @@ def test_claude_plugin_manifest_matches_marketplace_identity_and_root_skill() ->
     assert plugins[0]["version"] == expected
 
 
-
 def test_root_skill_name_matches_claude_plugin_identity() -> None:
     """Claude.ai's named-folder upload uses the same name as the root Skill."""
     manifest = json.loads(PLUGIN_MANIFEST.read_text(encoding="utf-8"))
