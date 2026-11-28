@@ -116,6 +116,15 @@ def _verify_version_markers(repo_root: Path, version: str) -> list[str]:
         raise ReleaseVerificationError(
             ".claude-plugin/plugin.json: name must be a non-empty string"
         )
+    skill_manifest = repo_root / "SKILL.md"
+    skill_front_matter = _front_matter(
+        skill_manifest.read_text(encoding="utf-8"), Path("SKILL.md")
+    )
+    if skill_front_matter.get("name") != plugin_name:
+        raise ReleaseVerificationError(
+            ".claude-plugin/plugin.json: name must match the root SKILL.md name "
+            f"{skill_front_matter.get('name', '<missing>')!r}"
+        )
     if manifest.get("version") != version:
         raise ReleaseVerificationError(
             f".claude-plugin/plugin.json: version must be {version}, got {manifest.get('version', '<missing>')}"
