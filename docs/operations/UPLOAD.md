@@ -51,20 +51,20 @@ claude --plugin-dir "$tmp_dir/soulmap-ai"
 
 The manifest explicitly sets **skills: ["./"]** because the repository also has a **skills/** directory. In general, custom **skills** paths add to the default scan; for a marketplace entry whose **source** resolves to the marketplace root (**./** here), a declared **skills** path replaces the default scan. This is intentional: the root **SKILL.md** is the only Skill entrypoint, while files under **skills/** remain supporting Markdown resources referenced by that Skill, not separately registered Skills. The **./** path is used instead of **.** because **.** failed manifest validation before Claude Code v2.1.221. The **displayName** field requires Claude Code v2.1.143 or later. The validator checks the plugin manifest and declared component frontmatter; the local plugin launch is the runtime smoke test.
 
-The Git marketplace catalog supports repository-based Claude Code distribution. Public community submission is a separate review process; follow the [Claude Code plugin sharing and submission guide](https://code.claude.com/docs/en/plugins), with the [Claude.ai submission form](https://claude.ai/admin-settings/directory/submissions/plugins/new) for eligible Team/Enterprise organizations or the [Anthropic Console submission form](https://platform.claude.com/plugins/submit) for individual authors.
+The Git marketplace catalog supports repository-based Claude Code distribution. Public community submission is a separate review process; follow the [Claude Code plugin sharing and submission guide](https://code.Claude.com/docs/en/plugins), with the [Claude.ai submission form](https://Claude.ai/admin-settings/directory/submissions/plugins/new) for eligible Team/Enterprise organizations or the [Anthropic Console submission form](https://platform.Claude.com/plugins/submit) for individual authors.
 
 ## Claude.ai Custom Skills workflow
 
 Claude.ai expects a ZIP containing a named Skill directory at the top level, with a lowercase **skill.md** file inside it. The repository keeps its canonical entrypoint as uppercase **SKILL.md**; rename it only in a temporary Claude.ai staging copy.
 
-1. Build the standard archive with **uv run soulmap build**.
+1. Build the standard archive with `uv run soulmap build`.
 2. Extract **dist/soulmap-ai.zip** into a directory named **soulmap-ai/**.
 3. Rename **soulmap-ai/SKILL.md** to **soulmap-ai/skill.md** in that staging copy.
 4. Create a ZIP of the **soulmap-ai/** folder itself. Do not ZIP only its contents.
 5. In Claude, open **Customize → Skills → + → Create skill → Upload a skill**.
 6. Upload the ZIP, enable the Skill, and test representative prompts.
 
-The **.skill** artifact is not a substitute for this named-folder ZIP. See Anthropic's [custom Skill packaging instructions](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills).
+The **.skill** artifact is not a substitute for this named-folder ZIP. See Anthropic's [custom Skill packaging instructions](https://support.Claude.com/en/articles/12512198-how-to-create-custom-skills).
 
 ## Other AI assistants
 
