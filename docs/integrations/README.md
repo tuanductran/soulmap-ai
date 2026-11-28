@@ -86,7 +86,7 @@ claude plugin validate "$tmp_dir/skills" --strict
 claude --plugin-dir "$tmp_dir/skills/soulmap-ai"
 ~~~
 
-The first validation checks the plugin manifest and plugin components. The second checks the root **SKILL.md** as a Skill inside a directory named **skills**. This two-pass check is necessary because the plugin validator does not inspect a root-level **SKILL.md** during a plugin-directory run. Use a Claude Code version that supports validating component directories.
+The direct-file validations check the plugin and marketplace manifests. The plugin-directory validation checks its declared component paths. The final validation checks the root **SKILL.md** as a Skill inside a directory named **skills**. This separate Skill check is necessary because the plugin validator does not inspect a root-level **SKILL.md** during a plugin-directory run. The parent-directory check requires Claude Code **v2.1.233 or later**.
 
 Test representative prompts and confirm the Skill loads the linked doctrine and supporting knowledge. CLI validation does not replace the repository's tests, safety evaluations, packaging checks, or a live behavior review.
 
