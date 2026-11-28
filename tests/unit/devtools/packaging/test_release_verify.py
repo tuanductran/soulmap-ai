@@ -27,7 +27,7 @@ def _write_guides(root: Path, *, version: str = "0.11.0") -> None:
         path.write_text(front_matter + "# Guide\n", encoding="utf-8")
 
 
-def test_verify_integrations_accepts_all_supported_guides(tmp_path: Path) -> None:
+def test_verify_claude_integration_guide(tmp_path: Path) -> None:
     _write_guides(tmp_path)
 
     results = _verify_integrations(tmp_path, "0.11.0")
@@ -133,7 +133,9 @@ def test_verify_version_markers_rejects_root_skill_name_drift(
         encoding="utf-8",
     )
 
-    with pytest.raises(ReleaseVerificationError, match="must match the root SKILL.md name"):
+    with pytest.raises(
+        ReleaseVerificationError, match="must match the root SKILL.md name"
+    ):
         _verify_version_markers(tmp_path, "0.11.0")
 
 
