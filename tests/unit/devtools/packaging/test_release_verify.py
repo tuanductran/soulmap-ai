@@ -159,9 +159,7 @@ def test_verify_version_markers_rejects_marketplace_skill_path_drift(
         encoding="utf-8",
     )
 
-    with pytest.raises(
-        ReleaseVerificationError, match="plugin Skill paths must match"
-    ):
+    with pytest.raises(ReleaseVerificationError, match="plugin Skill paths must match"):
         _verify_version_markers(tmp_path, "0.11.0")
 
 
