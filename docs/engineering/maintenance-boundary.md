@@ -34,7 +34,7 @@ These areas can exist, but must remain clearly secondary to the core:
 
 - spiritual or symbolic extensions that sit outside the main product promise
 - local workflow assets under `.claude/`
-- future platform adapters beyond the current Claude-first flow
+- additional non-Claude platform adapters (outside the current Claude-first scope)
 
 Optional layers must never make the repo harder to understand than the core itself.
 
@@ -47,7 +47,7 @@ Do not add these unless there is a real, current need:
 - a database layer
 - authentication or user account systems
 - background jobs or infra-heavy deployment logic
-- multiple platform adapters for tools you are not actively using
+- platform adapters for other AI tools without an explicit maintainer decision to expand scope
 - new frameworks that are not required by the current SoulMap doctrine
 - extra docs that only restate what is already clear elsewhere
 
