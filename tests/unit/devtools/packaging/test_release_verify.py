@@ -84,7 +84,7 @@ def test_verify_version_markers_checks_plugin_and_marketplace_identity(
     )
     (plugin_dir / "marketplace.json").write_text(
         '{"name":"soulmap-ai","version":"0.11.0","plugins":['
-        '{"name":"soulmap-ai","version":"0.11.0","source":"./","skills":["./"]}]}\n',
+        '{"name":"soulmap-ai","version":"0.11.0","source":"./"}]}\n',
         encoding="utf-8",
     )
 
@@ -129,7 +129,7 @@ def test_verify_version_markers_rejects_root_skill_name_drift(
     )
     (plugin_dir / "marketplace.json").write_text(
         '{"name":"soulmap-ai","version":"0.11.0","plugins":['
-        '{"name":"soulmap-ai","version":"0.11.0","source":"./","skills":["./"]}]}\n',
+        '{"name":"soulmap-ai","version":"0.11.0","source":"./"}]}\n',
         encoding="utf-8",
     )
 
@@ -139,7 +139,7 @@ def test_verify_version_markers_rejects_root_skill_name_drift(
         _verify_version_markers(tmp_path, "0.11.0")
 
 
-def test_verify_version_markers_rejects_marketplace_skill_path_drift(
+def test_verify_version_markers_rejects_marketplace_skill_override(
     tmp_path: Path,
 ) -> None:
     (tmp_path / "SKILL.md").write_text(
@@ -159,7 +159,10 @@ def test_verify_version_markers_rejects_marketplace_skill_path_drift(
         encoding="utf-8",
     )
 
-    with pytest.raises(ReleaseVerificationError, match="plugin Skill paths must match"):
+    with pytest.raises(
+        ReleaseVerificationError,
+        match="Skill paths must be declared only in .claude-plugin/plugin.json",
+    ):
         _verify_version_markers(tmp_path, "0.11.0")
 
 
