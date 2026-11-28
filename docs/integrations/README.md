@@ -72,21 +72,17 @@ The manifest is optional in Claude Code generally, but SoulMap keeps it explicit
 
 ### Validate and test
 
-Validate the built plugin artifact, not the repository checkout. The checkout contains a root **CLAUDE.md** for maintainer instructions; Claude Code warns about that file in a plugin root, and the plugin validator does not inspect a root **SKILL.md** during the same plugin-directory run.
+Validate the built plugin artifact so the CLI checks the exact files that will ship. The repository root also contains a maintainer **CLAUDE.md**; Claude Code does not load that file as plugin context, and it is excluded from the release archives.
 
 ~~~bash
 uv run soulmap build
 tmp_dir="$(mktemp -d)"
-mkdir -p "$tmp_dir/skills"
-unzip -q dist/soulmap-ai.skill -d "$tmp_dir/skills/soulmap-ai"
-claude plugin validate "$tmp_dir/skills/soulmap-ai/.claude-plugin/plugin.json" --strict
-claude plugin validate "$tmp_dir/skills/soulmap-ai/.claude-plugin/marketplace.json" --strict
-claude plugin validate "$tmp_dir/skills/soulmap-ai" --strict
-claude plugin validate "$tmp_dir/skills" --strict
-claude --plugin-dir "$tmp_dir/skills/soulmap-ai"
+unzip -q dist/soulmap-ai.skill -d "$tmp_dir/soulmap-ai"
+claude plugin validate "$tmp_dir/soulmap-ai" --strict
+claude --plugin-dir "$tmp_dir/soulmap-ai"
 ~~~
 
-The direct-file validations check the plugin and marketplace manifests. The plugin-directory validation checks its declared component paths. The final validation checks the root **SKILL.md** as a Skill inside a directory named **skills**. This separate Skill check is necessary because the plugin validator does not inspect a root-level **SKILL.md** during a plugin-directory run. The parent-directory check requires Claude Code **v2.1.233 or later**.
+The manifest explicitly sets **skills: ["./"]** because the repository also has a default **skills/** directory containing supporting Markdown resources. Claude Code adds the plugin root as an additional Skill directory, which exposes the root **SKILL.md** while preserving the default scan. The **./** path is used instead of **.** for compatibility with Claude Code versions before v2.1.221. The validator checks the plugin manifest and declared component frontmatter; the local plugin launch is the runtime smoke test.
 
 Test representative prompts and confirm the Skill loads the linked doctrine and supporting knowledge. CLI validation does not replace the repository's tests, safety evaluations, packaging checks, or a live behavior review.
 
