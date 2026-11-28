@@ -12,8 +12,8 @@ The canonical manifest reference is the [Claude Code plugin manifest reference](
 ## Manifest contract
 
 - The manifest lives at **.claude-plugin/plugin.json**.
-- The plugin identifier is **soulmap-ai**; **displayName** is the user-facing label.
-- The single shipped Skill entrypoint is the repository-root **SKILL.md**. The manifest explicitly declares **skills: ["./"]** so Claude Code scans the plugin root for that entrypoint.
+- The plugin identifier is **soulmap-ai**; **displayName** is the user-facing label and requires Claude Code **v2.1.143 or later**.
+- The single shipped Skill entrypoint is the repository-root **SKILL.md**. The manifest explicitly declares **skills: ["./"]** because the repository also has a default **skills/** directory. This adds the plugin root as an additional Skill path while preserving the default scan.
 - Supporting reflective knowledge remains in the root **skills/** directory. These Markdown files are resources referenced by the root Skill, not independent Skill entrypoints.
 - The manifest is metadata only. Product doctrine and behavioral guidance stay in **SOULMAP.md** and **skills/**.
 
