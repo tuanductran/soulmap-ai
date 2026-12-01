@@ -39,6 +39,17 @@ def test_weekly_governance_preserves_command_order(tmp_path: Path) -> None:
     )
 
 
+def test_weekly_governance_uses_single_supported_build_command() -> None:
+    build_command = ("uv", "run", "soulmap", "build")
+    build_commands = [
+        command
+        for command in ARTIFACT_COMMANDS
+        if command[: len(build_command)] == build_command
+    ]
+
+    assert build_commands == [build_command]
+
+
 def test_weekly_governance_writes_success_summary(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
