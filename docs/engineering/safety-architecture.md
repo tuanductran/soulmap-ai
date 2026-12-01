@@ -209,7 +209,7 @@ Concretely, in order:
    unchanged.
 
 The gate is also a standalone CLI entrypoint
-(`python -m soulmap.runtime.guards.response_safety_gate`), documented in
+(`uv run python -m soulmap.runtime.guards.response_safety_gate`), documented in
 [`API.md`](API.md#safety-gate), independent of the selector's own entrypoint.
 That independence is intentional, not incidental: it is what lets the gate
 serve as a real second checkpoint rather than an inlined part of the

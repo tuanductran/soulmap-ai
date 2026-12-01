@@ -182,7 +182,7 @@ introduce a second source of truth for priority, numeric policy, or semantic sig
 Detectors can be run standalone via CLI:
 
 ```bash
-echo '{"messages": [...]}' | python -m soulmap.runtime.detectors.dependency_detector
+echo '{"messages": [...]}' | uv run python -m soulmap.runtime.detectors.dependency_detector
 ```
 
 This works automatically if your module follows the `if __name__ == "__main__"` pattern.

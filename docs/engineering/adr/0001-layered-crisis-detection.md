@@ -113,7 +113,7 @@ subsumes the other:
   selector's current structure, every branch does).
 - **The gate is also a standalone entrypoint.** `response_safety_gate.py`
   is independently invocable as its own CLI
-  (`python -m soulmap.runtime.guards.response_safety_gate`), documented in
+  (`uv run python -m soulmap.runtime.guards.response_safety_gate`), documented in
   [`docs/engineering/API.md`](../API.md#safety-gate) with its own JSON
   contract. In that context, the gate's own `detect_crisis()` call is not
   redundant at all - it is the only crisis check that runs, because there

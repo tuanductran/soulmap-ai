@@ -47,12 +47,12 @@ The stable mapping between runtime consumers and Markdown sources is centralized
 second knowledge base. Detector code should consume stable source identifiers rather
 than duplicating repository paths.
 
-The `soulmap audit-knowledge` command reports Python configuration usage and orphaned
+The `uv run soulmap audit-knowledge` command reports Python configuration usage and orphaned
 constants, detects duplicate phrases between Python and Markdown, and flags exact phrase
 overlaps between detector code and Markdown knowledge. It does not replace the
 source-registry audit.
 
-The separate `soulmap audit-knowledge-ownership` command checks the runtime source
+The separate `uv run soulmap audit-knowledge-ownership` command checks the runtime source
 boundary: calls to `runtime_skill_path()` must use literal identifiers registered in
 `source_registry.py`; registered sources must have runtime consumers; and direct
 `default_skill_path()` calls that bypass the registry are reported. This command does
@@ -108,8 +108,8 @@ The default answer to migrating these modules is no.
 These rules apply to any future change to detection phrase lists, loader utilities,
 or the Markdown sections that back them:
 
-- Audit before changing. Run `soulmap audit-knowledge` for config/phrase drift and
-  `soulmap audit-knowledge-ownership` for source-registry boundaries before touching
+- Audit before changing. Run `uv run soulmap audit-knowledge` for config/phrase drift and
+  `uv run soulmap audit-knowledge-ownership` for source-registry boundaries before touching
   any phrase list or loader.
 - The repository is the source of truth. This document and prior summaries are not
   a substitute for running the audit tooling and reading the current code.
@@ -129,13 +129,12 @@ or the Markdown sections that back them:
 
 Run the full suite before merging any change to the knowledge layer:
 
-- `soulmap format`
-- `soulmap audit-knowledge`
-- `soulmap lint`
-- `pyright`
-- `pytest`
-- `soulmap eval-groups`
-- `soulmap eval-markdown-contracts`
-- `soulmap eval-responses`
+- `uv run soulmap format`
+- `uv run soulmap audit-knowledge`
+- `uv run soulmap lint`
+- `uv run soulmap test -n auto -q`
+- `uv run soulmap eval-groups`
+- `uv run soulmap eval-markdown-contracts`
+- `uv run soulmap eval-responses`
 - the safety evaluation suite
 - `git diff --check`

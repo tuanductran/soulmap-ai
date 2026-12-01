@@ -142,8 +142,8 @@ surfaces creates silent drift between documentation and runtime behavior.
 
 ### Why it is intentional
 
-`soulmap audit-knowledge` checks phrase/configuration drift; it is not a complete
-ownership or packaging audit. `soulmap audit-knowledge-ownership` checks source
+`uv run soulmap audit-knowledge` checks phrase/configuration drift; it is not a complete
+ownership or packaging audit. `uv run soulmap audit-knowledge-ownership` checks source
 registry usage and direct-path bypasses. Read the current parser and consumer when
 classifying a Markdown section, and use packaging/artifact verification for claims
 about what ships. Each semantic phrase and executable value should still have one
@@ -641,7 +641,7 @@ calls the combined pack; it has no knowledge of which language matched.
 
 The SoulMap evaluation tooling has separate deterministic suites for routing,
 response contracts, Markdown synchronization, safety regressions, and advisory
-response quality. The response-quality evaluator (`soulmap eval-response-quality`)
+response quality. The response-quality evaluator (`uv run soulmap eval-response-quality`)
 grades generated/reference text against a deterministic rubric; it does not use
 LLM inference or claim to measure the full emotional appropriateness of live
 host-generated responses.
@@ -678,10 +678,10 @@ appropriate or that the fixture set represents every user situation.
 
 | Command | Tests | Does not test |
 | --- | --- | --- |
-| `soulmap eval-responses` | Reference response structure, validator behavior, and wording fixtures | Live host-generated response quality |
-| `soulmap eval-response-quality` | Advisory rubric checks over generated/reference fixtures and explicit quality/safety near misses | Full semantic or emotional appropriateness of live responses |
-| `soulmap eval-groups` | Framework grouping and routing correctness | Routing edge cases outside defined group fixtures |
-| `soulmap eval-markdown-contracts` | Markdown contract sync with runtime | Detection phrase completeness |
+| `uv run soulmap eval-responses` | Reference response structure, validator behavior, and wording fixtures | Live host-generated response quality |
+| `uv run soulmap eval-response-quality` | Advisory rubric checks over generated/reference fixtures and explicit quality/safety near misses | Full semantic or emotional appropriateness of live responses |
+| `uv run soulmap eval-groups` | Framework grouping and routing correctness | Routing edge cases outside defined group fixtures |
+| `uv run soulmap eval-markdown-contracts` | Markdown contract sync with runtime | Detection phrase completeness |
 | `tests/eval_regression/test_safety_evals.py` | Safety-critical routing scenarios | General response quality |
 
 ### Related documentation
@@ -720,8 +720,8 @@ knowledge contract.
 ### Audit before changing the knowledge layer
 
 Before modifying a semantic phrase list or Markdown section consumed by a
-detector, run `soulmap audit-knowledge` and inspect the actual parser and consumer.
-After source-registry changes, also run `soulmap audit-knowledge-ownership`.
+detector, run `uv run soulmap audit-knowledge` and inspect the actual parser and consumer.
+After source-registry changes, also run `uv run soulmap audit-knowledge-ownership`.
 Neither command verifies the complete shipped artifact; use the packaging and
 artifact-verification checks for that boundary.
 

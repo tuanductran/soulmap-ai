@@ -37,7 +37,7 @@ response guidance itself changes.
 
 ## Audit command responsibilities
 
-### `soulmap audit-knowledge`
+### `uv run soulmap audit-knowledge`
 
 The implementation in `src/soulmap/devtools/audit/knowledge.py`:
 
@@ -48,7 +48,7 @@ The implementation in `src/soulmap/devtools/audit/knowledge.py`:
 
 It is a configuration/phrase-drift audit. It is not the source-registry ownership audit.
 
-### `soulmap audit-knowledge-ownership`
+### `uv run soulmap audit-knowledge-ownership`
 
 The implementation in `src/soulmap/devtools/audit/ownership.py`:
 

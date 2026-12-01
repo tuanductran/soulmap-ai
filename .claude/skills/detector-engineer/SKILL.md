@@ -297,7 +297,7 @@ This ensures consistent handling of quotes, whitespace, and common text variatio
 Test your detector from the command line:
 
 ```bash
-echo '{"messages": [{"role": "user", "content": "test input"}]}' | python -m soulmap.runtime.detectors.your_detector
+echo '{"messages": [{"role": "user", "content": "test input"}]}' | uv run python -m soulmap.runtime.detectors.your_detector
 ```
 
 Expected output shape is detector-specific. For a detector that exposes these fields, it may look like:

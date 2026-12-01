@@ -8,7 +8,7 @@ JSON in, JSON out.
 Entrypoint:
 
 ```bash
-python -m soulmap.runtime.routing.framework_selector
+uv run python -m soulmap.runtime.routing.framework_selector
 ```
 
 Input: a JSON object via stdin:
@@ -125,7 +125,7 @@ Error output:
 Many detectors also support JSON via stdin:
 
 ```bash
-echo '{"message":"..."}' | python -m soulmap.runtime.detectors.grief_detector
+echo '{"message":"..."}' | uv run python -m soulmap.runtime.detectors.grief_detector
 ```
 
 The exact contract varies by module.
@@ -139,7 +139,7 @@ The SoulMap AI knowledge base is stored as Markdown under `skills/`.
 Entrypoint:
 
 ```bash
-python -m soulmap.runtime.guards.response_safety_gate
+uv run python -m soulmap.runtime.guards.response_safety_gate
 ```
 
 Purpose:
@@ -152,7 +152,7 @@ Purpose:
 Entrypoint:
 
 ```bash
-python -m soulmap.runtime.guards.response_contract
+uv run python -m soulmap.runtime.guards.response_contract
 ```
 
 Purpose:
@@ -165,7 +165,7 @@ Purpose:
 Entrypoint:
 
 ```bash
-python -m soulmap.runtime.guards.resource_sanitizer
+uv run python -m soulmap.runtime.guards.resource_sanitizer
 ```
 
 Input:
@@ -184,7 +184,7 @@ one-question structure rules from `SOULMAP.md`.
 Entrypoint:
 
 ```bash
-python -m soulmap.runtime.guards.response_safety_contract
+uv run python -m soulmap.runtime.guards.response_safety_contract
 ```
 
 Input:
