@@ -92,7 +92,7 @@ evidence support this, not just code appearance:
   further confirms the gate runs as a distinct, separately-logged module
   even when reached through the selector.
 - **`response_safety_gate.py` is also a standalone CLI entrypoint**
-  (`python -m soulmap.runtime.guards.response_safety_gate`), documented
+  (`uv run python -m soulmap.runtime.guards.response_safety_gate`), documented
   with its own JSON-in/JSON-out contract in `docs/engineering/API.md`, independent of
   `framework_selector.py`'s entrypoint. It is designed to be callable by
   something other than the current selector - e.g. a future or alternate
