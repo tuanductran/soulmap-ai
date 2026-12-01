@@ -200,7 +200,10 @@ Purpose:
 - Validate a generated response's content against SoulMap's non-negotiable safety
   categories before it reaches the user: diagnosis, prediction presented as fact,
   dependency reinforcement, guru positioning, excessive certainty, and loss of user
-  independence (Issue #132).
+  independence, and spiritual claims presented as fact (Issue #132).
+- The public category IDs are `diagnosis`, `prediction_as_fact`,
+  `dependency_reinforcement`, `guru_positioning`, `excessive_certainty`,
+  `loss_of_independence`, and `spiritual_claim_as_fact`.
 - This is content validation, distinct from `response_contract.py` (structure/style)
   and `resource_sanitizer.py` (banned vocabulary). It detects violations only - it
   never generates, rewrites, or regenerates the response.
