@@ -5,6 +5,19 @@ All notable changes to this repository will be documented in this file.
 This project is content-first (knowledge base + scripts). Versioning communicates
 stability and breaking changes in behavior.
 
+## v0.16.0 (2026-12-02)
+
+### Feat
+
+- **claude**: add plugin manifest and focus integration docs
+- **dev**: watch source changes and audit repository resources
+
+### Fix
+
+- **governance**: use canonical build command (#1083)
+- **skills**: replace stale master-prompt reference in research-backing (#1080)
+- **audit**: resolve Docker Action container-root imports (#1073)
+
 ## v0.15.1 (2026-11-21)
 
 ### Fix

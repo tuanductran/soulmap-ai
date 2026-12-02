@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "soulmap-ai",
   "displayName": "SoulMap AI",
-  "version": "0.15.1",
+  "version": "0.16.0",
   "description": "A reflective companion Skill with grounded frameworks, safety boundaries, and a consistent voice.",
   "author": {
     "name": "Tuan Duc Tran",
