@@ -2,7 +2,7 @@
 title: "SoulMap AI, Claude integration guide"
 description: "Claude Code plugin manifest, Claude.ai Custom Skills packaging, and Claude deployment guidance."
 doctrine_source: "SOULMAP.md"
-soulmap_version: "0.15.1"
+soulmap_version: "0.16.0"
 ---
 
 # Claude integration guide
