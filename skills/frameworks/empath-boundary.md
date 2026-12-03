@@ -1,8 +1,3 @@
----
-name: "empath-boundary"
-description: "Reflective framework for people who describe feeling as though they absorb others' emotions and struggle to distinguish their own experience from others' feelings. Addresses overwhelm described in energetic terms and boundary confusion without asserting literal emotional or energy transfer."
----
-
 # Empath boundary framework
 
 ## Purpose
