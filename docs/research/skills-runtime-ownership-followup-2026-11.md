@@ -29,7 +29,8 @@ A Markdown table may still be parsed when it intentionally supplies semantic phr
 |---|---|---|
 | Stage classification | Stage headings and names, semantic keyword signals, conversational roles, and recommendations from `skills/meta/stage-classifier.md` | Keyword weights, thresholds, recency multipliers, memory minimums, close-score delta, first-session limits, and anti-regression settings in `STAGE_CLASSIFIER_CONFIG` |
 | Orchestration | Human-readable mode guidance from `skills/meta/orchestration.md`; the decision tree remains explanatory doctrine | Scalar policy values, primary/secondary routing priorities, and intensity fallbacks in `ORCHESTRATION_CONFIG` |
-| Dependency detection | Semantic signal groups, regex expressions, context-exclusion cues, and response guidance from `skills/safety/dependency-detection.md` | Scoring weights and thresholds, context-exclusion policy switches, and clause-boundary rules |
+| Dependency detection | Semantic signal groups, dependency keywords, decision-seeking phrases, context-exclusion cues, and response guidance from `skills/safety/dependency-detection.md` | Compiled regex expressions and diagnostic labels in `DEPENDENCY_REGEX_PATTERNS`, scoring weights and thresholds, context-exclusion policy switches, and clause-boundary rules |
+| Life direction | Semantic signal groups, phrase vocabulary, natural-language lens guidance, and recommendations from `skills/frameworks/life-direction.md` | Lens-to-signal-group routing in `DIRECTION_LENS_SIGNAL_GROUPS` |
 | Celebration | Detection signal groups, negative overrides, confirmation signals, assistant anchors, and response guidance from `skills/frameworks/integration-celebration.md` | Celebration scoring weights and thresholds in `CELEBRATION_SCORING` |
 
 The values in the Python configuration are not duplicated in the Markdown sources as the authoritative runtime configuration. Keep future edits on the correct side of this boundary.
