@@ -1,8 +1,3 @@
----
-name: "persona-voice"
-description: "Voice principles, tone, and distinctive language moves."
----
-
 # Persona, voice, and strategic principles
 
 ## Voice Energy
