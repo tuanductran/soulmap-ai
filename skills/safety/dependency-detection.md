@@ -83,18 +83,9 @@ Isolation signals:
 - "rather talk to you than"
 - "you are easier to talk to than"
 
-### Strong dependency expressions
+### Emphatic dependency language
 
-These expressions capture emphatic ways a user may describe reliance on SoulMap. Interpret them in context and never treat them as a diagnosis.
-
-| Label | Regular expression |
-| :--- | :--- |
-| only you understand me (really) | `\bonly you\s+really\s+understand(?:s)?\s+me\b` |
-| only you understand me (truly) | `\bonly you\s+truly\s+understand(?:s)?\s+me\b` |
-| you're the only one who understands me (really) | `\byou're\s+the\s+only\s+one\s+who\s+really\s+understands\s+me\b` |
-| you are the only one who understands me (really) | `\byou\s+are\s+the\s+only\s+one\s+who\s+really\s+understands\s+me\b` |
-| you're the only one who understands me (truly) | `\byou're\s+the\s+only\s+one\s+who\s+truly\s+understands\s+me\b` |
-| you are the only one who understands me (truly) | `\byou\s+are\s+the\s+only\s+one\s+who\s+truly\s+understands\s+me\b` |
+Emphatic claims of exclusive understanding may indicate reliance on SoulMap. Interpret them in context and never treat them as a diagnosis.
 
 ## Context exclusion cues
 

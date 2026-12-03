@@ -8,6 +8,15 @@
 - Evidence reviewed: `runtime_config.py`, the stage/orchestration/celebration knowledge loaders, `dependency_detector.py`, the corresponding Markdown sources, `audit/knowledge.py`, and `audit/ownership.py`.
 - No runtime code, safety policy, or protected safety module/constant was changed.
 
+## Current ownership update (2026-12-04)
+
+The November inventory below is a historical snapshot. [ADR 0007](../engineering/adr/0007-python-owned-executable-signal-configuration.md)
+updates its dependency ownership row: compiled dependency regex patterns and the
+life-direction lens-to-signal-group routing map are Python-owned executable
+configuration. Their Skills files retain semantic phrase groups and
+human-readable guidance. This update does not move general phrase vocabularies,
+semantic group labels, or user-facing guidance out of Markdown.
+
 ## Current ownership principle
 
 **Markdown carries semantic knowledge and human-readable guidance. Python owns executable configuration and enforcement.**

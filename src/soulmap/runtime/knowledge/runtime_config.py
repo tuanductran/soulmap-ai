@@ -1,4 +1,4 @@
-"""Python-owned runtime configuration; Markdown contains semantic knowledge only."""
+"""Python-owned runtime configuration; Markdown contains semantic knowledge and guidance."""
 
 from typing import Any
 
@@ -82,6 +82,30 @@ DEPENDENCY_SCORING: dict[str, int] = {
     "Moderate dependency threshold": 1,
 }
 
+DEPENDENCY_REGEX_PATTERNS: tuple[tuple[str, str], ...] = (
+    (
+        "only you understand me (really)",
+        r"\bonly you\s+really\s+understand(?:s)?\s+me\b",
+    ),
+    ("only you understand me (truly)", r"\bonly you\s+truly\s+understand(?:s)?\s+me\b"),
+    (
+        "you're the only one who understands me (really)",
+        r"\byou're\s+the\s+only\s+one\s+who\s+really\s+understands\s+me\b",
+    ),
+    (
+        "you are the only one who understands me (really)",
+        r"\byou\s+are\s+the\s+only\s+one\s+who\s+really\s+understands\s+me\b",
+    ),
+    (
+        "you're the only one who understands me (truly)",
+        r"\byou're\s+the\s+only\s+one\s+who\s+truly\s+understands\s+me\b",
+    ),
+    (
+        "you are the only one who understands me (truly)",
+        r"\byou\s+are\s+the\s+only\s+one\s+who\s+truly\s+understands\s+me\b",
+    ),
+)
+
 DEPENDENCY_CONTEXT_POLICY: dict[str, bool] = {
     "third-party attribution": False,
     "hypothetical framing": False,
@@ -103,6 +127,14 @@ DEPENDENCY_CLAUSE_BOUNDARIES: list[str] = [
     "and i",
     ", i",
 ]
+
+DIRECTION_LENS_SIGNAL_GROUPS: dict[str, tuple[str, ...]] = {
+    "meaning": ("meaning",),
+    "energy": ("energy",),
+    "respect": ("should_vs_want", "comparison"),
+    "misalignment": ("misalignment",),
+    "default": (),
+}
 
 CELEBRATION_SCORING: dict[str, int] = {
     "Win or completion weight": 3,

@@ -3,6 +3,8 @@
 from typing import cast
 
 from soulmap.runtime.detectors.direction_detector import detect_direction_need
+from soulmap.runtime.knowledge.runtime_config import DIRECTION_LENS_SIGNAL_GROUPS
+from soulmap.runtime.knowledge.runtime_registry import runtime_skill_path
 
 
 def test_lostness_is_detected() -> None:
@@ -163,7 +165,26 @@ def test_suggested_lens_defaults_to_meaning_when_no_lens_keywords_present() -> N
     result = detect_direction_need("I feel completely lost.")
 
     assert result["direction_detected"] is True
-    assert result["suggested_lens"] is not None
+    assert (
+        result["suggested_lens"]
+        == "start with what feels meaningful as the opening lens"
+    )
+
+
+def test_lens_signal_routing_is_python_owned_and_skill_keeps_only_guidance() -> None:
+    assert DIRECTION_LENS_SIGNAL_GROUPS == {
+        "meaning": ("meaning",),
+        "energy": ("energy",),
+        "respect": ("should_vs_want", "comparison"),
+        "misalignment": ("misalignment",),
+        "default": (),
+    }
+
+    content = runtime_skill_path("life-direction").read_text(encoding="utf-8")
+    assert "### Lens signals" not in content
+    assert "| Lens | Signal groups |" not in content
+    assert "### Lens routing" in content
+    assert "start with what feels meaningful as the opening lens" in content
 
 
 def test_recommendation_never_prescribes_a_direction() -> None:

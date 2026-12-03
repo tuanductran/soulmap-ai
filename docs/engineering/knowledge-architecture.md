@@ -5,10 +5,11 @@ alongside routing and safety enforcement, see
 [`docs/engineering/safety-architecture.md`](safety-architecture.md).
 
 Detectors in `src/soulmap/runtime/` combine semantic knowledge from Markdown skill
-files with executable policy owned by Python. Markdown remains the source for many
-human-authored signal phrases, regex patterns, and response guidance. Numeric weights,
-thresholds, scoring rules, routing priorities, and policy toggles that control execution
-belong in `src/soulmap/runtime/knowledge/runtime_config.py`.
+files with executable policy owned by Python. Markdown remains the source for authored
+signal phrases and response guidance. Regex expressions compiled as detector inputs,
+deterministic routing mappings, numeric weights, thresholds, scoring rules, routing
+priorities, and policy toggles that control execution belong in Python runtime modules,
+with shared configuration in `src/soulmap/runtime/knowledge/runtime_config.py`.
 
 Most current detectors resolve stable source identifiers through the repository-internal
 `src/soulmap/runtime/source_registry.py`; the registry maps those identifiers to shipped

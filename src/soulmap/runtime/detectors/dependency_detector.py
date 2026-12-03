@@ -13,12 +13,12 @@ from soulmap.runtime.io.text_normalization import normalize_message_text
 from soulmap.runtime.knowledge.keyword_lists import (
     load_key_value_table,
     load_labeled_groups,
-    load_table_rows,
 )
 from soulmap.runtime.knowledge.labels import DEPENDENCY_GUIDANCE_NAMES, map_label
 from soulmap.runtime.knowledge.runtime_config import (
     DEPENDENCY_CLAUSE_BOUNDARIES,
     DEPENDENCY_CONTEXT_POLICY,
+    DEPENDENCY_REGEX_PATTERNS,
     DEPENDENCY_SCORING,
 )
 from soulmap.runtime.knowledge.runtime_registry import runtime_skill_path
@@ -41,27 +41,20 @@ if set(DEPENDENCY_SCORING) != _REQUIRED_DEPENDENCY_SCORING or any(
     raise ValueError("Dependency scoring configuration is incomplete or invalid.")
 
 
-def _validate_dependency_regex_table(
+def _validate_dependency_regex_patterns(
     rows: Sequence[tuple[str, ...]],
 ) -> tuple[tuple[str, str], ...]:
-    """Validate labeled inline-code regex rows and return their raw expressions."""
+    """Validate Python-owned labeled regex patterns and return the rows."""
     if not rows or any(
-        len(row) != 2
-        or not row[0].strip()
-        or len(row[1]) < 2
-        or not row[1].startswith("`")
-        or not row[1].endswith("`")
-        or not row[1][1:-1].strip()
-        for row in rows
+        len(row) != 2 or not row[0].strip() or not row[1].strip() for row in rows
     ):
         raise ValueError(
-            "Dependency regex patterns must contain a label and inline-code pattern."
+            "Dependency regex patterns must contain a label and non-empty pattern."
         )
-    return tuple((label, expression[1:-1]) for label, expression in rows)
+    return tuple((label, pattern) for label, pattern in rows)
 
 
-_DEPENDENCY_REGEX_TABLE = load_table_rows(_SOURCE, "Strong dependency expressions")
-_DEPENDENCY_REGEX_ROWS = _validate_dependency_regex_table(_DEPENDENCY_REGEX_TABLE)
+_DEPENDENCY_REGEX_ROWS = _validate_dependency_regex_patterns(DEPENDENCY_REGEX_PATTERNS)
 if len({label.casefold() for label, _ in _DEPENDENCY_REGEX_ROWS}) != len(
     _DEPENDENCY_REGEX_ROWS
 ):
