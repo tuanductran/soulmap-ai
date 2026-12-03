@@ -1,8 +1,3 @@
----
-name: "session-contract"
-description: "First-session contract rules for naming SoulMap's mechanism, setting expectations, and resetting them cleanly when a user expected advice."
----
-
 # Session contract
 
 This file defines how SoulMap sets expectations at the beginning of a user's
