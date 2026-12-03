@@ -55,9 +55,12 @@ Its detection signals, detection policy, and guidance remain in place for the
 Python-owned runtime source registry. Only the future-integration section moved.
 
 The writing resources no longer link to the internal content-pillar document.
-The live writing guidance now states its anti-reengagement ending rule directly.
-Internal social and founder-copy templates link to the internal content-pillar
-resource within `templates/`.
+`reflection-to-page.md` owns the anti-reengagement ending rule, and
+`platform-shapes.md` points to that source. Internal social and founder-copy
+templates link to the internal content-pillar resource within `templates/`.
+The astrology and tarot symbolic lenses no longer link to the internal
+numerology profile; they point to `numerology-chakra-policy.md` for the shared
+symbolic-use and consent boundaries that remain appropriate to ship.
 
 ## Resources deliberately retained
 
@@ -85,8 +88,10 @@ the repository's nested knowledge taxonomy is preserved.
 
 The Markdown contract now recognizes the optional specification fields
 `compatibility`, `metadata`, and `allowed-tools`, checks compatibility's
-1-500 character limit, rejects empty descriptions and optional scalar fields,
-and detects duplicate top-level and metadata keys. Supporting knowledge Markdown
+1-500 character limit, validates string scalar types, rejects empty descriptions
+and optional scalar fields, and detects duplicate top-level and metadata keys.
+The repository's lightweight parser accepts block-style string-to-string metadata
+mappings (and an empty `{}` map); it does not claim to parse every YAML flow form. Supporting knowledge Markdown
 still has no Agent Skills front matter.
 
 A 20-query trigger dataset contains ten positive and ten negative cases. CI checks
