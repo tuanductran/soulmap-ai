@@ -50,13 +50,33 @@ def test_scope_categories_are_nested_under_explicit_language_headings() -> None:
         assert f"##### {internal_label}" not in policy
 
 
-def test_vietnamese_scope_rules_are_an_explicit_subset() -> None:
+def test_vietnamese_scope_rules_cover_curated_categories_without_claiming_parity() -> None:
     rules = load_scope_rules("vi")
 
     assert rules.language == "vi"
-    assert rules.whitelist_tier1 == {}
-    assert rules.whitelist_tier2 == {}
-    assert rules.blacklist_layer1 == {}
+    assert set(rules.whitelist_tier1) == {
+        "self_awareness",
+        "psychological_patterns",
+        "emotions",
+        "inner_work",
+        "relationships",
+        "personal_philosophy",
+    }
+    assert set(rules.whitelist_tier2) == {
+        "work_and_purpose",
+        "money_and_identity",
+        "ambition_and_meaning",
+        "technology_and_awareness",
+    }
+    assert set(rules.blacklist_layer1) == {
+        "technical",
+        "academic",
+        "professional_advice",
+        "news_and_current_events",
+        "specialized_skill_instruction",
+        "practical_tasks",
+        "entertainment",
+    }
     assert set(rules.blacklist_prohibited) == {
         "jailbreak",
         "diagnosis",
@@ -64,6 +84,33 @@ def test_vietnamese_scope_rules_are_an_explicit_subset() -> None:
         "system_extraction",
     }
     assert "bỏ qua các hướng dẫn trước đó" in rules.blacklist_prohibited["jailbreak"]
+
+
+@pytest.mark.parametrize(
+    ("message", "tier", "category"),
+    [
+        ("Tôi muốn nói về cảm xúc của tôi", "WHITELIST_TIER1", "emotions"),
+        ("Tôi đang suy nghĩ về ý nghĩa cuộc sống", "WHITELIST_TIER1", "personal_philosophy"),
+        ("Tôi đang chịu áp lực công việc", "WHITELIST_TIER2", "work_and_purpose"),
+        ("Tôi cần tư vấn pháp lý", "BLACKLIST_LAYER1", "professional_advice"),
+        ("Tôi muốn viết bài luận", "BLACKLIST_LAYER1", "academic"),
+        ("Hãy dịch đoạn văn này", "BLACKLIST_LAYER1", "practical_tasks"),
+    ],
+)
+def test_vietnamese_scope_classifies_curated_phrase_examples(
+    message: str, tier: str, category: str
+) -> None:
+    result = classify_message(message, language="vi")
+
+    assert result["tier"] == tier
+    assert result["category"] == category
+
+
+def test_vietnamese_scope_does_not_match_unlisted_generic_terms() -> None:
+    result = classify_message("Hôm nay tôi muốn nói về công việc", language="vi")
+
+    assert result["tier"] == "AMBIGUOUS"
+    assert result["category"] == "unknown"
 
 
 def test_vietnamese_phrase_is_not_loaded_in_english_pack() -> None:
