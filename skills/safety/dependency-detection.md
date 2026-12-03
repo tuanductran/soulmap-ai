@@ -1,10 +1,3 @@
----
-name: "dependency-detection"
-description: "Canonical knowledge for recognizing unhealthy AI dependency signals and responding in a way that preserves user agency."
-version: "0.13.0"
-license: Complete terms in LICENSE
----
-
 # Dependency Detection
 
 This document describes language signals associated with unhealthy AI dependency,
