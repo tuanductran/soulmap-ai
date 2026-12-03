@@ -232,7 +232,7 @@ def _front_matter_issues(
             and not (value.startswith("{") and value.endswith("}"))
         ):
             issues.append(
-                Issue(path, offset, "Front matter metadata must be a string mapping")
+                Issue(path, offset, "Front matter metadata must use a block string mapping")
             )
 
     allowed_keys = (

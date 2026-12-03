@@ -466,6 +466,10 @@ def test_front_matter_accepts_empty_inline_metadata_mapping(tmp_path: Path) -> N
             "block string mapping",
         ),
         (
+            'name: "demo"\ndescription: "d"\nmetadata: "{}"',
+            "block string mapping",
+        ),
+        (
             'name: "demo"\ndescription: "d"\nmetadata: {author: example-org}',
             "block string mapping",
         ),
@@ -499,6 +503,7 @@ def test_front_matter_accepts_empty_inline_metadata_mapping(tmp_path: Path) -> N
         "compatibility-too-long",
         "metadata-not-a-map",
         "metadata-inline-nonempty",
+        "metadata-quoted-map",
         "malformed-metadata-entry",
         "duplicate-metadata-key",
         "metadata-value-not-string",
