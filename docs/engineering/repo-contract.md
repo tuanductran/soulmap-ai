@@ -101,6 +101,10 @@ alone to delete material.
   with the repo's actual checks, release flow, and local hook wiring.
 - `.claude-plugin/` is packaging metadata, not product doctrine, and it should only be
   described as part of `.skill` artifacts.
+- Only actual Agent Skills entrypoints (`SKILL.md`) carry Agent Skills YAML front matter;
+  supporting Markdown resources under `skills/` do not. `markdown-contract` enforces
+  this distinction, and the packaging contract test prevents front matter from returning
+  to supporting knowledge files.
 - Shipped `skills/` content must never reference a path that does not ship inside
   `dist/soulmap-ai.zip` or `dist/soulmap-ai.skill` (the package rows above list exactly
   what those archives contain). Runtime integration contracts live outside `skills/`
