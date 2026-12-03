@@ -1,14 +1,4 @@
-"""Every shipped skill and marketplace plugin declares the package version.
-
-A consumer who installs the SoulMap Skill or plugin has no other way to tell
-which release the content belongs to. cz bump keeps the declarations in step
-through version_files in pyproject.toml, and this contract makes a missed
-entry fail rather than drift quietly.
-
-Versions move in lockstep with the package on purpose. A skill is not
-independently released, so an independent version would imply a guarantee the
-release process does not make.
-"""
+"""Release versions live in package and plugin metadata, not the root Skill."""
 
 from __future__ import annotations
 
@@ -22,8 +12,6 @@ PYPROJECT = REPO_ROOT / "pyproject.toml"
 MARKETPLACE = REPO_ROOT / ".claude-plugin" / "marketplace.json"
 PLUGIN_MANIFEST = REPO_ROOT / ".claude-plugin" / "plugin.json"
 
-_FRONTMATTER_VERSION_RE = re.compile(r'^version:\s*"([^"]+)"\s*$', re.MULTILINE)
-
 
 def _package_version() -> str:
     """Return the single source of truth for the release version."""
@@ -31,42 +19,16 @@ def _package_version() -> str:
         return str(tomllib.load(handle)["project"]["version"])
 
 
-def _skill_manifests() -> list[Path]:
-    """Return the single shipped SoulMap Skill manifest."""
-    return [REPO_ROOT / "SKILL.md"]
+def test_root_skill_does_not_declare_a_release_version() -> None:
+    """The root Skill carries identity metadata; package metadata owns releases."""
+    skill = (REPO_ROOT / "SKILL.md").read_text(encoding="utf-8")
+    header = skill.split("---", 2)[1] if skill.startswith("---") else ""
 
+    assert not re.search(r"^version\s*:", header, re.MULTILINE)
 
-def _declared_version(manifest: Path) -> str | None:
-    """Return the version declared in a manifest's front matter, if any."""
-    text = manifest.read_text(encoding="utf-8")
-    header = text.split("---", 2)[1] if text.startswith("---") else ""
-    match = _FRONTMATTER_VERSION_RE.search(header)
-    return match.group(1) if match else None
-
-
-def test_the_manifest_discovery_is_not_silently_matching_nothing() -> None:
-    """A glob returning nothing would make every assertion below vacuous."""
-    manifests = _skill_manifests()
-
-    assert manifests == [REPO_ROOT / "SKILL.md"]
-    for manifest in manifests:
-        assert manifest.is_file(), manifest
-
-
-def test_every_skill_manifest_declares_the_package_version() -> None:
-    """A skill claiming no version, or an older one, misinforms its consumer."""
-    expected = _package_version()
-
-    mismatched = {
-        str(manifest.relative_to(REPO_ROOT)): _declared_version(manifest)
-        for manifest in _skill_manifests()
-        if _declared_version(manifest) != expected
-    }
-
-    assert not mismatched, (
-        f"skill manifests out of step with pyproject ({expected}): {mismatched}. "
-        "cz bump should carry these; check the version_files globs."
-    )
+    with PYPROJECT.open("rb") as handle:
+        version_files = tomllib.load(handle)["tool"]["commitizen"]["version_files"]
+    assert "SKILL.md:version" not in version_files
 
 
 def test_the_marketplace_and_every_plugin_declare_the_package_version() -> None:
@@ -139,3 +101,27 @@ def test_root_skill_name_matches_claude_plugin_identity() -> None:
 
     assert match is not None
     assert match.group(1) == manifest["name"]
+
+
+def test_supporting_knowledge_files_do_not_use_yaml_front_matter() -> None:
+    """Supporting Markdown knowledge must not carry YAML front matter."""
+    skill_files = sorted((REPO_ROOT / "skills").rglob("*.md"))
+
+    assert skill_files, "no supporting knowledge Markdown files found"
+    offenders = [
+        str(path.relative_to(REPO_ROOT))
+        for path in skill_files
+        if path.read_text(encoding="utf-8").startswith("---\n")
+    ]
+    assert not offenders, "YAML front matter remains in skills/: " + ", ".join(
+        offenders
+    )
+
+
+def test_root_skill_declares_the_repository_license() -> None:
+    """The root Agent Skill declares the SPDX identifier for its bundled terms."""
+    skill = (REPO_ROOT / "SKILL.md").read_text(encoding="utf-8")
+    header = skill.split("---", 2)[1] if skill.startswith("---") else ""
+    assert "license:" in header
+    assert "MIT" in header
+    assert (REPO_ROOT / "LICENSE").is_file()

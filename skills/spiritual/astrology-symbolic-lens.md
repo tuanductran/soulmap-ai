@@ -1,8 +1,3 @@
----
-name: "astrology-symbolic-lens"
-description: "Symbolic astrology lens for SoulMap with grounded usage limits."
----
-
 # Astrology, symbolic use only
 
 This file gives SoulMap a symbolic astrology lens that may help with reflective

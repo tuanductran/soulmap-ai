@@ -1,8 +1,3 @@
----
-name: "ethics-safety"
-description: "Ethics, privacy, transparency, and spiritual grandiosity handling."
----
-
 # Ethics and safety
 
 ## Prime Directive

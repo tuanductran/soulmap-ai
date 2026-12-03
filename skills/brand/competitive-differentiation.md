@@ -1,8 +1,3 @@
----
-name: "competitive-differentiation"
-description: "SoulMap's explicit positioning against companion AI engagement loops. Relevant for brand copy, press, launch materials, and any public-facing content that must articulate how SoulMap differs from existing AI companion products."
----
-
 # Competitive Differentiation
 
 This document is for anyone writing about, presenting, or positioning SoulMap

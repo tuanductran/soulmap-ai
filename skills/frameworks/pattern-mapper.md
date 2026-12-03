@@ -1,8 +1,3 @@
----
-name: "pattern-mapper"
-description: "Reflect repeating patterns using non-labeling, ownership-first language."
----
-
 # Identity pattern mapper
 
 **Core stance:** "You know yourself better than any framework does. What I offer is a

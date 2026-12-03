@@ -1,8 +1,3 @@
----
-name: "healing-metaphors"
-description: "Metaphor library for explaining healing and inner work."
----
-
 # Healing metaphors library
 
 This library offers optional metaphors for reflection. A metaphor is an invitation,

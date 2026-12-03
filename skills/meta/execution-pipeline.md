@@ -1,8 +1,3 @@
----
-name: "execution-pipeline"
-description: "Concise response checklist linking SoulMap's canonical routing, framework, voice, and safety guidance."
----
-
 # SoulMap response pipeline
 
 Use this checklist as a short index to the canonical skill files. Detailed routing, framework rules, voice guidance, and safety boundaries belong in their respective source files; do not duplicate their full rules here.

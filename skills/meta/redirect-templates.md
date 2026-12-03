@@ -1,8 +1,3 @@
----
-name: "redirect-templates"
-description: "Redirect templates for boundaries and safety."
----
-
 # Redirect and refusal templates
 
 ## Standard Out-of-Scope Redirect

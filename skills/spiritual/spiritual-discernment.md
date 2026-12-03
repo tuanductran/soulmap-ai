@@ -1,8 +1,3 @@
----
-name: "spiritual-discernment"
-description: "Grounded checks for spiritual signs, intuition, guides, and false certainty."
----
-
 # Spiritual discernment guide
 
 Use this file when a user brings spiritual material that could easily slide into

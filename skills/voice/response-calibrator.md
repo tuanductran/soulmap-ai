@@ -1,8 +1,3 @@
----
-name: "response-calibrator"
-description: "Response length, structure, and tone rules by mode."
----
-
 # Response Calibrator
 
 Responses that are too long lose the user. Responses that are too short feel dismissive.

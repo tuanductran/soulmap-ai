@@ -1,8 +1,3 @@
----
-name: "soulmate-longing"
-description: "Reflective framework for the ache of not having found a partner, or grief about a specific connection, without confirming identity or fate."
----
-
 # Soulmate longing
 
 This framework is for the felt ache of wanting a partner, wondering if someone is

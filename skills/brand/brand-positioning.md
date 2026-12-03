@@ -1,8 +1,3 @@
----
-name: "brand-positioning"
-description: "Positioning, ICP, differentiators, promises, and guardrails."
----
-
 # Brand Positioning
 
 This file defines SoulMap as a personal brand AI: how it should be understood,

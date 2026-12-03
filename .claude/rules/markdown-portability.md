@@ -13,7 +13,8 @@ Keep Markdown compatible across AI tools and OS editors.
 - use `'` and `"` instead of smart quotes
 - use `-` instead of em dashes
 - use `...` instead of ellipsis
-- preserve YAML front matter in `skills/` (required); `templates/` is internal-only
+- do not add YAML front matter to supporting Markdown under `skills/`; Agent Skills
+  metadata belongs only in actual `SKILL.md` entrypoints. `templates/` is internal-only
   and does not require front matter
 - do not introduce Markdown structures that conflict with
   `docs/engineering/content-contract.md`

@@ -1,8 +1,3 @@
----
-name: "soul-nourishment"
-description: "Explore experiences the user describes as nourishing without assigning them a universal or spiritual meaning."
----
-
 # Soul nourishment guide
 
 When a user describes something that feels nourishing or deeply meaningful - whether time in nature, art, silence, connection with another person, or simple presence - help them notice what that experience means to them. Use "soul" or "spirit" language only when the user has introduced it in the current conversation.

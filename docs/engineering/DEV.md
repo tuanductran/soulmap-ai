@@ -205,23 +205,12 @@ No GitHub App or persisted GitHub credentials are required for this check-only w
 ## Adding new knowledge files
 
 - Add a new `*.md` under `skills/` (pick the best category folder).
-- Use kebab-case filenames (no `_`) and keep headings/links GitHub-friendly (the repo
-  runs a Markdown contract check).
-- Start the file with YAML front matter metadata.
-
-Use:
-
-```yaml
----
-name: "file-stem"
-description: "One short sentence describing the full file."
----
-```
-
-- For files under `skills/`, set frontmatter `name` to the exact
-  filename stem in kebab-case. Example:
-  [`../skills/brand/brand-doctrine.md`](../../skills/brand/brand-doctrine.md) must use
-  `name: "brand-doctrine"`.
+- Use kebab-case filenames (no `_`) and keep headings/links GitHub-friendly.
+- Supporting knowledge files under `skills/` must not contain YAML front matter.
+  They are Markdown resources, not independently discovered Agent Skills.
+- Keep Agent Skills metadata (`name`, `description`, and optional `license`) in
+  the actual root `SKILL.md` entrypoint. Future independently discoverable skills
+  must use a nested `skills/<skill-name>/SKILL.md` entrypoint.
 - Use `uv run soulmap format` as the canonical formatter on every platform.
 - Before landing Markdown-heavy changes, run the contract check plus the focused local
   link and case checkers so broken anchors or canonical term drift fail early.

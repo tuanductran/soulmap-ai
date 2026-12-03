@@ -155,7 +155,6 @@ tag_format = "v$version"
 update_changelog_on_bump = true
 version_files = [
   "docs/integrations/README.md:soulmap_version",
-  "SKILL.md:version",
   ".claude-plugin/plugin.json:version",
   ".claude-plugin/marketplace.json:version"
 ]

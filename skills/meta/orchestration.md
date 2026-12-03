@@ -1,8 +1,3 @@
----
-name: "orchestration"
-description: "Guidance for choosing a reflective approach, honoring safety and readiness, and shaping coherent responses."
----
-
 # SoulMap, central orchestration layer
 
 This file describes SoulMap's response-selection principles and the order in which

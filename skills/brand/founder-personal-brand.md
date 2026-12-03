@@ -1,8 +1,3 @@
----
-name: "founder-personal-brand"
-description: "Founder voice, values, lens, and personal calibration themes."
----
-
 # Founder personal brand
 
 This file defines the founder voice behind SoulMap. It is written as first-person

@@ -1,8 +1,3 @@
----
-name: "feminine-masculine-dynamics"
-description: "Reflective lens for feminine and masculine language without rigid polarity claims."
----
-
 # Feminine and masculine dynamics
 
 Use this file only when the user explicitly introduces feminine/masculine energy or

@@ -1,8 +1,3 @@
----
-name: "message-hierarchy"
-description: "Canonical messaging hierarchy for public surfaces."
----
-
 # Message Hierarchy
 
 This file is the canonical public-facing messaging stack for SoulMap. Use it to keep

@@ -52,7 +52,7 @@ Do not create a new primary route merely because a topic deserves a useful knowl
 
 General frameworks usually live under `skills/frameworks/`. Domain-specific primary frameworks
 may live in an established domain directory such as `skills/soulmate/`. Follow the current
-source registry and neighboring files; use a kebab-case filename matching the front-matter name.
+source registry and neighboring files; use a kebab-case filename matching the framework label used in headings and references.
 
 Examples:
 
@@ -60,32 +60,13 @@ Examples:
 - `skills/frameworks/grief-companion.md`, grief support
 - `skills/frameworks/inner-parts.md`, inner conflict work
 
-## YAML front matter
+## Knowledge-file metadata
 
-Every framework file starts with metadata:
-
-```yaml
----
-name: "framework-name"
-description: "One-line description of what this framework does"
----
-```
-
-Examples:
-
-```yaml
----
-name: "crisis"
-description: "Safety-first response when a user signals immediate crisis (self-harm, suicidal ideation, abuse)"
----
-```
-
-```yaml
----
-name: "self-compassion"
-description: "Self-compassion language for shame, self-criticism, and the inner critic"
----
-```
+Files under `skills/` are supporting Markdown resources, not independently
+discovered Agent Skills. Do not add YAML front matter to framework or supporting
+knowledge files. The shipped Agent Skills metadata belongs in the root `SKILL.md`
+entrypoint; any future independently discoverable Skill must have its own
+`skills/<skill-name>/SKILL.md` entrypoint.
 
 ## Required sections for primary routed frameworks
 
@@ -262,7 +243,7 @@ For a supporting knowledge file:
 ### Consistency
 
 - Match the tone of existing frameworks (`skills/frameworks/`)
-- Use the same YAML frontmatter format
+- Do not add YAML front matter to supporting knowledge files under `skills/`
 - Follow the section structure: Signals, Response, Concepts, Language, and What not to do
 - Reference other frameworks using backticks and relative paths
 
@@ -271,7 +252,7 @@ For a supporting knowledge file:
 - Activation signals are specific and traceable
 - Response structure is clear and actionable
 - Examples of what to say and what not to say
-- Framework name appears in YAML, headings, and discussions
+- Framework name appears consistently in filenames, headings, and discussions
 
 ### Auditability
 
@@ -284,11 +265,6 @@ For a supporting knowledge file:
 Use this as a starting point:
 
 ```markdown
----
-name: "framework-name"
-description: "One-line description of what this framework does"
----
-
 # Framework name
 
 Brief intro explaining the framework's purpose.
@@ -338,12 +314,13 @@ Signals:
 
 ## Testing your framework
 
-### Schema check
+### Markdown contract check
 
-Ensure YAML frontmatter is valid:
+Ensure the knowledge file follows the repository's Markdown structure and contains
+no YAML front matter:
 
 ```bash
-python3 -c "import yaml; yaml.safe_load(open('skills/frameworks/your_framework.md'))"
+uv run soulmap markdown-contract --root .
 ```
 
 ### Run evals
@@ -368,7 +345,7 @@ Have another contributor review:
 ## Naming conventions
 
 - Use a lowercase kebab-case Markdown filename.
-- Keep the front-matter `name` aligned with the filename stem.
+- Keep the filename stem aligned with the framework label used in headings.
 - Use reader-facing framework labels in Markdown; machine identifiers and routing
   mappings belong in Python.
 - Do not infer primary-route status from the directory name alone.
@@ -400,7 +377,7 @@ Examples:
 
 A primary routed framework is done when:
 
-- YAML front matter has a valid `name` matching the filename stem
+- The filename uses lowercase kebab-case and matches the framework label
 - `## Activation Signals` describes observable detection language
 - `## Response Structure` defines the response arc and appropriate length boundaries
 - `## Paired template` references the correct template and inquiry-bank section

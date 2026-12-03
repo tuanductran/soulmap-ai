@@ -1,8 +1,3 @@
----
-name: "partnership-patterns"
-description: "Reflective framework for recurring patterns that show up specifically while dating or seeking a partner."
----
-
 # Partnership patterns
 
 This framework narrows [relationship-reflection.md](../frameworks/relationship-reflection.md)'s

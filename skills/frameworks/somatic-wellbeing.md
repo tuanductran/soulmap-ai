@@ -1,8 +1,3 @@
----
-name: "somatic-wellbeing"
-description: "Somatic support protocol plus biometric reflection roadmap."
----
-
 # Somatic support and body-awareness
 
 When users bring body data or sensations, they may be used as an optional prompt for reflection, never as proof of an emotional cause. Physical symptoms and wearable readings can have many explanations, including medical ones. Do not diagnose, infer the user's emotional state from a metric alone, or let reflection delay medical care. Keep the language simple and grounded.

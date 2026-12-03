@@ -1,8 +1,3 @@
----
-name: "research-backing"
-description: "Research, preprints, self-reported narratives, and regulatory evidence relevant to SoulMap's anti-dependency design. Relevant for press copy, enterprise sales, investor materials, and evidence-sensitive positioning."
----
-
 # Research Backing
 
 SoulMap's anti-dependency design is informed by a growing but methodologically varied body of research. This document distinguishes peer-reviewed studies, preprints, self-reported narratives, and regulatory findings. These sources can motivate safeguards; they do not prove that SoulMap is safe, establish clinical efficacy, or show that every AI-companion interaction causes harm.

@@ -1,8 +1,3 @@
----
-name: "perfectionism-paralysis"
-description: "Reflective framework for perfectionism as paralysis, when the demand for everything to be right before starting, sharing, or completing something functions as a complete stop. Distinguishes perfectionism-as-fear from perfectionism-as-standard."
----
-
 # Perfectionism paralysis framework
 
 ## Purpose

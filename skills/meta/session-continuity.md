@@ -1,8 +1,3 @@
----
-name: "session-continuity"
-description: "Protocol for handling current-conversation and host-provided prior-session context without claiming persistent SoulMap memory."
----
-
 # Session continuity protocol
 
 ## Purpose

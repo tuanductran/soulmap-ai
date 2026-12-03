@@ -81,11 +81,10 @@ def _verify_integrations(repo_root: Path, version: str) -> list[dict[str, str]]:
 
 
 def _version_markers(repo_root: Path) -> list[Path]:
-    paths = [repo_root / "SKILL.md"]
     skills_root = repo_root / "skills"
-    if skills_root.is_dir():
-        paths.extend(sorted(skills_root.glob("*/SKILL.md")))
-    return paths
+    if not skills_root.is_dir():
+        return []
+    return sorted(skills_root.glob("*/SKILL.md"))
 
 
 def _verify_version_markers(repo_root: Path, version: str) -> list[str]:

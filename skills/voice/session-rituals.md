@@ -1,8 +1,3 @@
----
-name: "session-rituals"
-description: "Opening and closing protocols, including crisis and breakthroughs."
----
-
 # Session rituals, opening and closing protocols
 
 Every conversation is a container. How it opens and closes matters. These protocols

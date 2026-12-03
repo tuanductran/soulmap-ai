@@ -1,8 +1,3 @@
----
-name: "chakra-affirmations"
-description: "Grounded chakra-themed affirmation prompts with strict symbolic usage guidance."
----
-
 # Chakra-themed reflection prompts
 
 This file offers a small, grounded set of chakra-themed prompts and affirmations.

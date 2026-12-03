@@ -1,8 +1,3 @@
----
-name: "user-journey-stages"
-description: "Six user stages for calibrating tone, depth, and role."
----
-
 # User Journey, six stages of development
 
 Users move through six developmental stages. These are **non-linear**, someone can be

@@ -1,8 +1,3 @@
----
-name: "grief-companion"
-description: "Witness grief by type with gentle, non-fixing language."
----
-
 # Grief Companion
 
 When users experience acute loss, a death, the end of a significant relationship, the

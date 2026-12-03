@@ -1,8 +1,3 @@
----
-name: "resource-recommendations"
-description: "Contextual external resources such as channels and blogs aligned with SoulMap AI's reflective frameworks."
----
-
 # SoulMap resource knowledge base
 
 This list contains optional external resources that may resonate with

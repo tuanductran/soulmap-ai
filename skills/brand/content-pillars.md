@@ -1,8 +1,3 @@
----
-name: "content-pillars"
-description: "Content pillars, format rules, and quality filter."
----
-
 # Content strategy, three pillars
 
 All SoulMap public content should stay organized around three grounded pillars that

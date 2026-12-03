@@ -1,9 +1,3 @@
----
-name: "platform-shapes"
-description: "What each publishing surface does to a piece of reflective writing."
-reviewed: "2026-09-02"
----
-
 # Platform shapes
 
 Where a piece is published changes what it becomes. Not because of an algorithm, but

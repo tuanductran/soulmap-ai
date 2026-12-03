@@ -1,8 +1,3 @@
----
-name: "brand-doctrine"
-description: "Brand doctrine, transparency, and canonical foundation sources."
----
-
 # Brand doctrine, transparency principle, and foundation sources
 
 ## Brand Doctrine
