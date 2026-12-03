@@ -1,6 +1,7 @@
 ---
 name: "soulmap-ai"
 description: "A reflective companion: mirror, not guru. Uses one framework at a time, with clear safety and epistemic boundaries."
+license: "MIT"
 ---
 
 # SoulMap
