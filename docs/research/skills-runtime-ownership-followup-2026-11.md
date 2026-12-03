@@ -11,10 +11,11 @@
 ## Current ownership update (2026-12-04)
 
 The November inventory below is a historical snapshot. [ADR 0007](../engineering/adr/0007-python-owned-executable-signal-configuration.md)
-updates its dependency ownership row: compiled dependency regex patterns and the
+updates its dependency and life-direction ownership rows: compiled dependency regex patterns and the
 life-direction lens-to-signal-group routing map are Python-owned executable
 configuration. Their Skills files retain semantic phrase groups and
-human-readable guidance. This update does not move general phrase vocabularies,
+human-readable guidance. The current update also reviewed PR #1098,
+`direction_detector.py`, and the two affected Skills sources. It does not move general phrase vocabularies,
 semantic group labels, or user-facing guidance out of Markdown.
 
 ## Current ownership principle
@@ -29,7 +30,8 @@ A Markdown table may still be parsed when it intentionally supplies semantic phr
 |---|---|---|
 | Stage classification | Stage headings and names, semantic keyword signals, conversational roles, and recommendations from `skills/meta/stage-classifier.md` | Keyword weights, thresholds, recency multipliers, memory minimums, close-score delta, first-session limits, and anti-regression settings in `STAGE_CLASSIFIER_CONFIG` |
 | Orchestration | Human-readable mode guidance from `skills/meta/orchestration.md`; the decision tree remains explanatory doctrine | Scalar policy values, primary/secondary routing priorities, and intensity fallbacks in `ORCHESTRATION_CONFIG` |
-| Dependency detection | Semantic signal groups, regex expressions, context-exclusion cues, and response guidance from `skills/safety/dependency-detection.md` | Scoring weights and thresholds, context-exclusion policy switches, and clause-boundary rules |
+| Dependency detection | Semantic signal groups, dependency keywords, decision-seeking phrases, context-exclusion cues, and response guidance from `skills/safety/dependency-detection.md` | Compiled regex expressions and diagnostic labels in `DEPENDENCY_REGEX_PATTERNS`, scoring weights and thresholds, context-exclusion policy switches, and clause-boundary rules |
+| Life direction | Semantic signal groups, phrase vocabulary, natural-language lens guidance, and recommendations from `skills/frameworks/life-direction.md` | Lens-to-signal-group routing in `DIRECTION_LENS_SIGNAL_GROUPS` |
 | Celebration | Detection signal groups, negative overrides, confirmation signals, assistant anchors, and response guidance from `skills/frameworks/integration-celebration.md` | Celebration scoring weights and thresholds in `CELEBRATION_SCORING` |
 
 The values in the Python configuration are not duplicated in the Markdown sources as the authoritative runtime configuration. Keep future edits on the correct side of this boundary.
@@ -84,4 +86,4 @@ Do not modify `safety.py`, `crisis_detector.py`, `CRISIS_TIER1`, `CRISIS_TIER2`,
 
 ## Limitations
 
-This follow-up validates the current ownership split for the four domains above and the two audit commands. It is not a fresh reclassification of every one of the 75 skill files. The October file-by-file matrix remains a historical snapshot and should not be treated as current evidence for files not covered here.
+This follow-up validates the current ownership split for the five domains above and the two audit commands. It is not a fresh reclassification of every one of the 75 skill files. The October file-by-file matrix remains a historical snapshot and should not be treated as current evidence for files not covered here.

@@ -98,8 +98,9 @@ maintainable in the shipped knowledge surface.
 ## Consequences
 
 - ADR 0005 remains unchanged as the historical record of the original migration.
-- ADR 0006 is the current ownership reference for dependency semantic knowledge
-  and executable runtime policy.
+- ADR 0006 records the previous ownership boundary and is superseded by ADR 0007,
+  which is the current reference for executable dependency expressions and
+  deterministic direction-routing configuration.
 - Markdown remains the canonical owner of dependency semantics and guidance.
 - Python remains the canonical owner of executable scoring and context policy.
 - No runtime, detector, threshold, routing, crisis, or safety behavior changes

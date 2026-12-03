@@ -201,18 +201,22 @@ def test_analyzer_detects_signal():
 
 ## Pattern definitions
 
-For knowledge-first detectors, semantic signal patterns belong in the detector's
-canonical Markdown source. Python loads the labeled pattern rows, validates the
-contract, and compiles them at module load time. Do not duplicate those patterns in
-Python constants or configuration modules.
+For knowledge-first detectors, semantic signal phrases and groups belong in the
+detector's canonical Markdown source. Python loads those semantic phrases and applies
+the executable policy. A regex expression that is compiled and executed as a
+deterministic domain-signal matcher is executable configuration and belongs in
+Python-owned runtime configuration, not in the Markdown knowledge source.
 
 For implementation-only patterns used to parse or normalize text (rather than define
 domain signals), module-level compiled regular expressions remain appropriate.
 
 **Rules**:
 
-- Keep domain signal labels and regex expressions together in the canonical knowledge source
-- Compile loaded expressions once at module initialization
+- Keep domain signal phrases, semantic group labels, and qualitative guidance in the
+  canonical knowledge source
+- Keep compiled expressions that directly configure deterministic domain-signal
+  matching in Python-owned runtime configuration
+- Compile configured expressions once at module initialization
 - Preserve normalization and matching semantics when changing a pattern
 - Add regression cases for positive matches, exclusions, and whitespace/case variants
 - Keep implementation-only parsing patterns separate from domain signal knowledge
