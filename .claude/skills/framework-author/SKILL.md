@@ -68,7 +68,6 @@ knowledge files. The shipped Agent Skills metadata belongs in the root `SKILL.md
 entrypoint; any future independently discoverable Skill must have its own
 `skills/<skill-name>/SKILL.md` entrypoint.
 
-
 ## Required sections for primary routed frameworks
 
 The following sections define the contract for a new or substantially revised primary
