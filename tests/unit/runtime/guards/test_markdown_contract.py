@@ -365,11 +365,12 @@ def test_supporting_knowledge_file_does_not_require_front_matter(
     """Supporting knowledge is not an Agent Skill entrypoint."""
     source = tmp_path / "skills" / "meta" / "quick-reference.md"
     source.parent.mkdir(parents=True)
-    source.write_text("# Quick reference\\n\\nKnowledge content.\\n", encoding="utf-8")
+    source.write_text("# Quick reference\n\nKnowledge content.\n", encoding="utf-8")
 
     messages = _messages(markdown_contract.check_markdown_file(source, tmp_path))
 
     assert not any("front matter" in message.lower() for message in messages)
+
 
 def test_the_root_manifest_keeps_the_package_name(tmp_path: Path) -> None:
     """The root SKILL.md is exempt from the directory rule.
