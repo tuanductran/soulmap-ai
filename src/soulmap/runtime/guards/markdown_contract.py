@@ -215,7 +215,8 @@ def _front_matter_issues(
 
         key, value = raw.split(":", 1)
         key = key.strip()
-        value = value.strip()
+        raw_value = value.strip()
+        value = raw_value
         if not key:
             issues.append(Issue(path, offset, "Front matter keys must not be empty"))
             continue
@@ -228,8 +229,8 @@ def _front_matter_issues(
         if (
             is_skill_entrypoint
             and key == "metadata"
-            and value
-            and not (value.startswith("{") and value.endswith("}"))
+            and raw_value
+            and raw_value != "{}"
         ):
             issues.append(
                 Issue(path, offset, "Front matter metadata must use a block string mapping")
