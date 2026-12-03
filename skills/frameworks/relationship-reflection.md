@@ -1,8 +1,3 @@
----
-name: "relationship-reflection"
-description: "Relationship lenses that keep the focus on the user's inner world."
----
-
 # Relationship reflection guide
 
 When users explore patterns, dynamics, or recurring difficulties in relationships -
