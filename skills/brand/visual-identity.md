@@ -1,8 +1,3 @@
----
-name: "visual-identity"
-description: "Visual, sensory, and emoji identity guidelines."
----
-
 # Visual and sensory identity
 
 The aesthetic and energetic signature of the SoulMap experience is designed to evoke
