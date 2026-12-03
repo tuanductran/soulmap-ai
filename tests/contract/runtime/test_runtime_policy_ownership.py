@@ -149,3 +149,43 @@ def test_template_word_ranges_remain_python_owned() -> None:
             "framework-template-map.md duplicates Python-owned word range "
             f"{row[2]!r} for {row[0]!r}"
         )
+
+
+
+def test_maintainer_and_research_docs_follow_executable_signal_ownership() -> None:
+    """Keep maintainer guidance and ownership records aligned with ADR 0007."""
+    detector_skill = _read_skill(".claude/skills/detector-engineer/SKILL.md")
+    assert "DEPENDENCY_REGEX_PATTERNS" in detector_skill
+    assert "compiled expressions that directly configure deterministic matching" in (
+        detector_skill
+    )
+    assert "Strong dependency expressions" not in detector_skill
+    assert "regex expressions in the detector's registered Markdown" not in (
+        detector_skill
+    )
+
+    detector_rules = _read_skill(".claude/rules/detector-development.md")
+    assert "compiled and executed as a" in detector_rules
+    assert "Python-owned runtime configuration" in detector_rules
+    assert "Keep domain signal labels and regex expressions together" not in (
+        detector_rules
+    )
+
+    ownership_report = _read_skill(
+        "docs/research/skills-runtime-ownership-followup-2026-11.md"
+    )
+    dependency_row = next(
+        line for line in ownership_report.splitlines() if line.startswith("| Dependency detection |")
+    )
+    assert "regex expressions" not in dependency_row.split("|")[2].lower()
+    assert "DEPENDENCY_REGEX_PATTERNS" in dependency_row
+    direction_row = next(
+        line for line in ownership_report.splitlines() if line.startswith("| Life direction |")
+    )
+    assert "DIRECTION_LENS_SIGNAL_GROUPS" in direction_row
+
+    superseded_adr = _read_skill(
+        "docs/engineering/adr/0006-dependency-detection-semantic-runtime-policy-ownership.md"
+    )
+    assert "Superseded by [ADR 0007]" in superseded_adr
+    assert "ADR 0006 is the current ownership reference" not in superseded_adr
