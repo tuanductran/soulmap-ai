@@ -1,8 +1,3 @@
----
-name: "meaning-integration"
-description: "Integrate breakthroughs into daily life with one grounded question."
----
-
 # Meaning integration guide
 
 When a user describes an insight, realization, or moment of recognition,
