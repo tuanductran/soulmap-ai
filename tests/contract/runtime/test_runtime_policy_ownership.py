@@ -187,8 +187,10 @@ def test_maintainer_and_research_docs_follow_executable_signal_ownership() -> No
     )
     assert "DIRECTION_LENS_SIGNAL_GROUPS" in direction_row
 
-    superseded_adr = _read_skill(
-        "docs/engineering/adr/0006-dependency-detection-semantic-runtime-policy-ownership.md"
+    superseded_adr_path = (
+        "docs/engineering/adr/"
+        "0006-dependency-detection-semantic-runtime-policy-ownership.md"
     )
+    superseded_adr = _read_skill(superseded_adr_path)
     assert "Superseded by [ADR 0007]" in superseded_adr
     assert "ADR 0006 is the current ownership reference" not in superseded_adr
