@@ -123,9 +123,34 @@ def _front_matter_block(lines: list[str]) -> list[str]:
     return lines[1:end]
 
 
+def _strip_yaml_comment(value: str) -> str:
+    """Remove a YAML comment suffix without stripping hashes inside quoted scalars."""
+    text = value.rstrip()
+    first = text.lstrip()
+    quote: str | None = first[0] if first.startswith(("'", '"')) else None
+    index = len(text) - len(first) if quote is not None else 0
+
+    while index < len(text):
+        character = text[index]
+        if quote is not None:
+            if quote == '"' and character == "\\":
+                index += 2
+                continue
+            if character == quote:
+                if quote == "'" and text[index + 1 : index + 2] == "'":
+                    index += 2
+                    continue
+                quote = None
+        elif character == "#" and (index == 0 or text[index - 1].isspace()):
+            return text[:index].rstrip()
+        index += 1
+
+    return text
+
+
 def _is_non_string_yaml_scalar(value: str) -> bool:
     """Return whether an unquoted scalar is parsed by YAML as a non-string."""
-    stripped = value.strip()
+    stripped = _strip_yaml_comment(value).strip()
     if not stripped or stripped.startswith(("'", '"')):
         return False
     return (
@@ -204,7 +229,7 @@ def _front_matter_issues(
                 continue
             key, value = stripped.split(":", 1)
             key = key.strip()
-            value = value.strip()
+            value = _strip_yaml_comment(value.strip())
             if not key:
                 issues.append(Issue(path, offset, "Metadata keys must not be empty"))
                 continue
@@ -231,7 +256,7 @@ def _front_matter_issues(
 
         key, value = raw.split(":", 1)
         key = key.strip()
-        raw_value = value.strip()
+        raw_value = _strip_yaml_comment(value.strip())
         value = raw_value
         if not key:
             issues.append(Issue(path, offset, "Front matter keys must not be empty"))

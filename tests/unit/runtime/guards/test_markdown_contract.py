@@ -543,6 +543,10 @@ def test_root_skill_entrypoint_obeys_description_limit(tmp_path: Path) -> None:
             "Front matter description must be a string",
         ),
         (
+            'name: "demo"\ndescription: true # valid YAML comment',
+            "Front matter description must be a string",
+        ),
+        (
             'name: "demo"\ndescription: "d"\ncompatibility: 123',
             "Front matter compatibility must be a string",
         ),
@@ -558,6 +562,10 @@ def test_root_skill_entrypoint_obeys_description_limit(tmp_path: Path) -> None:
             'name: "demo"\ndescription: "d"\nmetadata:\n  123: author',
             "Metadata keys must be strings",
         ),
+        (
+            'name: "demo"\ndescription: "d"\nmetadata:\n  author: 123 # comment',
+            "Metadata value for 'author' must be a string",
+        ),
     ],
 )
 def test_agent_skills_string_fields_reject_non_string_yaml_scalars(
@@ -566,3 +574,20 @@ def test_agent_skills_string_fields_reject_non_string_yaml_scalars(
     messages = _check(tmp_path, "skills/demo/SKILL.md", body)
 
     assert any(expected in message for message in messages), messages
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        'name: "demo" # plain scalar comment\ndescription: "d"',
+        'name: "demo"\ndescription: "true # quoted text"',
+        'name: "demo"\ndescription: "d"\nmetadata:\n  author: "123 # quoted text"',
+        'name: "demo"\ndescription: "d"\nmetadata:\n  author: example # comment',
+    ],
+)
+def test_front_matter_yaml_comments_preserve_string_scalars(
+    tmp_path: Path, body: str
+) -> None:
+    messages = _check(tmp_path, "skills/demo/SKILL.md", body)
+
+    assert not any("must be a string" in message for message in messages), messages
