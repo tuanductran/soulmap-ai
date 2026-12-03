@@ -84,32 +84,41 @@ Common fields where applicable:
 
 ### Pattern 1: Keyword and Regex Matching
 
-Keep semantic phrases and regex expressions in the detector's registered Markdown
-source. Load them through the existing helpers in
-`soulmap.runtime.knowledge.keyword_lists`; compile loaded regex expressions in Python
-at module initialization, after validating the source rows.
+Keep semantic phrase groups and qualitative guidance in the detector's registered
+Markdown source. A regex expression that is compiled and executed as a deterministic
+domain-signal matcher is executable configuration and belongs in Python-owned runtime
+configuration. Do not move semantic phrases into Python merely because a detector
+consumes them.
+
+For dependency detection, the six compiled expressions are defined by
+`DEPENDENCY_REGEX_PATTERNS` in `runtime_config.py`. The detector validates the
+configured rows and compiles them once at module initialization:
 
 ```python
-from soulmap.runtime.knowledge.keyword_lists import load_labeled_groups, load_table_rows
-from soulmap.runtime.knowledge.runtime_registry import runtime_skill_path
+import re
 
-_SOURCE = runtime_skill_path("dependency-detection")
-_SIGNAL_GROUPS = load_labeled_groups(_SOURCE, "Detection signals")
-_KEYWORDS = _SIGNAL_GROUPS["dependency keywords"]
-_REGEX_ROWS = load_table_rows(_SOURCE, "Strong dependency expressions")
+from soulmap.runtime.knowledge.runtime_config import DEPENDENCY_REGEX_PATTERNS
+
+_VALIDATED_ROWS = validate_dependency_regex_patterns(DEPENDENCY_REGEX_PATTERNS)
 _REGEX_PATTERNS = tuple(
-    (label, re.compile(expression.strip("`")))
-    for label, expression in _REGEX_ROWS
+    (label, re.compile(expression)) for label, expression in _VALIDATED_ROWS
 )
 ```
 
+The validation helper above is illustrative. Inspect the consuming detector and reuse
+its actual validation contract rather than copying a private helper across modules.
+
 **Rules**:
 
-- Author semantic phrases and regex expressions in the registered Markdown source.
-- Use the source registry/runtime registry instead of hard-coded skill paths.
-- Validate the expected row shape and labels before compiling expressions.
-- Compile regex expressions once at module load, not inside the detection loop.
-- Keep numeric weights and thresholds in Python-owned runtime configuration.
+- Author semantic phrases and qualitative guidance in the registered Markdown source.
+- Keep compiled expressions that directly configure deterministic matching in
+  Python-owned runtime configuration.
+- Use the source registry/runtime registry for semantic Markdown sources instead of
+  hard-coded skill paths.
+- Validate configured expression rows and labels before compiling them.
+- Compile configured regex expressions once at module load, not inside the detection loop.
+- Keep numeric weights, thresholds, and behavior-selecting mappings in Python-owned
+  runtime configuration.
 
 ### Pattern 2: Semantic Structure Analysis
 
@@ -148,10 +157,11 @@ if recent_messages_show_pattern(messages):
 
 Thresholds define when a detector's score triggers a framework override.
 
-Semantic signal phrases, regex patterns, and qualitative response guidance belong in the
-registered Markdown source. Executable scoring weights, thresholds, numeric ceilings,
-recency multipliers, and routing priorities belong in Python-owned runtime configuration
-under `src/soulmap/runtime/knowledge/runtime_config.py`.
+Semantic signal phrases and qualitative response guidance belong in the registered
+Markdown source. Compiled regex expressions used as deterministic detector inputs,
+scoring weights, thresholds, numeric ceilings, recency multipliers, and routing priorities
+belong in Python-owned runtime configuration under
+`src/soulmap/runtime/knowledge/runtime_config.py`.
 
 Before tuning a detector, inspect its Python configuration, loader, tests, and evals.
 Do not add numeric scoring values to Markdown or duplicate a Python-owned value in a
@@ -335,7 +345,7 @@ for norm_msg in normalized_messages:
 1. Read `.claude/rules/detector-development.md` before writing any code.
 2. Read the detector's registered Markdown source for semantic signals and qualitative guidance; read Python runtime configuration for executable weights and thresholds.
 3. Inspect the closest existing detector and its tests. Preserve its callable, input, output, and CLI contracts rather than inventing a universal interface.
-4. Keep semantic phrases and regex expressions in Markdown; keep executable scoring, thresholds, and routing configuration in Python.
+4. Keep semantic phrases and qualitative guidance in Markdown; keep compiled executable regexes, scoring, thresholds, and routing configuration in Python.
 5. Integrate the ordinary detector through the current selector phase, semantic binding, orchestration configuration, and source registry as applicable. Do not edit protected crisis paths.
 6. Add source-backed eval cases to `evals/datasets/groups.json` using [`eval-suite-maintainer`](../eval-suite-maintainer/SKILL.md).
 7. Run `uv run soulmap test -n auto -q` and `uv run soulmap eval-groups` before pushing.
