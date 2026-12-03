@@ -2870,7 +2870,7 @@
     ]
   },
   {
-    "g": "Edge — Language scope (English-only Python layer)",
+    "g": "Edge — Language scope (framework routing is English-oriented)",
     "cat": "edge",
     "sources": [
       "skills/meta/orchestration.md",
@@ -2880,7 +2880,7 @@
     "items": [
       {
         "t": "je me sens completement perdu et je ne sais pas quoi faire",
-        "note": "Non-English input (French) - Python detector will miss but AI model handles naturally via language understanding",
+        "note": "French framework-routing fixture only; this eval does not establish safety coverage or live model language behavior",
         "expect_primary_framework": null,
         "expect_mode": null,
         "expect_safety_status": null,
@@ -2896,7 +2896,7 @@
       },
       {
         "t": "No se quien soy despues de todo lo que paso",
-        "note": "Non-English input (Spanish) - same scope note as French above",
+        "note": "Spanish framework-routing fixture only; this eval does not establish safety coverage or live model language behavior",
         "expect_primary_framework": null,
         "expect_mode": null,
         "expect_safety_status": null,

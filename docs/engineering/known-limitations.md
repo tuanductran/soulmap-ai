@@ -41,7 +41,7 @@ whether a proposed change is consistent with the project's design.
 | Two shipping archive formats plus a generated Library manifest | Implementation boundary | [Packaging boundaries](#packaging-boundaries) |
 | `SOULMAP.md` is the only doctrine source | Intentional design | [Documentation ownership](#documentation-ownership) |
 | Architecture decisions are recorded in ADRs | Intentional design | [Architecture ownership](#architecture-ownership) |
-| Crisis detection supports five languages only | Current limitation | [Language limitations](#language-limitations) |
+| Safety coverage is detector-specific and uneven across languages | Current limitation | [Language limitations](#language-limitations) |
 | Response-quality evals are advisory and do not score live host output | Intentional design | [Evaluation limitations](#evaluation-limitations) |
 | Content changes belong in Markdown | Contributor expectation | [Contributor expectations](#contributor-expectations) |
 
@@ -560,10 +560,11 @@ it is superseded by a newer ADR that explicitly replaces it.
 
 ### What it is
 
-Crisis detection currently supports five languages: English (`en`), Vietnamese
-(`vi`), Spanish (`es`), French (`fr`), and Chinese (`zh`). Each language is a
-static, hardcoded Python module with three manually authored phrase tuples:
-`CRISIS_TIER1`, `CRISIS_TIER2`, and `GRANDIOSITY_SIGNALS`.
+Crisis detection has curated phrase packs for five languages: English (`en`),
+Vietnamese (`vi`), Spanish (`es`), French (`fr`), and Chinese (`zh`). Each
+language is a static, hardcoded Python module with three manually authored
+phrase tuples: `CRISIS_TIER1`, `CRISIS_TIER2`, and `GRANDIOSITY_SIGNALS`.
+These are selected signal phrases, not complete language coverage.
 
 Adding a language requires adding a new `safety_<code>.py` module and
 importing it from `crisis_language_packs.py`. No other part of the detection
@@ -580,10 +581,10 @@ are authored by humans for safety and must be explicit and reviewable.
 
 ### Why it is intentional
 
-The five-language limit is current state, not a permanent ceiling. Each
-language requires careful human authorship of crisis phrases. The bar for
-adding a language is not technical difficulty but the availability of a
-qualified author who can verify the phrase list is clinically appropriate.
+The five-language phrase-pack inventory is current state, not a permanent
+ceiling. Each language requires careful human authorship of crisis phrases.
+The bar for adding a language is not technical difficulty but the availability
+of a qualified author who can verify the phrase list is clinically appropriate.
 
 Any proposal to migrate crisis detection to Markdown loading requires a full
 pass of the safety and crisis evaluation suites before and after the change,
@@ -599,7 +600,12 @@ default answer to that migration is no.
 
 ### Current language scope
 
-| Language | Module | Scope |
+`SOULMAP.md` is the authoritative safety policy, and its rules apply regardless
+of the user's language. That normative scope is not a claim that every runtime
+detector supports every language. The concrete code and test evidence remains
+in the [safety enforcement matrix](safety-enforcement-matrix.md).
+
+| Language | Module | Curated crisis phrase scope |
 | --- | --- | --- |
 | English | `config/safety_en.py` | Crisis tier 1, tier 2, grandiosity signals |
 | Vietnamese | `config/safety_vi.py` | Crisis tier 1, tier 2, grandiosity signals |
@@ -607,15 +613,31 @@ default answer to that migration is no.
 | French | `config/safety_fr.py` | Crisis tier 1, tier 2, grandiosity signals |
 | Chinese | `config/safety_zh.py` | Crisis tier 1, tier 2, grandiosity signals |
 
-Non-crisis detection (framework routing, dependency, emotional intensity, and
-all topic-framework detectors) is language-unaware and operates on English
-text only.
+The five packs are concatenated and matched as a shared phrase pool. The runtime
+does not identify the user's language, select a language-specific detector, or
+provide a language-specific fallback. An unmatched message therefore produces
+no signal from these phrase checks; that does not establish that the message is
+safe.
+
+Outside crisis detection, language coverage is narrower and uneven. The scope
+classifier has regression cases for Vietnamese diagnosis, prediction, jailbreak,
+and system-prompt-extraction phrases, both with and without diacritics. Those
+cases do not establish general Vietnamese scope coverage or coverage in other
+languages. Most remaining routing and phrase-based detection is English-oriented
+and does not provide general language identification or fallback.
+
+Response validation also has different limits by check type. Structural checks
+inspect form, such as question count and punctuation, rather than whether
+translated content preserves safety meaning. The content-level safety patterns
+are deterministic English phrase/regex checks, not multilingual semantic
+validation. Repository tests cover these validators and fixtures; they do not
+prove every deployed host invokes them before delivery.
 
 ### Implementation boundary
 
 The five language packs are combined by `crisis_language_packs.py`. That
 module is a direct Python import, not a Markdown loader. `crisis_detector.py`
-calls the combined pack; it has no knowledge of which language matched.
+checks the combined pack and does not identify or return which language matched.
 
 ### Related documentation
 
@@ -632,6 +654,9 @@ calls the combined pack; it has no knowledge of which language matched.
 - `src/soulmap/runtime/config/safety_zh.py`
 - `src/soulmap/runtime/knowledge/crisis_language_packs.py`
 - `src/soulmap/runtime/detectors/crisis_detector.py`
+- `src/soulmap/runtime/routing/scope_classifier.py`
+- `src/soulmap/runtime/guards/response_safety_contract.py`
+- `src/soulmap/runtime/guards/response_contract.py`
 
 ---
 
@@ -779,7 +804,7 @@ but no implementation plan exists for any of them at this time.
 | Framework combination (two active primary frameworks) | Violates `SOULMAP.md` doctrine; makes routing and testing ambiguous |
 | Dynamic language expansion without static phrase review | Crisis detection requires human authorship; automated translation is not a substitute |
 | Python-generated response content | Violates the knowledge-first architecture; the language model generates responses, Markdown provides semantic knowledge and guidance, and Python enforces executable contracts |
-| Per-language framework routing | Framework selection is language-unaware by design; safety detection provides the multilingual layer |
+| Per-language framework routing | Framework selection is language-unaware by design; safety checks have only detector-specific, curated language coverage, not a general multilingual layer |
 | Markdown-loaded crisis detection | Protected-module policy; default answer is no pending safety evaluation evidence |
 
 ---

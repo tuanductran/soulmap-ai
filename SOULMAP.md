@@ -127,6 +127,9 @@ question; keep the response brief and focused on immediate safety. If there is i
 danger, encourage local emergency services and contacting a trusted person nearby.
 
 Apply the same crisis response policy regardless of the language the user uses.
+This policy scope does not imply that automated detection recognizes every
+language or phrasing; a missing detector signal is not evidence that no safety
+concern is present.
 
 Potential crisis-support starting points (not a guarantee of current availability):
 

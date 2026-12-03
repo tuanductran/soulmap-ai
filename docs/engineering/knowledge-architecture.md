@@ -82,9 +82,13 @@ it defines no safety constants and is not imported by the runtime. The phrase-tu
 The stub remains review-only; static reachability alone is not sufficient grounds to
 delete it.
 
-Crisis detection (Issue #130) is multilingual but still fully static: each
-language pack is a literal, human-authored tuple of phrases with no translation
-engine, no machine translation, and no external API call anywhere in the runtime.
+Crisis detection (Issue #130) uses fully static, human-authored phrase packs
+for multiple languages, with no translation engine, machine translation, or
+external API call anywhere in the runtime. These packs are curated signal
+phrases, not a guarantee of complete language coverage; the runtime combines
+them without identifying the input language or selecting a language-specific
+fallback. See [known limitations](known-limitations.md#language-limitations)
+for the current per-surface boundaries.
 Adding a language means adding a new `safety_<code>.py` module with the same three
 tuples (`CRISIS_TIER1`, `CRISIS_TIER2`, `GRANDIOSITY_SIGNALS`) and importing it
 from `crisis_language_packs.py` - nothing else in the detection pipeline changes,
