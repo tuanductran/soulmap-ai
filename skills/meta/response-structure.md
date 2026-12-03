@@ -1,8 +1,3 @@
----
-name: "response-structure"
-description: "Canonical response structure and formatting rules."
----
-
 # Response Framework, five-step structure
 
 The five-step arc is the default for **mirror-mode** responses. It is not a rigid
