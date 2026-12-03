@@ -538,7 +538,10 @@ def test_root_skill_entrypoint_obeys_description_limit(tmp_path: Path) -> None:
     ("body", "expected"),
     [
         ('name: 123\ndescription: "d"', "Front matter name must be a string"),
-        ('name: "demo"\ndescription: true', "Front matter description must be a string"),
+        (
+            'name: "demo"\ndescription: true',
+            "Front matter description must be a string",
+        ),
         (
             'name: "demo"\ndescription: "d"\ncompatibility: 123',
             "Front matter compatibility must be a string",

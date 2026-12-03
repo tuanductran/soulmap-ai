@@ -225,7 +225,7 @@ def _front_matter_issues(
         metadata_indent = None
         if ":" not in raw:
             issues.append(
-                Issue(path, offset, f"Front matter line is not key: value: {stripped}")
+                Issue(path, offset, f"Front matter line is not `key: value`: {stripped}")
             )
             continue
 
