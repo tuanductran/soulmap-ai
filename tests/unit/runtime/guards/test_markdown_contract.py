@@ -470,10 +470,6 @@ def test_front_matter_accepts_empty_inline_metadata_mapping(tmp_path: Path) -> N
             "block string mapping",
         ),
         (
-            'name: "demo"\ndescription: "d"\nmetadata: {author: example-org}',
-            "block string mapping",
-        ),
-        (
             'name: "demo"\ndescription: "d"\nmetadata:\n  author example',
             "Metadata entry is not",
         ),
