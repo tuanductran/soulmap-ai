@@ -29,9 +29,9 @@ _EXPECTED_PACKS = {
 
 @dataclass(frozen=True, slots=True)
 class ScopeRules:
-    """Executable scope keyword packs for one authored language section."""
+    """Executable scope keyword packs for one or more authored languages."""
 
-    language: str
+    language: str | None
     whitelist_tier1: dict[str, tuple[str, ...]]
     whitelist_tier2: dict[str, tuple[str, ...]]
     blacklist_layer1: dict[str, tuple[str, ...]]
@@ -150,16 +150,22 @@ def _freeze(value: dict[str, list[str]]) -> dict[str, tuple[str, ...]]:
     return {category: tuple(keywords) for category, keywords in value.items()}
 
 
-@lru_cache(maxsize=16)
-def load_scope_rules(language: str = "en") -> ScopeRules:
-    """Read one explicitly selected language's scope policy from shipped Markdown.
+def _authored_languages(body: str) -> tuple[str, ...]:
+    """Return supported locale tags whose level-three sections are authored."""
+    headings = {
+        line[4:].strip().casefold()
+        for line in body.splitlines()
+        if re.fullmatch(r"###\s+.+?\s*", line)
+    }
+    return tuple(
+        language
+        for language, heading in _LANGUAGE_HEADINGS.items()
+        if heading.casefold() in headings
+    )
 
-    Omitted language remains English for legacy callers. Explicit tags are
-    normalized case-insensitively; unsupported or absent sections raise rather
-    than silently borrowing phrases from another language.
-    """
-    path = runtime_skill_path("scope-classification")
-    body = _contract_body(path.read_text(encoding="utf-8"))
+
+def _rules_for_language(body: str, language: str) -> ScopeRules:
+    """Parse one authored language section into executable scope rules."""
     primary, localized_body = _language_body(body, language)
     values = _literal_config(
         localized_body,
@@ -179,5 +185,53 @@ def load_scope_rules(language: str = "en") -> ScopeRules:
         ),
         blacklist_prohibited=_freeze(
             cast(dict[str, list[str]], values.get("BLACKLIST_PROHIBITED", {}))
+        ),
+    )
+
+
+def _merge_packs(
+    packs: tuple[dict[str, tuple[str, ...]], ...],
+) -> dict[str, tuple[str, ...]]:
+    """Combine category phrases in authored order without duplicate entries."""
+    merged: dict[str, tuple[str, ...]] = {}
+    for pack in packs:
+        for category, phrases in pack.items():
+            merged[category] = tuple(
+                dict.fromkeys((*merged.get(category, ()), *phrases))
+            )
+    return merged
+
+
+@lru_cache(maxsize=16)
+def load_scope_rules(language: str | None = None) -> ScopeRules:
+    """Read scope policy from shipped Markdown for an explicit or omitted locale.
+
+    An explicit tag selects only its authored section. Omission combines all
+    supported authored sections to preserve safety coverage for legacy callers
+    that do not provide locale. Unsupported explicit tags still raise rather
+    than silently borrowing phrases from another language.
+    """
+    path = runtime_skill_path("scope-classification")
+    body = _contract_body(path.read_text(encoding="utf-8"))
+    if language is not None:
+        return _rules_for_language(body, language)
+
+    languages = _authored_languages(body)
+    if not languages:
+        raise ValueError("Scope policy has no recognized language sections.")
+    localized_rules = tuple(_rules_for_language(body, item) for item in languages)
+    return ScopeRules(
+        language=None,
+        whitelist_tier1=_merge_packs(
+            tuple(rules.whitelist_tier1 for rules in localized_rules)
+        ),
+        whitelist_tier2=_merge_packs(
+            tuple(rules.whitelist_tier2 for rules in localized_rules)
+        ),
+        blacklist_layer1=_merge_packs(
+            tuple(rules.blacklist_layer1 for rules in localized_rules)
+        ),
+        blacklist_prohibited=_merge_packs(
+            tuple(rules.blacklist_prohibited for rules in localized_rules)
         ),
     )

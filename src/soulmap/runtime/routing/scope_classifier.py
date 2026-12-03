@@ -33,12 +33,13 @@ def _contains_keyword(message: str, keyword: str) -> bool:
     return bool(_keyword_pattern(keyword).search(message))
 
 
-def classify_message(message: str, *, language: str = "en") -> dict:
+def classify_message(message: str, *, language: str | None = None) -> dict:
     """Classify an incoming user message against the SoulMap scope system.
 
-    ``language`` is an explicit BCP-47-style language tag. Omission preserves
-    the legacy English behavior; an explicit language without an authored
-    section raises rather than falling back to English.
+    ``language`` is an optional BCP-47-style language tag. Omission checks all
+    authored scope sections to preserve legacy callers' safety coverage; an
+    explicit language without an authored section raises rather than falling
+    back to another language.
 
     Returns:
         dict with keys: tier, category, action, explanation
@@ -113,9 +114,9 @@ if __name__ == "__main__":
     try:
         data = read_stdin_json(strip=True)
         message = require_non_empty_str_field(data, "message")
-        language = data.get("language", "en")
-        if not isinstance(language, str):
-            raise ValueError("Field 'language' must be a string.")
+        language = data.get("language")
+        if language is not None and not isinstance(language, str):
+            raise ValueError("Field 'language' must be a string when provided.")
         result = classify_message(message, language=language)
         print(json.dumps(result, ensure_ascii=False, indent=2))
 

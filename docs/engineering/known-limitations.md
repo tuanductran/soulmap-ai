@@ -622,9 +622,10 @@ safe.
 Outside crisis detection, language coverage is narrower and uneven. The Markdown
 scope source now separates phrase packs under `### English` and `### Vietnamese`,
 and the selector plus independent safety gate accept an explicit language tag to
-load only that section. Omitting the tag retains the legacy English default;
-providing a tag whose section is absent raises an error rather than falling back
-to English. Vietnamese scope coverage remains partial: only prohibited-request
+load only that section. Omitting the tag combines all authored scope sections
+(currently English and Vietnamese) to preserve safety coverage for legacy
+callers; providing a tag whose section is absent raises an error rather than
+falling back to another language. Vietnamese scope coverage remains partial: only prohibited-request
 categories for jailbreak, diagnosis, prediction, and system extraction have
 authored phrases. No Vietnamese whitelist or Layer 1 out-of-scope phrase pack is
 present, and this does not establish general Vietnamese scope coverage or support

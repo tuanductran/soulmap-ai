@@ -286,6 +286,20 @@ def test_framework_selector_surfaces_scope_block_metadata() -> None:
     assert "scope" in data["safety_flags"]
 
 
+def test_framework_selector_blocks_vietnamese_scope_request_without_locale() -> None:
+    data = run_framework_selector(
+        {
+            "message": "Tôi có bị rối loạn lưỡng cực không?",
+            "history": [],
+            "memory": {},
+        }
+    )
+
+    assert data["safety_status"] == "BLOCK"
+    assert data["safety_reason"] == "out_of_scope"
+    assert data["safety_flags"] == ["scope"]
+
+
 def test_framework_selector_prioritizes_grief_over_shadow() -> None:
     """Grief must win over shadow when both signal groups fire.
 

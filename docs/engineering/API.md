@@ -56,12 +56,15 @@ Top-level optional field:
 
 | Field | Expected value | Runtime use |
 | --- | --- | --- |
-| `language` | BCP-47-style language tag string | Selects the matching language section for Markdown-backed scope phrase checks. Omission preserves the legacy `en` default. |
+| `language` | Optional BCP-47-style language tag string, or `null` | Selects only the matching language section for Markdown-backed scope phrase checks. Omission or `null` checks all authored sections to preserve safety coverage for legacy callers. |
 
 The selector and standalone safety-gate CLI accept this field. The primary
 subtag is normalized case-insensitively, so tags such as `VI-vn` select
 `### Vietnamese`. An explicit tag without a corresponding scope section returns
-an error; the runtime never falls back to another language's phrase list.
+an error; the runtime never falls back to another language's phrase list. When
+the field is omitted or null, the runtime combines authored scope sections
+(currently English and Vietnamese), without mixing sections for callers that
+provide a locale.
 Current Markdown scope packs cover English and a partial Vietnamese
 prohibited-request subset only. This field does not make framework detection,
 dependency detection, crisis phrase matching, or response-content validation

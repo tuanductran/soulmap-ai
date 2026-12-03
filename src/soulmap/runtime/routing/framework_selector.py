@@ -160,7 +160,7 @@ def _apply_safety_gate(
     selection: dict[str, object],
     debug_events: list[dict] | None = None,
     *,
-    language: str = "en",
+    language: str | None = None,
 ) -> dict[str, object]:
     result = apply_safety_gate(message, history, memory, selection, language=language)
     if debug_events is not None:
@@ -188,7 +188,7 @@ def _finish(
     debug_events: list[dict] | None,
     *,
     template_required: bool | None = None,
-    language: str = "en",
+    language: str | None = None,
 ) -> dict[str, object]:
     """Apply safety, then attach the knowledge-authored template contract."""
     result = _apply_safety_gate(
@@ -311,7 +311,7 @@ async def select_framework_async(
     history: list[dict[str, str]],
     memory: dict[str, object] | None = None,
     *,
-    language: str = "en",
+    language: str | None = None,
 ) -> dict:
     """Run detector phases and return exactly one framework selection."""
     memory = memory or {}
@@ -380,7 +380,7 @@ async def select_framework_async(
     if orchestration_rules.phase_1_safety_before_framework_selection:
         scope = (
             classify_message(message)
-            if language == "en"
+            if language is None
             else classify_message(message, language=language)
         )
         if str(scope.get("tier", "")).startswith("BLACKLIST"):
@@ -938,7 +938,7 @@ def select_framework(
     history: list[dict[str, str]],
     memory: dict[str, object] | None = None,
     *,
-    language: str = "en",
+    language: str | None = None,
 ) -> dict[str, object]:
     """Select the framework for a message from synchronous code.
 
@@ -950,8 +950,8 @@ def select_framework(
         message: The user's current message.
         history: Prior turns, each a dict with ``role`` and ``content``.
         memory: Prior-session context, or None when there is none.
-        language: Explicit language tag for scope phrase selection; omitted or
-            defaulted to ``en`` for legacy callers.
+        language: Optional explicit language tag for scope phrase selection;
+            omission checks all authored scope sections for legacy callers.
 
     Returns:
         The selector result, including exactly one ``primary_framework``, the
@@ -969,9 +969,9 @@ if __name__ == "__main__":
         try:
             data = read_stdin_json(strip=True)
             message, history, memory = require_message_history_memory_fields(data)
-            language = data.get("language", "en")
-            if not isinstance(language, str):
-                raise ValueError("Field 'language' must be a string.")
+            language = data.get("language")
+            if language is not None and not isinstance(language, str):
+                raise ValueError("Field 'language' must be a string when provided.")
 
             result = await select_framework_async(
                 message, history, memory, language=language

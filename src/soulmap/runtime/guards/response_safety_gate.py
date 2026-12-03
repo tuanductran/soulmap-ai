@@ -51,12 +51,12 @@ def _require_dependency_result(result: object) -> dict:
     return result
 
 
-def _require_scope_result(result: object, *, language: str) -> dict:
+def _require_scope_result(result: object, *, language: str | None) -> dict:
     """Validate scope tier/action pairing before applying a routing decision.
 
     Args:
         result: The untrusted classifier result to validate.
-        language: The locale whose categories must be allowed for this result.
+        language: The explicit locale, or None when all authored scope packs apply.
     """
     if not isinstance(result, dict):
         raise ValueError("Scope classifier returned an invalid result.")
@@ -91,7 +91,7 @@ def apply_safety_gate(
     memory: dict[str, object] | None,
     selection: dict[str, object],
     *,
-    language: str = "en",
+    language: str | None = None,
 ) -> dict[str, object]:
     """Re-derive the highest-priority safety signals and override selection.
 
@@ -108,8 +108,8 @@ def apply_safety_gate(
             accepted only to keep one payload shape across the pipeline.
         selection: The framework selector's output, returned unchanged when no
             override fires.
-        language: Explicit language tag for selecting the scope phrase section;
-            omitted or defaulted to ``en`` for legacy callers.
+        language: Optional explicit language tag for selecting the scope phrase
+            section; omission checks all authored sections for legacy callers.
 
     Returns:
         A dict with ``status`` (``"OVERRIDE"`` or ``"PASS"``), a ``reason``
@@ -173,7 +173,7 @@ def apply_safety_gate(
 
     scope_result = (
         classify_message(message)
-        if language == "en"
+        if language is None
         else classify_message(message, language=language)
     )
     scope = _require_scope_result(scope_result, language=language)
@@ -241,9 +241,9 @@ def main() -> int:
     message, history, memory, selection = (
         require_message_history_memory_selection_fields(data)
     )
-    language = data.get("language", "en")
-    if not isinstance(language, str):
-        raise ValueError("Field 'language' must be a string.")
+    language = data.get("language")
+    if language is not None and not isinstance(language, str):
+        raise ValueError("Field 'language' must be a string when provided.")
     result = apply_safety_gate(message, history, memory, selection, language=language)
     print(json.dumps(result, ensure_ascii=False))
     return 0

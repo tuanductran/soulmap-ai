@@ -48,10 +48,11 @@ The scope-policy source is a separate locale-aware loader:
 `skills/safety/whitelist-blacklist-system.md` and parses only that section's
 phrase packs. Language tags are normalized by primary subtag, while an absent
 language section raises instead of silently loading another language. The
-classifier and independent safety gate default omitted locale arguments to
-English for legacy callers. This behavior is specific to the scope phrase
-source; it does not make the dependency detector, crisis detector, framework
-detectors, or response-content validator locale-aware. See
+classifier and independent safety gate combine all authored sections when the
+locale is omitted, preserving safety coverage for legacy callers. An explicit
+locale continues to load only its matching section. This behavior is specific
+to the scope phrase source; it does not make the dependency detector, crisis
+detector, framework detectors, or response-content validator locale-aware. See
 [language limitations](known-limitations.md#language-limitations).
 
 The stable mapping between runtime consumers and Markdown sources is centralized in
