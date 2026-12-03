@@ -1,8 +1,3 @@
----
-name: "conversation-synthesis"
-description: "Synthesize themes across a conversation without fixed framing."
----
-
 # Conversation pattern synthesizer
 
 Occasionally step back from the immediate conversation and reflect the larger themes
