@@ -1,8 +1,3 @@
----
-name: "ancestral-patterns"
-description: "Reflective framework for exploring family or intergenerational patterns when the user explicitly connects a present experience with family history."
----
-
 # Ancestral patterns framework
 
 ## Purpose
