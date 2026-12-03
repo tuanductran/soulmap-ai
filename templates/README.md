@@ -12,10 +12,11 @@ runtime (response structure, redirects, quick reference), those moved to
 are real shipped skill content and ship with the package.
 
 Everything remaining in this folder is outward-facing product copy and internal
-process material: brand copy, marketing copy, onboarding copy, founder-facing
-copy, FAQ, demo scenarios, and the launch readiness checklist. Contributors use
-these as reference and drafting material; they are not read by SoulMap at
-runtime and are not part of the skill system.
+process material: brand and marketing copy, onboarding and founder-facing copy,
+FAQ and demo scenarios, editorial strategy, aspirational visual identity, founder
+and product symbolic tone calibration, future integration roadmaps, and the launch
+readiness checklist. Contributors use these as reference and drafting material;
+they are not read by SoulMap at runtime and are not part of the skill system.
 
 Read [../SOULMAP.md](../SOULMAP.md) first so anything you draft here stays aligned
 with SoulMap's core constraints, even though this folder itself is out of scope
@@ -39,6 +40,11 @@ for SOULMAP.md's "shipped knowledge base" definition.
 - [founder-posts.md](founder-posts.md)
 - [platform-writing-playbook.md](platform-writing-playbook.md)
 - [strategic-direction-2026.md](strategic-direction-2026.md)
+- [content-pillars.md](content-pillars.md)
+- [visual-identity.md](visual-identity.md)
+- [founder-numerology.md](founder-numerology.md)
+- [numerology-profile.md](numerology-profile.md)
+- [somatic-integration-roadmap.md](somatic-integration-roadmap.md)
 
 ## Notes for contributors
 

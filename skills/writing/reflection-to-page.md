@@ -79,8 +79,7 @@ more honest one, and readers recognize the difference.
 
 ## Ending a piece
 
-[content-pillars.md](../brand/content-pillars.md) sets the rule that applies here:
-end with recognition, a reflective question, or a grounded prompt, and never with a
+End with recognition, a reflective question, or a grounded prompt. Never use a
 hook designed to pull the reader back.
 
 A reflective piece does not need to resolve. Ending on the open question is a real

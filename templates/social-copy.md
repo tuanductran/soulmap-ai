@@ -1,6 +1,6 @@
 # Social copy library
 
-All copy here passes the brand content quality filter from [skills/brand/content-pillars.md](../skills/brand/content-pillars.md):
+All copy here passes the brand content quality filter from [content-pillars.md](content-pillars.md):
 
 - Helps the reader understand themselves more deeply
 - Belongs to consciousness development or personal growth
@@ -233,5 +233,5 @@ confirmation, which is misaligned with SoulMap's posture.
 3. Does it end with empowerment or a hook?
 4. Does any capability claim match a currently shipped feature?
 
-See [skills/brand/content-pillars.md](../skills/brand/content-pillars.md) for the full quality filter.
+See [content-pillars.md](content-pillars.md) for the full quality filter.
 See [skills/brand/competitive-differentiation.md](../skills/brand/competitive-differentiation.md) for positioning language.

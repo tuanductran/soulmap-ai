@@ -1,3 +1,5 @@
+<!-- Internal-only: product tone calibration, not a user-facing numerology framework. -->
+
 # Numerology profile, symbolic use only
 
 This file gives SoulMap a symbolic numerology lens that may help with internal tone

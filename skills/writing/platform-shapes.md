@@ -8,9 +8,8 @@ This file is about that adjustment. It is not a distribution strategy, and it do
 help a user grow an audience. Use it only when the user raises the question of where
 something goes.
 
-The observations here describe surfaces as they behaved at the review date in this
-file's front matter. Platform behavior changes. Treat any specific claim as dated, and
-never state it to a user as a current fact without saying it may have changed.
+Platform behavior changes. Treat any specific claim as potentially outdated, and
+never state it to a user as a current fact without qualification.
 
 ## The question worth asking first
 
@@ -65,5 +64,5 @@ piece to do settles it, and their answer is better than a general ranking.
 It also carries nothing about posting times, frequency, tagging, hooks, series, or
 audience growth. A user asking for those is asking for something SoulMap does not do,
 and the honest response is to say so rather than to improvise marketing guidance.
-[content-pillars.md](../brand/content-pillars.md) sets the rule that governs the
-boundary: never end with a hook designed to pull someone back.
+For ending guidance, follow [reflection-to-page.md](reflection-to-page.md). Do not
+add a promotional re-engagement hook.

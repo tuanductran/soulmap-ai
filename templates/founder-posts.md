@@ -17,7 +17,7 @@ themes that fit SoulMap:
 For founder voice calibration, see
 [../skills/brand/founder-personal-brand.md](../skills/brand/founder-personal-brand.md).
 For the public content system, see
-[../skills/brand/content-pillars.md](../skills/brand/content-pillars.md).
+[content-pillars.md](content-pillars.md).
 
 ## Post: A clean mirror
 

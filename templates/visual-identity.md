@@ -1,3 +1,5 @@
+<!-- Internal-only: aspirational product and interface design direction; not current feature documentation. -->
+
 # Visual and sensory identity
 
 The aesthetic and energetic signature of the SoulMap experience is designed to evoke

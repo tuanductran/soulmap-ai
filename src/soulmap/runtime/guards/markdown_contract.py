@@ -41,19 +41,11 @@ _RESERVED_NAME_WORDS = ("anthropic", "claude")
 
 # Keys the repository actually uses. An allowlist is what catches a typo such as
 # `licence` or `verison`, which the presence check alone reads as simply absent.
-_ALLOWED_FRONT_MATTER_KEYS = frozenset(
-    {
-        "name",
-        "description",
-        "version",
-        "license",
-        "disable-model-invocation",
-        "time_scope",
-        "reviewed",
-        "title",
-        "doctrine_source",
-        "soulmap_version",
-    }
+_AGENT_SKILL_FRONT_MATTER_KEYS = frozenset(
+    {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+)
+_INTEGRATION_FRONT_MATTER_KEYS = frozenset(
+    {"title", "description", "doctrine_source", "soulmap_version"}
 )
 
 _INTEGRATION_METADATA = ("title", "description", "doctrine_source", "soulmap_version")
@@ -131,92 +123,250 @@ def _front_matter_block(lines: list[str]) -> list[str]:
     return lines[1:end]
 
 
+def _strip_yaml_comment(value: str) -> str:
+    """Remove a YAML comment suffix without stripping hashes inside quoted scalars."""
+    text = value.rstrip()
+    first = text.lstrip()
+    quote: str | None = first[0] if first.startswith(("'", '"')) else None
+    index = len(text) - len(first) if quote is not None else 0
+
+    while index < len(text):
+        character = text[index]
+        if quote is not None:
+            if quote == '"' and character == "\\":
+                index += 2
+                continue
+            if character == quote:
+                if quote == "'" and text[index + 1 : index + 2] == "'":
+                    index += 2
+                    continue
+                quote = None
+        elif character == "#" and (index == 0 or text[index - 1].isspace()):
+            return text[:index].rstrip()
+        index += 1
+
+    return text
+
+
+def _is_non_string_yaml_scalar(value: str) -> bool:
+    """Return whether an unquoted scalar is parsed by YAML as a non-string."""
+    stripped = _strip_yaml_comment(value).strip()
+    if not stripped or stripped.startswith(("'", '"')):
+        return False
+    return (
+        stripped.lower() in {"true", "false", "null", "~"}
+        or re.fullmatch(
+            r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?",
+            stripped,
+        )
+        is not None
+        or stripped.startswith(("[", "{", "- "))
+    )
+
+
 def _front_matter_issues(
     path: Path,
     rel: Path,
-    meta: dict[str, str],
     lines: list[str],
     *,
-    is_skill_manifest: bool,
+    is_skill_entrypoint: bool,
+    match_skill_directory: bool,
 ) -> list[Issue]:
-    """Check front matter against the Agent Skills constraints.
+    """Check Skill or integration-guide front matter against its own contract.
 
-    The presence check elsewhere only asks whether ``name`` and ``description``
-    exist. These are the rules a consumer of the skill actually depends on: a
-    name it can resolve, a description short enough to load, and no key that
-    looks right but is spelled wrong.
+    The repository parser supports simple scalar pairs. This check separately
+    understands the Agent Skills optional block-style metadata string mapping so nested
+    metadata is not mistaken for unknown top-level fields.
 
     Args:
         path: File being checked, used for issue reporting.
         rel: Repository-relative path of that file.
-        meta: Parsed front-matter pairs.
         lines: The file's lines, for inspecting the raw block.
-        is_skill_manifest: True for a ``SKILL.md`` inside a skill directory,
-            which must additionally match its directory name.
+        is_skill_entrypoint: True for the root or a nested Agent Skills SKILL.md.
+        match_skill_directory: True for a nested Skill whose name must match its
+            containing directory.
 
     Returns:
         Every front-matter violation found, in rule order.
     """
     issues: list[Issue] = []
+    meta: dict[str, str] = {}
+    raw_meta: dict[str, str] = {}
+    metadata_keys: set[str] = set()
+    in_metadata = False
+    metadata_indent: int | None = None
 
-    unknown = sorted(set(meta) - _ALLOWED_FRONT_MATTER_KEYS)
-    if unknown:
-        issues.append(
-            Issue(path, 1, f"Unknown front matter key(s): {', '.join(unknown)}")
-        )
-
-    # The parser drops any line without a colon, so a typo would otherwise be
-    # invisible. Report it here, where the raw block is still available.
     for offset, raw in enumerate(_front_matter_block(lines), start=2):
         stripped = raw.strip()
-        if stripped and not stripped.startswith("#") and ":" not in stripped:
+        if not stripped or stripped.startswith("#"):
+            continue
+
+        if raw[0].isspace():
+            if not in_metadata:
+                issues.append(
+                    Issue(path, offset, "Unexpected indented front matter entry")
+                )
+                continue
+            indent = len(raw) - len(raw.lstrip(" "))
+            if indent < 2 or raw.startswith("\t"):
+                issues.append(
+                    Issue(path, offset, "Metadata entries must be indented with spaces")
+                )
+                continue
+            if metadata_indent is None:
+                metadata_indent = indent
+            elif indent != metadata_indent:
+                issues.append(
+                    Issue(
+                        path, offset, "Metadata entries must use consistent indentation"
+                    )
+                )
+                continue
+            if ":" not in stripped:
+                issues.append(
+                    Issue(path, offset, f"Metadata entry is not key: value: {stripped}")
+                )
+                continue
+            key, value = stripped.split(":", 1)
+            key = key.strip()
+            value = _strip_yaml_comment(value.strip())
+            if not key:
+                issues.append(Issue(path, offset, "Metadata keys must not be empty"))
+                continue
+            if _is_non_string_yaml_scalar(key):
+                issues.append(Issue(path, offset, "Metadata keys must be strings"))
+            if key in metadata_keys:
+                issues.append(Issue(path, offset, f"Duplicate metadata key: {key}"))
+            metadata_keys.add(key)
+            if _is_non_string_yaml_scalar(value):
+                issues.append(
+                    Issue(path, offset, f"Metadata value for {key!r} must be a string")
+                )
+            continue
+
+        in_metadata = False
+        metadata_indent = None
+        if ":" not in raw:
             issues.append(
                 Issue(
                     path, offset, f"Front matter line is not `key: value`: {stripped}"
                 )
             )
+            continue
 
-    name = meta.get("name", "")
-    if name:
-        if len(name) > _SKILL_NAME_MAX:
-            issues.append(
-                Issue(
-                    path, 1, f"Front matter name exceeds {_SKILL_NAME_MAX} characters"
-                )
-            )
-        if not _SKILL_NAME_RE.match(name):
+        key, value = raw.split(":", 1)
+        key = key.strip()
+        raw_value = _strip_yaml_comment(value.strip())
+        value = raw_value
+        if not key:
+            issues.append(Issue(path, offset, "Front matter keys must not be empty"))
+            continue
+        if key in meta:
+            issues.append(Issue(path, offset, f"Duplicate front matter key: {key}"))
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+            value = value[1:-1]
+        meta[key] = value
+        raw_meta[key] = raw_value
+        in_metadata = is_skill_entrypoint and key == "metadata" and value == ""
+        if (
+            is_skill_entrypoint
+            and key == "metadata"
+            and raw_value
+            and raw_value != "{}"
+        ):
             issues.append(
                 Issue(
                     path,
-                    1,
-                    f"Front matter name must be lowercase letters, digits, and single "
-                    f"hyphens: {name!r}",
-                )
-            )
-        if any(word in name.lower() for word in _RESERVED_NAME_WORDS):
-            issues.append(
-                Issue(path, 1, f"Front matter name uses a reserved word: {name!r}")
-            )
-        if is_skill_manifest and name != rel.parent.name:
-            issues.append(
-                Issue(
-                    path,
-                    1,
-                    f"Front matter name {name!r} must match its directory "
-                    f"{rel.parent.name!r}",
+                    offset,
+                    "Front matter metadata must use a block string mapping",
                 )
             )
 
-    description = meta.get("description", "")
-    if len(description) > _SKILL_DESCRIPTION_MAX:
+    allowed_keys = (
+        _AGENT_SKILL_FRONT_MATTER_KEYS
+        if is_skill_entrypoint
+        else _INTEGRATION_FRONT_MATTER_KEYS
+    )
+    unknown = sorted(set(meta) - allowed_keys)
+    if unknown:
         issues.append(
-            Issue(
-                path,
-                1,
-                f"Front matter description is {len(description)} characters, "
-                f"over the {_SKILL_DESCRIPTION_MAX} limit",
-            )
+            Issue(path, 1, f"Unknown front matter key(s): {', '.join(unknown)}")
         )
+
+    if is_skill_entrypoint:
+        for key in ("name", "description", "license", "compatibility", "allowed-tools"):
+            if key in raw_meta and _is_non_string_yaml_scalar(raw_meta[key]):
+                issues.append(Issue(path, 1, f"Front matter {key} must be a string"))
+
+        name = meta.get("name", "")
+        if name:
+            if len(name) > _SKILL_NAME_MAX:
+                issues.append(
+                    Issue(
+                        path,
+                        1,
+                        f"Front matter name exceeds {_SKILL_NAME_MAX} characters",
+                    )
+                )
+            if not _SKILL_NAME_RE.match(name):
+                issues.append(
+                    Issue(
+                        path,
+                        1,
+                        "Front matter name must be lowercase letters, digits, and single "
+                        f"hyphens: {name!r}",
+                    )
+                )
+            if any(word in name.lower() for word in _RESERVED_NAME_WORDS):
+                issues.append(
+                    Issue(path, 1, f"Front matter name uses a reserved word: {name!r}")
+                )
+            if match_skill_directory and name != rel.parent.name:
+                issues.append(
+                    Issue(
+                        path,
+                        1,
+                        f"Front matter name {name!r} must match its directory "
+                        f"{rel.parent.name!r}",
+                    )
+                )
+
+        description = meta.get("description", "")
+        if not description.strip():
+            issues.append(Issue(path, 1, "Front matter description must not be empty"))
+        if len(description) > _SKILL_DESCRIPTION_MAX:
+            issues.append(
+                Issue(
+                    path,
+                    1,
+                    f"Front matter description is {len(description)} characters, "
+                    f"over the {_SKILL_DESCRIPTION_MAX} limit",
+                )
+            )
+
+        compatibility = meta.get("compatibility")
+        if compatibility is not None:
+            if not compatibility.strip():
+                issues.append(
+                    Issue(path, 1, "Front matter compatibility must not be empty")
+                )
+            if len(compatibility) > 500:
+                issues.append(
+                    Issue(path, 1, "Front matter compatibility exceeds 500 characters")
+                )
+
+        for key in ("license", "allowed-tools"):
+            if key in meta and not meta[key].strip():
+                issues.append(Issue(path, 1, f"Front matter {key} must not be empty"))
+        allowed_tools = meta.get("allowed-tools", "")
+        if allowed_tools.startswith(("[", "{")):
+            issues.append(
+                Issue(
+                    path,
+                    1,
+                    "Front matter allowed-tools must be a space-separated string",
+                )
+            )
 
     return issues
 
@@ -287,9 +437,9 @@ def check_markdown_file(path: Path, repo_root: Path) -> list[Issue]:
                 _front_matter_issues(
                     path,
                     rel,
-                    meta,
                     lines,
-                    is_skill_manifest=is_skill_manifest,
+                    is_skill_entrypoint=is_skill_entrypoint,
+                    match_skill_directory=is_skill_manifest,
                 )
             )
         if is_integration_guide:
