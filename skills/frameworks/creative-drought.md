@@ -1,8 +1,3 @@
----
-name: "creative-drought"
-description: "Reflective framework for creative drought and disconnection from the inner source, when someone who creates feels dried up, stuck, or unable to access what used to flow. Not the same as direction loss or grief, though it may contain both."
----
-
 # Creative drought framework
 
 ## Purpose
