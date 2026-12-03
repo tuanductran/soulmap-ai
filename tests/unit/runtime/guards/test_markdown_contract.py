@@ -532,3 +532,34 @@ def test_root_skill_entrypoint_obeys_description_limit(tmp_path: Path) -> None:
     messages = _check(tmp_path, "SKILL.md", body)
 
     assert any("over the 1024 limit" in message for message in messages)
+
+
+@pytest.mark.parametrize(
+    ("body", "expected"),
+    [
+        ('name: 123\ndescription: "d"', "Front matter name must be a string"),
+        ('name: "demo"\ndescription: true', "Front matter description must be a string"),
+        (
+            'name: "demo"\ndescription: "d"\ncompatibility: 123',
+            "Front matter compatibility must be a string",
+        ),
+        (
+            'name: "demo"\ndescription: "d"\nlicense: null',
+            "Front matter license must be a string",
+        ),
+        (
+            'name: "demo"\ndescription: "d"\nallowed-tools: [Read]',
+            "Front matter allowed-tools must be a string",
+        ),
+        (
+            'name: "demo"\ndescription: "d"\nmetadata:\n  123: author',
+            "Metadata keys must be strings",
+        ),
+    ],
+)
+def test_agent_skills_string_fields_reject_non_string_yaml_scalars(
+    tmp_path: Path, body: str, expected: str
+) -> None:
+    messages = _check(tmp_path, "skills/demo/SKILL.md", body)
+
+    assert any(expected in message for message in messages), messages

@@ -123,6 +123,22 @@ def _front_matter_block(lines: list[str]) -> list[str]:
     return lines[1:end]
 
 
+def _is_non_string_yaml_scalar(value: str) -> bool:
+    """Return whether an unquoted scalar is parsed by YAML as a non-string."""
+    stripped = value.strip()
+    if not stripped or stripped.startswith(("'", '"')):
+        return False
+    return (
+        stripped.lower() in {"true", "false", "null", "~"}
+        or re.fullmatch(
+            r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?",
+            stripped,
+        )
+        is not None
+        or stripped.startswith(("[", "{", "- "))
+    )
+
+
 def _front_matter_issues(
     path: Path,
     rel: Path,
@@ -150,6 +166,7 @@ def _front_matter_issues(
     """
     issues: list[Issue] = []
     meta: dict[str, str] = {}
+    raw_meta: dict[str, str] = {}
     metadata_keys: set[str] = set()
     in_metadata = False
     metadata_indent: int | None = None
@@ -191,17 +208,14 @@ def _front_matter_issues(
             if not key:
                 issues.append(Issue(path, offset, "Metadata keys must not be empty"))
                 continue
+            if _is_non_string_yaml_scalar(key):
+                issues.append(
+                    Issue(path, offset, "Metadata keys must be strings")
+                )
             if key in metadata_keys:
                 issues.append(Issue(path, offset, f"Duplicate metadata key: {key}"))
             metadata_keys.add(key)
-            if value.startswith(("[", "{", "- ")):
-                issues.append(
-                    Issue(path, offset, f"Metadata value for {key!r} must be a string")
-                )
-            if value.lower() in {"true", "false", "null", "~"} or re.fullmatch(
-                r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?",
-                value,
-            ):
+            if _is_non_string_yaml_scalar(value):
                 issues.append(
                     Issue(path, offset, f"Metadata value for {key!r} must be a string")
                 )
@@ -227,6 +241,7 @@ def _front_matter_issues(
         if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
             value = value[1:-1]
         meta[key] = value
+        raw_meta[key] = raw_value
         in_metadata = is_skill_entrypoint and key == "metadata" and value == ""
         if (
             is_skill_entrypoint
@@ -254,6 +269,10 @@ def _front_matter_issues(
         )
 
     if is_skill_entrypoint:
+        for key in ("name", "description", "license", "compatibility", "allowed-tools"):
+            if key in raw_meta and _is_non_string_yaml_scalar(raw_meta[key]):
+                issues.append(Issue(path, 1, f"Front matter {key} must be a string"))
+
         name = meta.get("name", "")
         if name:
             if len(name) > _SKILL_NAME_MAX:
