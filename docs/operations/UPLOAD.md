@@ -84,7 +84,7 @@ When a platform cannot inspect the ZIP itself, extract it and provide the releva
 Before publishing, verify:
 
 - The root **SKILL.md** is the only shipped Skill entrypoint.
-- **plugin.json**, **marketplace.json**, **SKILL.md**, **pyproject.toml**, and the Claude integration guide share the same version.
+- **pyproject.toml**, **plugin.json**, **marketplace.json**, and the Claude integration guide's **soulmap_version** metadata share the same release version. The root **SKILL.md** does not declare a version.
 - The standard ZIP excludes **.claude-plugin/** and the Claude plugin archive includes it.
 - Both artifacts pass member-boundary, extracted-content, and SHA-256 verification.
 - The repository's lint, test, Markdown-contract, and safety-evaluation gates pass.

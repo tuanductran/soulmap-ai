@@ -134,7 +134,7 @@ When a new SoulMap release ships:
 - Keep **SKILL.md** as the canonical root entrypoint in the repository.
 - Keep all product doctrine and knowledge in Markdown. The Python layer builds, validates, and packages; it does not replace the knowledge source.
 - Keep plugin metadata under **.claude-plugin/** and plugin components at the plugin root.
-- Keep the version in **plugin.json**, **marketplace.json**, **SKILL.md**, **pyproject.toml**, and this guide synchronized.
+- Keep the release version in **pyproject.toml**, **plugin.json**, **marketplace.json**, and this guide's **soulmap_version** metadata synchronized. The root **SKILL.md** carries identity and discovery metadata, not a release version.
 - Verify both archives, their exact member sets, extracted contents, and SHA-256 integrity before release.
 
 For the canonical repository packaging boundary and release workflow, see [UPLOAD.md](../operations/UPLOAD.md) and the [repository contract](../engineering/repo-contract.md).

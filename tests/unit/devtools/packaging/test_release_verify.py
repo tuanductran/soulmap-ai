@@ -74,7 +74,7 @@ def test_verify_version_markers_checks_plugin_and_marketplace_identity(
     tmp_path: Path,
 ) -> None:
     (tmp_path / "SKILL.md").write_text(
-        '---\nname: "soulmap-ai"\nversion: "0.11.0"\n---\n# Skill\n', encoding="utf-8"
+        '---\nname: "soulmap-ai"\n---\n# Skill\n', encoding="utf-8"
     )
     plugin_dir = tmp_path / ".claude-plugin"
     plugin_dir.mkdir()
@@ -90,13 +90,14 @@ def test_verify_version_markers_checks_plugin_and_marketplace_identity(
 
     checked = _verify_version_markers(tmp_path, "0.11.0")
 
+    assert "SKILL.md" not in checked
     assert ".claude-plugin/plugin.json" in checked
     assert ".claude-plugin/marketplace.json" in checked
 
 
 def test_verify_version_markers_rejects_plugin_slug_drift(tmp_path: Path) -> None:
     (tmp_path / "SKILL.md").write_text(
-        '---\nname: "soulmap-ai"\nversion: "0.11.0"\n---\n# Skill\n', encoding="utf-8"
+        '---\nname: "soulmap-ai"\n---\n# Skill\n', encoding="utf-8"
     )
     plugin_dir = tmp_path / ".claude-plugin"
     plugin_dir.mkdir()
@@ -118,7 +119,7 @@ def test_verify_version_markers_rejects_root_skill_name_drift(
     tmp_path: Path,
 ) -> None:
     (tmp_path / "SKILL.md").write_text(
-        '---\nname: "different-skill"\nversion: "0.11.0"\n---\n# Skill\n',
+        '---\nname: "different-skill"\n---\n# Skill\n',
         encoding="utf-8",
     )
     plugin_dir = tmp_path / ".claude-plugin"
@@ -143,7 +144,7 @@ def test_verify_version_markers_rejects_marketplace_skill_override(
     tmp_path: Path,
 ) -> None:
     (tmp_path / "SKILL.md").write_text(
-        '---\nname: "soulmap-ai"\nversion: "0.11.0"\n---\n# Skill\n',
+        '---\nname: "soulmap-ai"\n---\n# Skill\n',
         encoding="utf-8",
     )
     plugin_dir = tmp_path / ".claude-plugin"
