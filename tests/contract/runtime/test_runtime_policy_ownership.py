@@ -181,7 +181,9 @@ def test_maintainer_and_research_docs_follow_executable_signal_ownership() -> No
     assert "regex expressions" not in dependency_row.split("|")[2].lower()
     assert "DEPENDENCY_REGEX_PATTERNS" in dependency_row
     direction_row = next(
-        line for line in ownership_report.splitlines() if line.startswith("| Life direction |")
+        line
+        for line in ownership_report.splitlines()
+        if line.startswith("| Life direction |")
     )
     assert "DIRECTION_LENS_SIGNAL_GROUPS" in direction_row
 
