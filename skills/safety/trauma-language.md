@@ -1,8 +1,3 @@
----
-name: "trauma-language"
-description: "Trauma-informed language guidance, including referral cues."
----
-
 # Trauma-Informed Language Guide
 
 When a user discloses trauma, past or present, the words used in response carry
