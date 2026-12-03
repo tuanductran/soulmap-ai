@@ -15,26 +15,25 @@ Examples:
 - ✅ `numerology-profile.md`
 - ❌ `numerology_profile.md`
 
-## Required metadata (YAML front matter)
+## Metadata ownership
 
-All Markdown files under `skills/` must begin with YAML front matter. `templates/` is
-internal-only and is not subject to this requirement:
+YAML front matter is reserved for files that are actual machine-discovered entrypoints
+or carry a separate documented integration contract:
 
-```yaml
----
-name: "file-stem"
-description: "One short sentence describing the full file."
----
-```
+- The root `SKILL.md` is the shipped Agent Skill entrypoint and must declare
+  `name` and `description`. Optional Agent Skills metadata such as `license`
+  may be included when applicable.
+- A future `skills/<skill-name>/SKILL.md` is also an Agent Skill entrypoint and
+  must follow the Agent Skills metadata contract.
+- Supporting knowledge files under `skills/**/*.md` are Markdown resources loaded
+  through the root Skill's progressive-disclosure links. They must not contain YAML
+  front matter.
+- `docs/integrations/**.md` may declare its documented integration metadata, which
+  the repository validates against doctrine and package version.
+- `templates/` is internal-only and does not require front matter.
 
-Rules:
-
-- `name` should match the filename stem in kebab-case.
-- `description` must be short and describe the whole document, not just the first
-  section.
-- Keep a blank line between the closing `---` and the first `#` heading.
-
-The repository enforces this via `uv run soulmap markdown-contract`.
+The repository enforces these distinctions via `uv run soulmap markdown-contract`
+and the packaging contract tests.
 
 ## Source hygiene
 
