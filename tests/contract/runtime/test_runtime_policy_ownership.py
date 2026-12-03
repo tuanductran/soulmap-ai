@@ -151,7 +151,6 @@ def test_template_word_ranges_remain_python_owned() -> None:
         )
 
 
-
 def test_maintainer_and_research_docs_follow_executable_signal_ownership() -> None:
     """Keep maintainer guidance and ownership records aligned with ADR 0007."""
     detector_skill = _read_skill(".claude/skills/detector-engineer/SKILL.md")
@@ -175,7 +174,9 @@ def test_maintainer_and_research_docs_follow_executable_signal_ownership() -> No
         "docs/research/skills-runtime-ownership-followup-2026-11.md"
     )
     dependency_row = next(
-        line for line in ownership_report.splitlines() if line.startswith("| Dependency detection |")
+        line
+        for line in ownership_report.splitlines()
+        if line.startswith("| Dependency detection |")
     )
     assert "regex expressions" not in dependency_row.split("|")[2].lower()
     assert "DEPENDENCY_REGEX_PATTERNS" in dependency_row
