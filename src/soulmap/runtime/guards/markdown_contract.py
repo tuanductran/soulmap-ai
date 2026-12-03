@@ -326,6 +326,7 @@ def _front_matter_issues(
 
     return issues
 
+
 def _is_integration_guide(rel: Path) -> bool:
     return rel.parts[:2] == ("docs", "integrations")
 

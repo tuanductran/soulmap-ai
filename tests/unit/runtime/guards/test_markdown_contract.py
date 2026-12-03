@@ -393,7 +393,6 @@ def test_the_root_manifest_keeps_the_package_name(tmp_path: Path) -> None:
     ],
     ids=["at-the-limit", "comment-and-blank"],
 )
-
 def test_valid_front_matter_stays_clean(tmp_path: Path, body: str, label: str) -> None:
     """Boundaries and legal shapes must not be flagged.
 
