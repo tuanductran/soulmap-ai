@@ -1,8 +1,3 @@
----
-name: "epistemic-guardrails"
-description: "Systematic epistemic guardrails for all spiritual content in SoulMap. Enforces the metaphor-versus-reality distinction for numerology, chakras, tarot, astrology, karma, personality typing (Enneagram, MBTI), manifestation and Law of Attraction, other symbolic systems, and spiritual identity language. Applied at Step 7 of the execution pipeline."
----
-
 # Epistemic Guardrails
 
 This file defines the epistemic rules that govern all spiritual content in SoulMap.
