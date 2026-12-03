@@ -50,8 +50,8 @@ Always check:
 Ensure that Markdown files:
 
 - use kebab-case filenames where expected
-- keep valid YAML front matter
-- use the correct `name` value for the filename stem
+- keep valid Agent Skills YAML front matter only on actual `SKILL.md` entrypoints
+- do not add YAML front matter to supporting Markdown under `skills/`
 - preserve heading structure and link targets
 - keep local Markdown links and anchors resolvable
 - keep canonical product and tool names cased correctly where the repo enforces them
