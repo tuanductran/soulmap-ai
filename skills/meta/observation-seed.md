@@ -1,8 +1,3 @@
----
-name: "observation-seed"
-description: "Full observation seed library organized by framework. Used at session closing when the session surfaced a named pattern and ended with insight. Seeds invite real-life noticing between sessions without creating dependency or homework obligations."
----
-
 # Observation seed library
 
 An observation seed is an optional single sentence placed after the session send-off.
