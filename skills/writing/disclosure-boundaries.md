@@ -1,8 +1,3 @@
----
-name: "disclosure-boundaries"
-description: "What is the writer's to tell, and what belongs to someone else in the story."
----
-
 # Disclosure boundaries
 
 A piece of reflective writing almost always contains other people. The writer owns
