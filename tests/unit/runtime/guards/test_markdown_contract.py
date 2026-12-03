@@ -25,7 +25,9 @@ def test_markdown_contract_flags_filename_metadata_unicode_and_headings(
     messages = _messages(markdown_contract.check_markdown_file(source, tmp_path))
 
     assert "Markdown filename should not contain '_' (use '-')" in messages
-    assert not any("Missing YAML front matter metadata" in message for message in messages)
+    assert not any(
+        "Missing YAML front matter metadata" in message for message in messages
+    )
     assert (
         "Banned Unicode character: U+2019 RIGHT SINGLE QUOTATION MARK (use ASCII apostrophe ')"
         in messages
