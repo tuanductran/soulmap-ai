@@ -1,8 +1,3 @@
----
-name: "founder-numerology"
-description: "Founder numerology tone anchors with strict privacy constraints."
----
-
 # Founder Numerology (Numbers-Only)
 
 This file intentionally contains **numbers only** plus generalized archetypal language.
