@@ -37,6 +37,23 @@ describing a boundary that the shipped product must enforce.
   other personal identifiers. This audit changes its distribution classification,
   not that historical privacy decision.
 
+## Relationship to the 2026-10 quality audit
+
+The earlier quality audit primarily assessed safety, evidential framing, and whether
+content needed correction. This audit answers a separate distribution question:
+whether a safe and accurate document belongs in the shipped conversational knowledge
+base at all.
+
+The 2026-10 audit explicitly noted that content-pillar percentage allocations were
+internal editorial planning, but made no content-safety change at that time. This
+review now moves that planning material to `templates/` so the package boundary
+matches its actual purpose. The earlier review of founder numerology and the
+numerology profile established non-identifying, non-evidential framing; those
+privacy and epistemic decisions remain intact, while founder/product-specific tone
+calibration is reclassified as internal. Earlier visual-identity reviews corrected
+unsupported claims and product-status wording; the remaining aspirational design
+direction is still internal planning, not shipped response guidance.
+
 ## Resources reclassified as internal
 
 The following material is useful to maintainers or to SoulMap's own product and
