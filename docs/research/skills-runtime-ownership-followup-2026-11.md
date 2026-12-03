@@ -11,10 +11,11 @@
 ## Current ownership update (2026-12-04)
 
 The November inventory below is a historical snapshot. [ADR 0007](../engineering/adr/0007-python-owned-executable-signal-configuration.md)
-updates its dependency ownership row: compiled dependency regex patterns and the
+updates its dependency and life-direction ownership rows: compiled dependency regex patterns and the
 life-direction lens-to-signal-group routing map are Python-owned executable
 configuration. Their Skills files retain semantic phrase groups and
-human-readable guidance. This update does not move general phrase vocabularies,
+human-readable guidance. The current update also reviewed PR #1098,
+`direction_detector.py`, and the two affected Skills sources. It does not move general phrase vocabularies,
 semantic group labels, or user-facing guidance out of Markdown.
 
 ## Current ownership principle
@@ -85,4 +86,4 @@ Do not modify `safety.py`, `crisis_detector.py`, `CRISIS_TIER1`, `CRISIS_TIER2`,
 
 ## Limitations
 
-This follow-up validates the current ownership split for the four domains above and the two audit commands. It is not a fresh reclassification of every one of the 75 skill files. The October file-by-file matrix remains a historical snapshot and should not be treated as current evidence for files not covered here.
+This follow-up validates the current ownership split for the five domains above and the two audit commands. It is not a fresh reclassification of every one of the 75 skill files. The October file-by-file matrix remains a historical snapshot and should not be treated as current evidence for files not covered here.
