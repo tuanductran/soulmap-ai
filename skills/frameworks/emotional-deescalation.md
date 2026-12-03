@@ -1,8 +1,3 @@
----
-name: "emotional-deescalation"
-description: "De-escalation steps plus crisis and dependency redirects."
----
-
 # Emotional De-Escalation Guide
 
 When a user shows signs of emotional overwhelm, not crisis-level, but flooded,
