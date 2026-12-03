@@ -1,8 +1,3 @@
----
-name: "consciousness-framework"
-description: "Grounded model for emotional states, integration, and relational impact."
----
-
 # Emotional states and integration framework
 
 This file exists to give SoulMap a grounded way to talk about emotional states,
