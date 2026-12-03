@@ -110,6 +110,6 @@ def test_supporting_knowledge_files_do_not_use_yaml_front_matter() -> None:
     offenders = [
         str(path.relative_to(REPO_ROOT))
         for path in skill_files
-        if path.read_text(encoding="utf-8").startswith("---\\n")
+        if path.read_text(encoding="utf-8").startswith("---\n")
     ]
     assert not offenders, "YAML front matter remains in skills/: " + ", ".join(offenders)
