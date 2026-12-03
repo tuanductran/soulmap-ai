@@ -256,17 +256,19 @@ def check_markdown_file(path: Path, repo_root: Path) -> list[Issue]:
             Issue(path, 1, "Markdown filename should not contain '_' (use '-')")
         )
 
-    # - Metadata: important docs should start with YAML front matter metadata.
-    #   - `SKILL.md` and `skills/**.md` require the shipped skill contract.
-    #   - `docs/integrations/**.md` declares its canonical doctrine source and
-    #     exact package compatibility so release drift is checked locally.
-    is_skill_document = rel.as_posix() == "SKILL.md" or (
-        rel.parts and rel.parts[0] == "skills"
+    # - Metadata belongs to actual entrypoints, not supporting knowledge files.
+    #   - The root `SKILL.md` and any future `skills/<name>/SKILL.md` entrypoints
+    #     follow the Agent Skills front-matter contract.
+    #   - Other Markdown under `skills/` is supporting knowledge and has no
+    #     YAML front matter.
+    #   - `docs/integrations/**.md` declares doctrine and package compatibility.
+    is_skill_entrypoint = rel.as_posix() == "SKILL.md" or (
+        rel.parts[:1] == ("skills",) and path.name == "SKILL.md"
     )
     is_integration_guide = _is_integration_guide(rel)
-    if is_skill_document or is_integration_guide:
+    if is_skill_entrypoint or is_integration_guide:
         meta = parse_yaml_front_matter(lines[:50])
-        if is_skill_document and (
+        if is_skill_entrypoint and (
             not meta or not meta.get("name") or not meta.get("description")
         ):
             issues.append(
