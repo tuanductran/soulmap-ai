@@ -63,12 +63,13 @@ This repo uses sequential ordered-list numbering:
 Do not normalize ordered lists to repeated `1.` markers. Repo checks and release tooling
 expect sequential numbering.
 
-## Formatter safety (avoid YAML breakage)
+## Formatter safety (preserve entrypoint metadata)
 
 Some Markdown formatters can rewrite or relocate YAML front matter.
 
 To avoid structural damage:
 
 - Use the canonical `uv run soulmap format` and `uv run soulmap lint` commands.
-- Do not run auto-formatters over `skills/` unless they are known to preserve YAML
-  front matter exactly.
+- Keep front matter intact in actual entrypoints such as the root `SKILL.md` and
+  integration guides. Supporting Markdown under `skills/` has no front matter to
+  preserve.
