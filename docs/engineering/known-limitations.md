@@ -620,16 +620,18 @@ no signal from these phrase checks; that does not establish that the message is
 safe.
 
 Outside crisis detection, language coverage is narrower and uneven. The Markdown
-scope source now separates phrase packs under `### English` and `### Vietnamese`,
+scope source separates phrase packs under `### English` and `### Vietnamese`,
 and the selector plus independent safety gate accept an explicit language tag to
 load only that section. Omitting the tag combines all authored scope sections
 (currently English and Vietnamese) to preserve safety coverage for legacy
 callers; providing a tag whose section is absent raises an error rather than
-falling back to another language. Vietnamese scope coverage remains partial: only prohibited-request
-categories for jailbreak, diagnosis, prediction, and system extraction have
-authored phrases. No Vietnamese whitelist or Layer 1 out-of-scope phrase pack is
-present, and this does not establish general Vietnamese scope coverage or support
-for other languages.
+falling back to another language. Vietnamese scope now has curated phrase
+examples across selected whitelist tier 1, whitelist tier 2, Layer 1, and
+prohibited-request categories. This is a meaningful expansion, not language
+parity or exhaustive coverage: phrases are finite substring signals, categories
+remain incomplete, and qualified native-language review is still required
+before treating the corpus as release-complete. Spanish, French, and Chinese
+scope sections remain absent.
 
 The locale field is not general language detection or end-to-end localization.
 Framework detection and much of the remaining routing remain English-oriented.
