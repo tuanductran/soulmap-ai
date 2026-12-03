@@ -1,3 +1,5 @@
+<!-- Internal-only: editorial strategy for SoulMap's own public content. -->
+
 # Content strategy, three pillars
 
 All SoulMap public content should stay organized around three grounded pillars that

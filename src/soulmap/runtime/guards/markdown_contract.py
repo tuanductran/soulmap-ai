@@ -47,6 +47,9 @@ _ALLOWED_FRONT_MATTER_KEYS = frozenset(
         "description",
         "version",
         "license",
+        "compatibility",
+        "metadata",
+        "allowed-tools",
         "disable-model-invocation",
         "time_scope",
         "reviewed",
@@ -134,30 +137,111 @@ def _front_matter_block(lines: list[str]) -> list[str]:
 def _front_matter_issues(
     path: Path,
     rel: Path,
-    meta: dict[str, str],
     lines: list[str],
     *,
     is_skill_manifest: bool,
 ) -> list[Issue]:
     """Check front matter against the Agent Skills constraints.
 
-    The presence check elsewhere only asks whether ``name`` and ``description``
-    exist. These are the rules a consumer of the skill actually depends on: a
-    name it can resolve, a description short enough to load, and no key that
-    looks right but is spelled wrong.
+    The repository parser supports simple scalar pairs. This check separately
+    understands the specification's optional metadata string mapping so nested
+    metadata is not mistaken for unknown top-level fields.
 
     Args:
         path: File being checked, used for issue reporting.
         rel: Repository-relative path of that file.
-        meta: Parsed front-matter pairs.
         lines: The file's lines, for inspecting the raw block.
-        is_skill_manifest: True for a ``SKILL.md`` inside a skill directory,
-            which must additionally match its directory name.
+        is_skill_manifest: True for a SKILL.md inside a skill directory, which
+            must additionally match its directory name.
 
     Returns:
         Every front-matter violation found, in rule order.
     """
     issues: list[Issue] = []
+    meta: dict[str, str] = {}
+    metadata_keys: set[str] = set()
+    in_metadata = False
+    metadata_indent: int | None = None
+
+    for offset, raw in enumerate(_front_matter_block(lines), start=2):
+        stripped = raw.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+
+        if raw[0].isspace():
+            if not in_metadata:
+                issues.append(
+                    Issue(path, offset, "Unexpected indented front matter entry")
+                )
+                continue
+            indent = len(raw) - len(raw.lstrip(" "))
+            if indent < 2 or raw.startswith("\t"):
+                issues.append(
+                    Issue(path, offset, "Metadata entries must be indented with spaces")
+                )
+                continue
+            if metadata_indent is None:
+                metadata_indent = indent
+            elif indent != metadata_indent:
+                issues.append(
+                    Issue(path, offset, "Metadata entries must use consistent indentation")
+                )
+                continue
+            if ":" not in stripped:
+                issues.append(
+                    Issue(path, offset, f"Metadata entry is not key: value: {stripped}")
+                )
+                continue
+            key, value = stripped.split(":", 1)
+            key = key.strip()
+            value = value.strip()
+            if not key:
+                issues.append(Issue(path, offset, "Metadata keys must not be empty"))
+                continue
+            if key in metadata_keys:
+                issues.append(Issue(path, offset, f"Duplicate metadata key: {key}"))
+            metadata_keys.add(key)
+            if value.startswith(("[", "{", "- ")) and not (
+                value.startswith('"') or value.startswith("'")
+            ):
+                issues.append(
+                    Issue(path, offset, f"Metadata value for {key!r} must be a string")
+                )
+            if value.lower() in {"true", "false", "null", "~"} or re.fullmatch(
+                r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?",
+                value,
+            ):
+                issues.append(
+                    Issue(path, offset, f"Metadata value for {key!r} must be a string")
+                )
+            continue
+
+        in_metadata = False
+        metadata_indent = None
+        if ":" not in raw:
+            issues.append(
+                Issue(path, offset, f"Front matter line is not key: value: {stripped}")
+            )
+            continue
+
+        key, value = raw.split(":", 1)
+        key = key.strip()
+        value = value.strip()
+        if not key:
+            issues.append(Issue(path, offset, "Front matter keys must not be empty"))
+            continue
+        if key in meta:
+            issues.append(Issue(path, offset, f"Duplicate front matter key: {key}"))
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+            value = value[1:-1]
+        meta[key] = value
+        in_metadata = key == "metadata" and value == ""
+        if key == "metadata" and value and not (
+            value.startswith("{") and value.endswith("}")
+        ):
+            issues.append(
+                Issue(path, offset, "Front matter metadata must be a string mapping")
+            )
 
     unknown = sorted(set(meta) - _ALLOWED_FRONT_MATTER_KEYS)
     if unknown:
@@ -165,31 +249,18 @@ def _front_matter_issues(
             Issue(path, 1, f"Unknown front matter key(s): {', '.join(unknown)}")
         )
 
-    # The parser drops any line without a colon, so a typo would otherwise be
-    # invisible. Report it here, where the raw block is still available.
-    for offset, raw in enumerate(_front_matter_block(lines), start=2):
-        stripped = raw.strip()
-        if stripped and not stripped.startswith("#") and ":" not in stripped:
-            issues.append(
-                Issue(
-                    path, offset, f"Front matter line is not `key: value`: {stripped}"
-                )
-            )
-
     name = meta.get("name", "")
     if name:
         if len(name) > _SKILL_NAME_MAX:
             issues.append(
-                Issue(
-                    path, 1, f"Front matter name exceeds {_SKILL_NAME_MAX} characters"
-                )
+                Issue(path, 1, f"Front matter name exceeds {_SKILL_NAME_MAX} characters")
             )
         if not _SKILL_NAME_RE.match(name):
             issues.append(
                 Issue(
                     path,
                     1,
-                    f"Front matter name must be lowercase letters, digits, and single "
+                    "Front matter name must be lowercase letters, digits, and single "
                     f"hyphens: {name!r}",
                 )
             )
@@ -208,6 +279,8 @@ def _front_matter_issues(
             )
 
     description = meta.get("description", "")
+    if not description.strip():
+        issues.append(Issue(path, 1, "Front matter description must not be empty"))
     if len(description) > _SKILL_DESCRIPTION_MAX:
         issues.append(
             Issue(
@@ -218,8 +291,25 @@ def _front_matter_issues(
             )
         )
 
-    return issues
+    compatibility = meta.get("compatibility")
+    if compatibility is not None:
+        if not compatibility.strip():
+            issues.append(Issue(path, 1, "Front matter compatibility must not be empty"))
+        if len(compatibility) > 500:
+            issues.append(
+                Issue(path, 1, "Front matter compatibility exceeds 500 characters")
+            )
 
+    for key in ("license", "allowed-tools"):
+        if key in meta and not meta[key].strip():
+            issues.append(Issue(path, 1, f"Front matter {key} must not be empty"))
+    allowed_tools = meta.get("allowed-tools", "")
+    if allowed_tools.startswith(("[", "{")):
+        issues.append(
+            Issue(path, 1, "Front matter allowed-tools must be a space-separated string")
+        )
+
+    return issues
 
 def _is_integration_guide(rel: Path) -> bool:
     return rel.parts[:2] == ("docs", "integrations")
@@ -287,7 +377,6 @@ def check_markdown_file(path: Path, repo_root: Path) -> list[Issue]:
                 _front_matter_issues(
                     path,
                     rel,
-                    meta,
                     lines,
                     is_skill_manifest=is_skill_manifest,
                 )

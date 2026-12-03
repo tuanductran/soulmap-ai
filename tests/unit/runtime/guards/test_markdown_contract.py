@@ -424,3 +424,99 @@ def test_valid_front_matter_stays_clean(tmp_path: Path, body: str, label: str) -
         if "front matter" in message.lower() or "directory" in message
     ]
     assert not front_matter, f"{label}: {front_matter}"
+
+
+def test_front_matter_accepts_agent_skills_optional_fields(tmp_path: Path) -> None:
+    body = (
+        'name: "demo"\\n'
+        'description: "A skill for a specific task."\\n'
+        'license: "MIT"\\n'
+        'compatibility: "Requires Python 3.11 and uv."\\n'
+        'allowed-tools: "Bash(git:*) Read"\\n'
+        'metadata:\\n'
+        '    author: example-org\\n'
+        '    version: "1.0"'
+    )
+
+    messages = _check(tmp_path, "skills/demo/SKILL.md", body)
+
+    assert not [message for message in messages if "front matter" in message.lower()]
+
+
+def test_front_matter_accepts_compatibility_at_500_characters(tmp_path: Path) -> None:
+    body = f'name: "demo"\\ndescription: "d"\\ncompatibility: "{"x" * 500}"'
+
+    messages = _check(tmp_path, "skills/demo/SKILL.md", body)
+
+    assert not [message for message in messages if "compatibility" in message]
+
+
+def test_front_matter_accepts_inline_metadata_mapping(tmp_path: Path) -> None:
+    body = (
+        'name: "demo"\\ndescription: "d"\\n'
+        'metadata: {author: example-org, version: "1.0"}'
+    )
+
+    messages = _check(tmp_path, "skills/demo/SKILL.md", body)
+
+    assert not [message for message in messages if "metadata" in message.lower()]
+
+
+@pytest.mark.parametrize(
+    ("body", "expected"),
+    [
+        (
+            'name: "demo"\\ndescription: "d"\\ncompatibility: ""',
+            "compatibility must not be empty",
+        ),
+        (
+            f'name: "demo"\\ndescription: "d"\\ncompatibility: "{"x" * 501}"',
+            "compatibility exceeds 500",
+        ),
+        (
+            'name: "demo"\\ndescription: "d"\\nmetadata: "not-a-map"',
+            "metadata must be a string mapping",
+        ),
+        (
+            'name: "demo"\\ndescription: "d"\\nmetadata:\\n  author example',
+            "Metadata entry is not",
+        ),
+        (
+            'name: "demo"\\ndescription: "d"\\nmetadata:\\n  author: one\\n  author: two',
+            "Duplicate metadata key",
+        ),
+        (
+            'name: "demo"\\ndescription: "d"\\nmetadata:\\n  author: 123',
+            "must be a string",
+        ),
+        (
+            'name: "demo"\\ndescription: "d"\\nallowed-tools: "[Read, Bash]"',
+            "space-separated string",
+        ),
+        (
+            'name: "demo"\\nname: "demo"\\ndescription: "d"',
+            "Duplicate front matter key",
+        ),
+        (
+            'name: "demo"\\ndescription: "   "',
+            "description must not be empty",
+        ),
+    ],
+    ids=[
+        "empty-compatibility",
+        "compatibility-too-long",
+        "metadata-not-a-map",
+        "malformed-metadata-entry",
+        "duplicate-metadata-key",
+        "metadata-value-not-string",
+        "allowed-tools-must-be-string",
+        "duplicate-top-level-key",
+        "whitespace-description",
+    ],
+)
+def test_invalid_agent_skills_optional_metadata_is_reported(
+    tmp_path: Path, body: str, expected: str
+) -> None:
+    messages = _check(tmp_path, "skills/demo/SKILL.md", body)
+
+    assert any(expected in message for message in messages), messages

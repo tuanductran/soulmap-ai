@@ -1,3 +1,5 @@
+<!-- Internal-only: founder tone anchors, not shipped user-facing knowledge. -->
+
 # Founder Numerology (Numbers-Only)
 
 This file intentionally contains **numbers only** plus generalized archetypal language.

@@ -39,6 +39,11 @@ for SOULMAP.md's "shipped knowledge base" definition.
 - [founder-posts.md](founder-posts.md)
 - [platform-writing-playbook.md](platform-writing-playbook.md)
 - [strategic-direction-2026.md](strategic-direction-2026.md)
+- [content-pillars.md](content-pillars.md)
+- [visual-identity.md](visual-identity.md)
+- [founder-numerology.md](founder-numerology.md)
+- [numerology-profile.md](numerology-profile.md)
+- [somatic-integration-roadmap.md](somatic-integration-roadmap.md)
 
 ## Notes for contributors
 

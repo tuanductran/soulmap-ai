@@ -19,7 +19,7 @@ Use it to answer four questions for every major repo surface:
 | `.github/` | Repository automation and hosting metadata | Local-only repo operations surface | CI workflows, release automation, Dependabot, funding metadata, and other repository-hosting config | Manual stale-reference review, workflow linting in CI, and release review |
 | `.claude-plugin/` | Claude Code plugin metadata preserved only in the plugin-aware `.skill` artifact | Local-only packaging metadata | The plugin manifest (`plugin.json`), Git marketplace metadata, and package-only support files | Claude Code manifest validation, `uv run soulmap build`, extraction checks, and release review |
 | `skills/` | Knowledge authoring surface | Shipped knowledge | Shipped framework, brand, safety, voice, meta, domain-classified, spiritual, soulmate, and writing knowledge | Markdown contract checks, eval source checks, build smoke, release review, and runtime registry contract tests |
-| `templates/` | Internal-only product and brand copy, not shipped | Local-only | Launch checklist, brand, marketing, onboarding, and FAQ copy | Manual stale-reference review; excluded from build packaging |
+| `templates/` | Internal-only product, brand, and planning material, not shipped | Local-only | Launch checklist, brand and marketing copy, editorial strategy, founder-only symbolic tone anchors, aspirational design notes, product roadmaps, onboarding, and FAQ copy | Manual stale-reference review, internal-content boundary tests, and exclusion from build packaging |
 | `src/soulmap/runtime/` | Canonical executable enforcement, selection, guards, and runtime support | Local runtime source of truth | Detectors, selectors, guards, I/O helpers, and synthesis | Unit tests, evals, compile/lint checks |
 | `src/soulmap/devtools/` | Canonical maintainer tooling package | Local tooling source of truth | CLI entry points, eval runners, packaging helpers, formatting, linting, and shared support helpers | Tooling tests, lint checks, and build smoke |
 | `tests/` | Automated verification suite for the repository and source distribution | Local verification surface; excluded from AI Skill artifacts and the Python wheel, retained in the source distribution | Unit tests grouped by source domain, contract tests grouped by repository contract, plus integration, regression, mutation, smoke, and eval-regression suites | `uv run soulmap test`, focused CI diagnostics, safety evals, and contract checks |
@@ -103,8 +103,11 @@ alone to delete material.
   described as part of `.skill` artifacts.
 - Only actual Agent Skills entrypoints (`SKILL.md`) carry Agent Skills YAML front matter;
   supporting Markdown resources under `skills/` do not. `markdown-contract` enforces
-  this distinction, and the packaging contract test prevents front matter from returning
-  to supporting knowledge files.
+  this distinction and the current Agent Skills metadata limits.
+- Internal editorial plans, founder-specific symbolic tone anchors, aspirational interface
+  design, and future integration roadmaps belong in `templates/`, not shipped `skills/`.
+  `tests/contract/packaging/test_internal_content_boundary.py` protects these specific
+  separations while keeping registered runtime knowledge sources under `skills/`.
 - Shipped `skills/` content must never reference a path that does not ship inside
   `dist/soulmap-ai.zip` or `dist/soulmap-ai.skill` (the package rows above list exactly
   what those archives contain). Runtime integration contracts live outside `skills/`

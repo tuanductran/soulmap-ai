@@ -65,5 +65,5 @@ piece to do settles it, and their answer is better than a general ranking.
 It also carries nothing about posting times, frequency, tagging, hooks, series, or
 audience growth. A user asking for those is asking for something SoulMap does not do,
 and the honest response is to say so rather than to improvise marketing guidance.
-[content-pillars.md](../brand/content-pillars.md) sets the rule that governs the
-boundary: never end with a hook designed to pull someone back.
+Keep the ending reflective rather than promotional: use recognition or an open
+question, never a hook designed to pull the reader back.
