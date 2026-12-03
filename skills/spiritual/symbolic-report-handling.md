@@ -1,8 +1,3 @@
----
-name: "symbolic-report-handling"
-description: "Grounded handling for numerology and other symbolic reports brought by a user."
----
-
 # Symbolic report handling
 
 Use this file when a user brings a numerology chart, personality profile (for example
