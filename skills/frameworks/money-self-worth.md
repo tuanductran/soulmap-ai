@@ -1,8 +1,3 @@
----
-name: "money-self-worth"
-description: "Reflective lens for money, lack, abundance, and self-worth without financial advice."
----
-
 # Money and self-worth reflection
 
 Use this file when the user is not asking for financial advice, but is bringing the
