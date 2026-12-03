@@ -114,11 +114,13 @@ def test_supporting_knowledge_files_do_not_use_yaml_front_matter() -> None:
     ]
     assert not offenders, "YAML front matter remains in skills/: " + ", ".join(offenders)
 
+
+
 def test_root_skill_declares_the_repository_license() -> None:
     """The root Agent Skill declares the SPDX identifier for its bundled terms."""
     skill = (REPO_ROOT / "SKILL.md").read_text(encoding="utf-8")
     header = skill.split("---", 2)[1] if skill.startswith("---") else ""
-    match = re.search(r'^license:\s*["\']?([^"\']+)["\']?\s*, header, re.MULTILINE)
+    match = re.search("^license:\\s*[\\\"']?([^\\\"']+)[\\\"']?\\s*$", header, re.MULTILINE)
 
     assert match is not None
     assert match.group(1) == "MIT"
