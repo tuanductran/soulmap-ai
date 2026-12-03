@@ -102,7 +102,6 @@ def test_root_skill_name_matches_claude_plugin_identity() -> None:
     assert match is not None
     assert match.group(1) == manifest["name"]
 
-
 def test_supporting_knowledge_files_do_not_use_yaml_front_matter() -> None:
     """Supporting Markdown knowledge must not carry YAML front matter."""
     skill_files = sorted((REPO_ROOT / "skills").rglob("*.md"))
@@ -113,12 +112,9 @@ def test_supporting_knowledge_files_do_not_use_yaml_front_matter() -> None:
         for path in skill_files
         if path.read_text(encoding="utf-8").startswith("---\n")
     ]
-    assert not offenders, "YAML front matter remains in skills/: " + ", ".join(offenders)
-
-
-
-
-
+    assert not offenders, "YAML front matter remains in skills/: " + ", ".join(
+        offenders
+    )
 
 
 def test_root_skill_declares_the_repository_license() -> None:
