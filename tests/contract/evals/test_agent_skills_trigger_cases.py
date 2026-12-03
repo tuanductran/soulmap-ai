@@ -14,6 +14,7 @@ def test_agent_skills_trigger_dataset_is_balanced_and_matches_manifest() -> None
     manifest = parse_yaml_front_matter(
         (REPO_ROOT / "SKILL.md").read_text(encoding="utf-8").splitlines()
     )
+    assert manifest is not None
 
     assert dataset["skill_name"] == manifest["name"] == "soulmap-ai"
     assert dataset["skill_description"] == manifest["description"]
