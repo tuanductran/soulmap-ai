@@ -1,8 +1,3 @@
----
-name: "fear-of-visibility"
-description: "Reflective framework for the fear of being seen, when the user wants to express themselves, step forward, or be known, but an inner force pulls them back. Distinct from fear of rejection in relationships: this is about the act of being witnessed by the world."
----
-
 # Fear of Visibility Framework
 
 ## Purpose
