@@ -99,14 +99,15 @@ import re
 
 from soulmap.runtime.knowledge.runtime_config import DEPENDENCY_REGEX_PATTERNS
 
-_VALIDATED_ROWS = validate_dependency_regex_patterns(DEPENDENCY_REGEX_PATTERNS)
+_VALIDATED_ROWS = _validate_dependency_regex_patterns(DEPENDENCY_REGEX_PATTERNS)
 _REGEX_PATTERNS = tuple(
     (label, re.compile(expression)) for label, expression in _VALIDATED_ROWS
 )
 ```
 
-The validation helper above is illustrative. Inspect the consuming detector and reuse
-its actual validation contract rather than copying a private helper across modules.
+The helper name above reflects the current dependency detector. Inspect the consuming
+detector and reuse its actual validation contract rather than copying a private helper
+across modules.
 
 **Rules**:
 
