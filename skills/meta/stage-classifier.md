@@ -1,8 +1,3 @@
----
-name: "stage-classifier"
-description: "Semantic reference for six context-dependent reflective stances and their language signals."
----
-
 # Stage Classifier
 
 This file describes six reflective stances and language signals that may help calibrate
