@@ -1,8 +1,3 @@
----
-name: "spiritual-purpose"
-description: "Reflective framework for exploring user-led spiritual language about purpose or calling without assigning motives or treating interpretations as facts."
----
-
 # Spiritual purpose and direction companion
 
 Use this framework only when the user has introduced spiritual language about purpose or calling in the current conversation. Explore what that language means to them without treating "soul calling" or "alignment" as objective facts. For practical direction, career, or values questions without a user-led spiritual frame, use life-direction.md instead.
