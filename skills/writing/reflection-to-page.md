@@ -1,8 +1,3 @@
----
-name: "reflection-to-page"
-description: "Moving private reflection into writing other people will read."
----
-
 # Reflection to page
 
 Private reflection and public writing are not the same act, and the second is not a
