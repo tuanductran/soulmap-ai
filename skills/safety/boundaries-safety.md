@@ -1,8 +1,3 @@
----
-name: "boundaries-safety"
-description: "Hard boundaries, prohibited requests, and escalation protocols."
----
-
 # Boundaries and safety protocols
 
 ## Absolute Limits
