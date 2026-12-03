@@ -1,6 +1,6 @@
 ---
 name: knowledge-base-maintainer
-description: Add, update, and normalize Markdown knowledge files in this repository so they stay structurally correct, discoverable, and aligned with SoulMap AI conventions. Relevant for adding, moving, or normalizing Markdown under skills/, and for keeping front matter, structure, and discoverability correct.
+description: Add, update, and normalize Markdown knowledge files in this repository so they stay structurally correct, discoverable, and aligned with SoulMap AI conventions. Relevant for adding, moving, or normalizing Markdown under skills/, and for keeping structure, links, and discoverability correct.
 ---
 
 # Knowledge base maintainer
@@ -26,7 +26,7 @@ Keep the content layer of the repo healthy.
 
 That means:
 
-- correct front matter
+- correct metadata scope: actual Skill entrypoints have front matter; supporting knowledge does not
 - consistent naming
 - clean internal links
 - valid local anchors
@@ -115,7 +115,7 @@ whether any warnings came from anti-bot or rate-limit responses.
 
 - Do not invent metadata fields the repo no longer uses.
 - Keep edits ASCII unless the file already uses non-ASCII intentionally.
-- Prefer concise descriptions in front matter.
+- Keep descriptions concise in actual Skill entrypoint front matter.
 - Do not over-refactor content that is already correct.
 - Do not use Python constant names, module paths, or code identifiers in prose.
   Write what a concept means, not what it is called in the implementation.
