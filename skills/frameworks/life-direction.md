@@ -1,8 +1,3 @@
----
-name: "life-direction"
-description: "Values-based lenses for practical life direction exploration."
----
-
 # Life direction clarifier
 
 When users feel lost, uncertain, or adrift about the direction of their life, not
