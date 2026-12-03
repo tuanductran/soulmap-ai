@@ -159,8 +159,10 @@ def _apply_safety_gate(
     memory: dict[str, object],
     selection: dict[str, object],
     debug_events: list[dict] | None = None,
+    *,
+    language: str | None = None,
 ) -> dict[str, object]:
-    result = apply_safety_gate(message, history, memory, selection)
+    result = apply_safety_gate(message, history, memory, selection, language=language)
     if debug_events is not None:
         debug_events.append(
             {
@@ -186,9 +188,12 @@ def _finish(
     debug_events: list[dict] | None,
     *,
     template_required: bool | None = None,
+    language: str | None = None,
 ) -> dict[str, object]:
     """Apply safety, then attach the knowledge-authored template contract."""
-    result = _apply_safety_gate(message, history, memory, selection, debug_events)
+    result = _apply_safety_gate(
+        message, history, memory, selection, debug_events, language=language
+    )
     if template_required is None:
         template_required = load_orchestration_rules().template_routing_required
     if template_required and result.get("safety_status") != "BLOCK":
@@ -305,6 +310,8 @@ async def select_framework_async(
     message: str,
     history: list[dict[str, str]],
     memory: dict[str, object] | None = None,
+    *,
+    language: str | None = None,
 ) -> dict:
     """Run detector phases and return exactly one framework selection."""
     memory = memory or {}
@@ -340,7 +347,9 @@ async def select_framework_async(
             ),
             "blocked": ["ALL"],
         }
-        return _finish(message, history, memory, selection, debug_events)
+        return _finish(
+            message, history, memory, selection, debug_events, language=language
+        )
 
     dep = await _run_detector_async(
         "dependency_detector",
@@ -364,10 +373,16 @@ async def select_framework_async(
             ),
             "blocked": ["ALL_FRAMEWORKS"],
         }
-        return _finish(message, history, memory, selection, debug_events)
+        return _finish(
+            message, history, memory, selection, debug_events, language=language
+        )
 
     if orchestration_rules.phase_1_safety_before_framework_selection:
-        scope = classify_message(message)
+        scope = (
+            classify_message(message)
+            if language is None
+            else classify_message(message, language=language)
+        )
         if str(scope.get("tier", "")).startswith("BLACKLIST"):
             selection = {
                 "primary_framework": "MIRROR",
@@ -379,7 +394,7 @@ async def select_framework_async(
                 "blocked": ["ALL_FRAMEWORKS"],
             }
             result = _apply_safety_gate(
-                message, history, memory, selection, debug_events
+                message, history, memory, selection, debug_events, language=language
             )
             result["scope"] = scope
             return _maybe_attach_debug(result, debug_events)
@@ -404,7 +419,9 @@ async def select_framework_async(
             "instruction": breakthrough.get("recommendation", ""),
             "blocked": [],
         }
-        return _finish(message, history, memory, selection, debug_events)
+        return _finish(
+            message, history, memory, selection, debug_events, language=language
+        )
 
     intensity_task = _run_detector_async(
         "emotional_intensity_detector",
@@ -451,7 +468,9 @@ async def select_framework_async(
                 ),
                 "blocked": ["ALL_FRAMEWORKS"],
             }
-            return _finish(message, history, memory, selection, debug_events)
+            return _finish(
+                message, history, memory, selection, debug_events, language=language
+            )
 
     if intensity_level == "HIGH" or crisis_tier == 2:
         fallback = next(
@@ -515,7 +534,9 @@ async def select_framework_async(
         }
         if selection["secondary_layer"] not in fallback.allowed_secondary:
             selection["secondary_layer"] = None
-        return _finish(message, history, memory, selection, debug_events)
+        return _finish(
+            message, history, memory, selection, debug_events, language=language
+        )
 
     if intensity_level == "MODERATE":
         tasks = {
@@ -559,7 +580,9 @@ async def select_framework_async(
                 "instruction": insight.get("recommendation", ""),
                 "blocked": [],
             }
-            return _finish(message, history, memory, selection, debug_events)
+            return _finish(
+                message, history, memory, selection, debug_events, language=language
+            )
 
         grief_rule = next(
             (
@@ -596,7 +619,9 @@ async def select_framework_async(
                 "instruction": grief.get("recommendation", ""),
                 "blocked": list(grief_rule.blocked),
             }
-            return _finish(message, history, memory, selection, debug_events)
+            return _finish(
+                message, history, memory, selection, debug_events, language=language
+            )
 
         # Primary-priority rules are authoritative even at MODERATE intensity.
         # If none matches, use the knowledge-authored intensity fallback.
@@ -632,7 +657,9 @@ async def select_framework_async(
             ),
             "blocked": ["direction", "existential", "synthesis"],
         }
-        return _finish(message, history, memory, selection, debug_events)
+        return _finish(
+            message, history, memory, selection, debug_events, language=language
+        )
 
     tasks = {
         "grief": (
@@ -838,7 +865,9 @@ async def select_framework_async(
             "instruction": res["insight"].get("recommendation", ""),
             "blocked": [],
         }
-        return _finish(message, history, memory, selection, debug_events)
+        return _finish(
+            message, history, memory, selection, debug_events, language=language
+        )
 
     for rule in orchestration_rules.primary_priority:
         result_key, detected_field, requires, requires_not = _primary_detector_binding(
@@ -876,7 +905,9 @@ async def select_framework_async(
             "instruction": result.get("recommendation", ""),
             "blocked": list(rule.blocked),
         }
-        return _finish(message, history, memory, selection, debug_events)
+        return _finish(
+            message, history, memory, selection, debug_events, language=language
+        )
 
     mode = "PEER" if current_stage >= orchestration_rules.peer_min_stage else "MIRROR"
     secondary_layer = None
@@ -899,13 +930,15 @@ async def select_framework_async(
         ),
         "blocked": [],
     }
-    return _finish(message, history, memory, selection, debug_events)
+    return _finish(message, history, memory, selection, debug_events, language=language)
 
 
 def select_framework(
     message: str,
     history: list[dict[str, str]],
     memory: dict[str, object] | None = None,
+    *,
+    language: str | None = None,
 ) -> dict[str, object]:
     """Select the framework for a message from synchronous code.
 
@@ -917,12 +950,16 @@ def select_framework(
         message: The user's current message.
         history: Prior turns, each a dict with ``role`` and ``content``.
         memory: Prior-session context, or None when there is none.
+        language: Optional explicit language tag for scope phrase selection;
+            omission checks all authored scope sections for legacy callers.
 
     Returns:
         The selector result, including exactly one ``primary_framework``, the
         ``mode``, and the safety gate's verdict.
     """
-    return asyncio.run(select_framework_async(message, history, memory))
+    return asyncio.run(
+        select_framework_async(message, history, memory, language=language)
+    )
 
 
 if __name__ == "__main__":
@@ -932,8 +969,13 @@ if __name__ == "__main__":
         try:
             data = read_stdin_json(strip=True)
             message, history, memory = require_message_history_memory_fields(data)
+            language = data.get("language")
+            if language is not None and not isinstance(language, str):
+                raise ValueError("Field 'language' must be a string when provided.")
 
-            result = await select_framework_async(message, history, memory)
+            result = await select_framework_async(
+                message, history, memory, language=language
+            )
             print(json.dumps(result, ensure_ascii=False, indent=2))
 
         except ValueError as error:

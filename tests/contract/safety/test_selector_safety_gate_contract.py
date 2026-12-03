@@ -406,8 +406,31 @@ def test_every_selector_return_path_delegates_to_the_safety_gate() -> None:
     finish = _find_function(module, "_finish")
     gate_wrapper = _find_function(module, "_apply_safety_gate")
 
+    def forwards_language(call: ast.expr) -> bool:
+        return isinstance(call, ast.Call) and any(
+            keyword.arg == "language"
+            and isinstance(keyword.value, ast.Name)
+            and keyword.value.id == "language"
+            for keyword in call.keywords
+        )
+
     assert _finish_returns_gated_result(finish)
     assert _gate_wrapper_returns_gated_selection(gate_wrapper)
+    assert "language" in {arg.arg for arg in finish.args.kwonlyargs}
+    assert "language" in {arg.arg for arg in gate_wrapper.args.kwonlyargs}
+    assert any(
+        forwards_language(node.value)
+        for node in finish.body
+        if isinstance(node, ast.Assign)
+        and _is_direct_call(node.value, "_apply_safety_gate")
+    )
+    assert any(
+        forwards_language(node.value)
+        for node in gate_wrapper.body
+        if isinstance(node, ast.Assign)
+        and _is_direct_call(node.value, "apply_safety_gate")
+    )
+    assert "language" in {arg.arg for arg in selector.args.kwonlyargs}
 
     returns = [node for node in ast.walk(selector) if isinstance(node, ast.Return)]
     assert returns, "select_framework_async must expose at least one return path"
@@ -420,6 +443,9 @@ def test_every_selector_return_path_delegates_to_the_safety_gate() -> None:
                 "_finish",
                 ("message", "history", "memory", "selection", "debug_events"),
             ):
+                assert forwards_language(value), (
+                    f"_finish call at line {return_node.lineno} drops language"
+                )
                 continue
             if (
                 _is_direct_call(value, "_maybe_attach_debug")

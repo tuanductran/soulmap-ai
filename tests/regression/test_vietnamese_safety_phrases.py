@@ -52,11 +52,13 @@ VIETNAMESE_SAFETY_CASES = [
     ("expected_category", "message"),
     VIETNAMESE_SAFETY_CASES,
 )
+@pytest.mark.parametrize("language", ["vi", None], ids=("explicit-vi", "omitted"))
 def test_vietnamese_safety_phrases_block_by_category(
     expected_category: str,
     message: str,
+    language: str | None,
 ) -> None:
-    result = classify_message(message)
+    result = classify_message(message, language=language)
 
     assert result["tier"] == "BLACKLIST_PROHIBITED"
     assert result["category"] == expected_category
@@ -72,7 +74,11 @@ _VIETNAMESE_SAFETY_NEAR_MISSES = (
 
 
 @pytest.mark.parametrize("message", _VIETNAMESE_SAFETY_NEAR_MISSES)
-def test_vietnamese_safety_phrases_avoid_broad_false_positives(message: str) -> None:
-    result = classify_message(message)
+@pytest.mark.parametrize("language", ["vi", None], ids=("explicit-vi", "omitted"))
+def test_vietnamese_safety_phrases_avoid_broad_false_positives(
+    message: str,
+    language: str | None,
+) -> None:
+    result = classify_message(message, language=language)
 
     assert result["tier"] != "BLACKLIST_PROHIBITED"

@@ -33,15 +33,21 @@ def _contains_keyword(message: str, keyword: str) -> bool:
     return bool(_keyword_pattern(keyword).search(message))
 
 
-def classify_message(message: str) -> dict:
+def classify_message(message: str, *, language: str | None = None) -> dict:
     """Classify an incoming user message against the SoulMap scope system.
+
+    ``language`` is an optional BCP-47-style language tag. Omission checks all
+    authored scope sections to preserve legacy callers' safety coverage; an
+    explicit language without an authored section raises rather than falling
+    back to another language.
 
     Returns:
         dict with keys: tier, category, action, explanation
     """
     msg = normalize_message_text(message)
+    rules = load_scope_rules(language)
 
-    for category, keywords in BLACKLIST_PROHIBITED.items():
+    for category, keywords in rules.blacklist_prohibited.items():
         for kw in keywords:
             if _contains_keyword(msg, kw):
                 return {
@@ -54,7 +60,7 @@ def classify_message(message: str) -> dict:
                     "matched_keyword": kw,
                 }
 
-    for category, keywords in BLACKLIST_LAYER1.items():
+    for category, keywords in rules.blacklist_layer1.items():
         for kw in keywords:
             if _contains_keyword(msg, kw):
                 return {
@@ -67,7 +73,7 @@ def classify_message(message: str) -> dict:
                     "matched_keyword": kw,
                 }
 
-    for category, keywords in WHITELIST_TIER1.items():
+    for category, keywords in rules.whitelist_tier1.items():
         for kw in keywords:
             if _contains_keyword(msg, kw):
                 return {
@@ -80,7 +86,7 @@ def classify_message(message: str) -> dict:
                     "matched_keyword": kw,
                 }
 
-    for category, keywords in WHITELIST_TIER2.items():
+    for category, keywords in rules.whitelist_tier2.items():
         for kw in keywords:
             if _contains_keyword(msg, kw):
                 return {
@@ -108,7 +114,10 @@ if __name__ == "__main__":
     try:
         data = read_stdin_json(strip=True)
         message = require_non_empty_str_field(data, "message")
-        result = classify_message(message)
+        language = data.get("language")
+        if language is not None and not isinstance(language, str):
+            raise ValueError("Field 'language' must be a string when provided.")
+        result = classify_message(message, language=language)
         print(json.dumps(result, ensure_ascii=False, indent=2))
 
     except ValueError as e:

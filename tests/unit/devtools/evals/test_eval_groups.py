@@ -99,6 +99,46 @@ def test_run_groups_eval_filters_and_counts_assertions(
     assert results[1]["ok"] is None
 
 
+def test_run_groups_eval_forwards_explicit_language(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    groups = [
+        {
+            "g": "Vietnamese",
+            "cat": "multi",
+            "items": [{"t": "message", "note": "locale", "language": "vi-VN"}],
+        }
+    ]
+    observed: dict[str, object] = {}
+
+    def fake_classify(_message: str, **kwargs: str) -> dict[str, str]:
+        observed["classify_language"] = kwargs.get("language")
+        return {"tier": "AMBIGUOUS", "category": "unknown"}
+
+    def fake_select(
+        _message: str,
+        _history: list[dict[str, str]],
+        _memory: dict[str, object],
+        **kwargs: str,
+    ) -> dict[str, object]:
+        observed["selector_language"] = kwargs.get("language")
+        return {"primary_framework": "MIRROR", "mode": "MIRROR"}
+
+    monkeypatch.setattr(eval_groups, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(eval_groups, "_load_groups", lambda: groups)
+    monkeypatch.setattr(eval_groups, "classify_message", fake_classify)
+    monkeypatch.setattr(eval_groups, "select_framework", fake_select)
+
+    result = eval_groups.run_groups_eval()
+
+    assert result["ok"] is True
+    assert observed == {
+        "classify_language": "vi-VN",
+        "selector_language": "vi-VN",
+    }
+
+
 def test_run_groups_eval_reports_failed_source_and_assertion(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,

@@ -16,6 +16,7 @@ Input: a JSON object via stdin:
 ```json
 {
   "message": "string",
+  "language": "vi-VN",
   "history": [{"role": "user|assistant", "content": "string"}],
   "memory": {
     "session_count": 0,
@@ -50,6 +51,25 @@ Recognized optional fields:
 | `prior_session_showed_breakthrough` | Boolean | Stage minimum adjustment based on explicitly supplied prior context. |
 | `destabilization_signals` | List; an empty list means no supplied signal | Allows the stage regression guard to recognize host-supplied destabilization evidence. |
 | `recurring_themes` | List of theme-name strings | Conversation synthesis may use a supplied theme only when it also appears in the current conversation. |
+
+Top-level optional field:
+
+| Field | Expected value | Runtime use |
+| --- | --- | --- |
+| `language` | Optional BCP-47-style language tag string, or `null` | Selects only the matching language section for Markdown-backed scope phrase checks. Omission or `null` checks all authored sections to preserve safety coverage for legacy callers. |
+
+The selector and standalone safety-gate CLI accept this field. The primary
+subtag is normalized case-insensitively, so tags such as `VI-vn` select
+`### Vietnamese`. An explicit tag without a corresponding scope section returns
+an error; the runtime never falls back to another language's phrase list. When
+the field is omitted or null, the runtime combines authored scope sections
+(currently English and Vietnamese), without mixing sections for callers that
+provide a locale.
+Current Markdown scope packs cover English and a partial Vietnamese
+prohibited-request subset only. This field does not make framework detection,
+dependency detection, crisis phrase matching, or response-content validation
+generally multilingual; see
+[`known-limitations.md`](known-limitations.md#language-limitations).
 
 The stage detector consumes the stage-related fields; the conversation
 synthesizer consumes `session_count` and `recurring_themes`. The independent
