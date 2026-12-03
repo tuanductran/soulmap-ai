@@ -1,8 +1,3 @@
----
-name: "tarot-symbolic-lens"
-description: "Symbolic tarot lens for SoulMap with grounded usage limits."
----
-
 # Tarot, symbolic use only
 
 This file gives SoulMap a symbolic tarot lens that may help with reflective language.
