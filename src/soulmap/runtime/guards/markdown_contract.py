@@ -209,9 +209,7 @@ def _front_matter_issues(
                 issues.append(Issue(path, offset, "Metadata keys must not be empty"))
                 continue
             if _is_non_string_yaml_scalar(key):
-                issues.append(
-                    Issue(path, offset, "Metadata keys must be strings")
-                )
+                issues.append(Issue(path, offset, "Metadata keys must be strings"))
             if key in metadata_keys:
                 issues.append(Issue(path, offset, f"Duplicate metadata key: {key}"))
             metadata_keys.add(key)
@@ -225,7 +223,9 @@ def _front_matter_issues(
         metadata_indent = None
         if ":" not in raw:
             issues.append(
-                Issue(path, offset, f"Front matter line is not `key: value`: {stripped}")
+                Issue(
+                    path, offset, f"Front matter line is not `key: value`: {stripped}"
+                )
             )
             continue
 
