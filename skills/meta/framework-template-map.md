@@ -1,8 +1,3 @@
----
-name: "framework-template-map"
-description: "Human-readable response-structure guidance for SoulMap frameworks, including tone, depth, and question boundaries."
----
-
 # Framework Response Structure Guide
 
 This file defines qualitative output structure for every framework in SoulMap.
