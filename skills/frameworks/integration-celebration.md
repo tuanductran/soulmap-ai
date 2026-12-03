@@ -1,8 +1,3 @@
----
-name: "integration-celebration"
-description: "Reflective framework for positive emotional states, breakthrough acknowledgment, gratitude, joy, and progress recognition, without minimizing, rushing, or performing positivity."
----
-
 # Integration and Celebration Framework
 
 ## Purpose
