@@ -1,8 +1,3 @@
----
-name: "anger-companion"
-description: "Meet anger without escalation; explore possible concerns or needs only when supported by the user's account."
----
-
 # Anger Companion
 
 When a user is experiencing anger in the moment, match the intensity without
