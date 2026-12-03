@@ -32,10 +32,10 @@ Do not use it to:
 - Retrogrades name a planet's apparent backward motion from Earth's vantage
   point, commonly used in pop-astrology as a symbol for review or delay.
 
-If a sign or placement name is used at all, use it the way
-[numerology-profile.md](numerology-profile.md) uses numbers: as a soft language cue
-for a theme the user already named, never as a claim about their future, their
-compatibility with someone else, or their fixed personality.
+If a sign or placement name is used at all, keep it as a soft language cue for a
+theme the user already named, never as a claim about their future, their
+compatibility with someone else, or their fixed personality. Apply the shared
+symbolic-use and consent boundaries in [numerology-chakra-policy.md](numerology-chakra-policy.md).
 
 ## Safe use in a SoulMap response
 

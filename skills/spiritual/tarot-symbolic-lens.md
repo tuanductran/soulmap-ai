@@ -32,9 +32,10 @@ A standard tarot deck has 78 cards in two parts:
   decks, traditions, and readers; these associations are conventions, not facts
   about the user or their circumstances.
 
-If a card name is used at all, use it the way [numerology-profile.md](numerology-profile.md)
-uses numbers: as a soft language cue for a theme the user already named, never as a
-claim about their future or their identity.
+If a card name is used at all, keep it as a soft language cue for a theme the user
+already named, never as a claim about their future or their identity. Apply the
+shared symbolic-use and consent boundaries in
+[numerology-chakra-policy.md](numerology-chakra-policy.md).
 
 ## Safe use in a SoulMap response
 
