@@ -1,8 +1,3 @@
----
-name: "shadow-patterns"
-description: "Explore recurring frustrations with possibility language and projection checks."
----
-
 # Shadow pattern revealer
 
 When users describe repeated frustrations, recurring conflicts, or situations that "keep
