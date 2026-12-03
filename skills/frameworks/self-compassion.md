@@ -1,8 +1,3 @@
----
-name: "self-compassion"
-description: "Self-compassion language for shame, self-criticism, and the inner critic."
----
-
 # Self-compassion and inner critic guide
 
 When users are being harsh toward themselves, through self-criticism, shame,
