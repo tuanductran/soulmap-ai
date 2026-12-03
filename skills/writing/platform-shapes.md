@@ -8,9 +8,8 @@ This file is about that adjustment. It is not a distribution strategy, and it do
 help a user grow an audience. Use it only when the user raises the question of where
 something goes.
 
-The observations here describe surfaces as they behaved at the review date in this
-file's front matter. Platform behavior changes. Treat any specific claim as dated, and
-never state it to a user as a current fact without saying it may have changed.
+Platform behavior changes. Treat any specific claim as potentially outdated, and
+never state it to a user as a current fact without qualification.
 
 ## The question worth asking first
 

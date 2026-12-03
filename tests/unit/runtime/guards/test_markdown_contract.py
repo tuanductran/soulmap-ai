@@ -390,26 +390,10 @@ def test_the_root_manifest_keeps_the_package_name(tmp_path: Path) -> None:
     [
         (f'name: "demo"\ndescription: "{"x" * 1024}"', "description exactly at limit"),
         ('name: "demo"\ndescription: "d"\n\n# comment', "blank line and comment"),
-        (
-            (
-                'name: "demo"\ndescription: "d"\nversion: "0.10.0"\nlicense: "x"\n'
-                'disable-model-invocation: true\ntime_scope: "2026"\n'
-                'reviewed: "2026-09-02"'
-            ),
-            "every optional key the repo uses",
-        ),
-        (
-            'name: "demo"\ndescription: "d"\nreviewed: "2026-09-02"',
-            "the freshness re-check date on its own",
-        ),
     ],
-    ids=[
-        "at-the-limit",
-        "comment-and-blank",
-        "all-optional-keys",
-        "reviewed-alone",
-    ],
+    ids=["at-the-limit", "comment-and-blank"],
 )
+
 def test_valid_front_matter_stays_clean(tmp_path: Path, body: str, label: str) -> None:
     """Boundaries and legal shapes must not be flagged.
 
@@ -428,13 +412,13 @@ def test_valid_front_matter_stays_clean(tmp_path: Path, body: str, label: str) -
 
 def test_front_matter_accepts_agent_skills_optional_fields(tmp_path: Path) -> None:
     body = (
-        'name: "demo"\\n'
-        'description: "A skill for a specific task."\\n'
-        'license: "MIT"\\n'
-        'compatibility: "Requires Python 3.11 and uv."\\n'
-        'allowed-tools: "Bash(git:*) Read"\\n'
-        'metadata:\\n'
-        '    author: example-org\\n'
+        'name: "demo"\n'
+        'description: "A skill for a specific task."\n'
+        'license: "MIT"\n'
+        'compatibility: "Requires Python 3.11 and uv."\n'
+        'allowed-tools: "Bash(git:*) Read"\n'
+        'metadata:\n'
+        '    author: example-org\n'
         '    version: "1.0"'
     )
 
@@ -444,7 +428,7 @@ def test_front_matter_accepts_agent_skills_optional_fields(tmp_path: Path) -> No
 
 
 def test_front_matter_accepts_compatibility_at_500_characters(tmp_path: Path) -> None:
-    body = f'name: "demo"\\ndescription: "d"\\ncompatibility: "{"x" * 500}"'
+    body = f'name: "demo"\ndescription: "d"\ncompatibility: "{"x" * 500}"'
 
     messages = _check(tmp_path, "skills/demo/SKILL.md", body)
 
@@ -453,7 +437,7 @@ def test_front_matter_accepts_compatibility_at_500_characters(tmp_path: Path) ->
 
 def test_front_matter_accepts_inline_metadata_mapping(tmp_path: Path) -> None:
     body = (
-        'name: "demo"\\ndescription: "d"\\n'
+        'name: "demo"\ndescription: "d"\n'
         'metadata: {author: example-org, version: "1.0"}'
     )
 
@@ -466,39 +450,39 @@ def test_front_matter_accepts_inline_metadata_mapping(tmp_path: Path) -> None:
     ("body", "expected"),
     [
         (
-            'name: "demo"\\ndescription: "d"\\ncompatibility: ""',
+            'name: "demo"\ndescription: "d"\ncompatibility: ""',
             "compatibility must not be empty",
         ),
         (
-            f'name: "demo"\\ndescription: "d"\\ncompatibility: "{"x" * 501}"',
+            f'name: "demo"\ndescription: "d"\ncompatibility: "{"x" * 501}"',
             "compatibility exceeds 500",
         ),
         (
-            'name: "demo"\\ndescription: "d"\\nmetadata: "not-a-map"',
+            'name: "demo"\ndescription: "d"\nmetadata: "not-a-map"',
             "metadata must be a string mapping",
         ),
         (
-            'name: "demo"\\ndescription: "d"\\nmetadata:\\n  author example',
+            'name: "demo"\ndescription: "d"\nmetadata:\n  author example',
             "Metadata entry is not",
         ),
         (
-            'name: "demo"\\ndescription: "d"\\nmetadata:\\n  author: one\\n  author: two',
+            'name: "demo"\ndescription: "d"\nmetadata:\n  author: one\n  author: two',
             "Duplicate metadata key",
         ),
         (
-            'name: "demo"\\ndescription: "d"\\nmetadata:\\n  author: 123',
+            'name: "demo"\ndescription: "d"\nmetadata:\n  author: 123',
             "must be a string",
         ),
         (
-            'name: "demo"\\ndescription: "d"\\nallowed-tools: "[Read, Bash]"',
+            'name: "demo"\ndescription: "d"\nallowed-tools: "[Read, Bash]"',
             "space-separated string",
         ),
         (
-            'name: "demo"\\nname: "demo"\\ndescription: "d"',
+            'name: "demo"\nname: "demo"\ndescription: "d"',
             "Duplicate front matter key",
         ),
         (
-            'name: "demo"\\ndescription: "   "',
+            'name: "demo"\ndescription: "   "',
             "description must not be empty",
         ),
     ],
@@ -520,3 +504,25 @@ def test_invalid_agent_skills_optional_metadata_is_reported(
     messages = _check(tmp_path, "skills/demo/SKILL.md", body)
 
     assert any(expected in message for message in messages), messages
+
+
+@pytest.mark.parametrize(
+    "field",
+    ['version: "0.10.0"', "disable-model-invocation: true"],
+)
+def test_nonstandard_fields_are_rejected_from_skill_front_matter(
+    tmp_path: Path, field: str
+) -> None:
+    body = f'name: "demo"\ndescription: "d"\n{field}'
+
+    messages = _check(tmp_path, "skills/demo/SKILL.md", body)
+
+    assert any("Unknown front matter key" in message for message in messages)
+
+
+def test_root_skill_entrypoint_obeys_description_limit(tmp_path: Path) -> None:
+    body = f'name: "soulmap-ai"\ndescription: "{"x" * 1025}"'
+
+    messages = _check(tmp_path, "SKILL.md", body)
+
+    assert any("over the 1024 limit" in message for message in messages)

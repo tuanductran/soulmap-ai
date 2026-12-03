@@ -40,4 +40,6 @@ def test_shipped_knowledge_does_not_link_to_moved_internal_resources() -> None:
     for path in SKILLS_ROOT.rglob("*.md"):
         content = path.read_text(encoding="utf-8")
         for name in moved_names:
-            assert name not in content, f"{path.relative_to(REPO_ROOT)} references {name}"
+            assert name not in content, (
+                f"{path.relative_to(REPO_ROOT)} references {name}"
+            )

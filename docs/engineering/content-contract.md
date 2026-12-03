@@ -77,7 +77,6 @@ To avoid structural damage:
   integration guides. Supporting Markdown under `skills/` has no front matter to
   preserve.
 
-
 ## Skill discovery and trigger evaluation
 
 The root Skill description must explain both the work SoulMap performs and the user

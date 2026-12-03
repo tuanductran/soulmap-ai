@@ -8,7 +8,7 @@ DATASET_PATH = REPO_ROOT / "evals" / "datasets" / "agent_skills_trigger_cases.js
 
 
 def test_agent_skills_trigger_dataset_is_balanced_and_matches_manifest() -> None:
-    """Keep realistic positive and near-miss queries tied to the shipped description."""
+    """Keep positive and near-miss queries tied to the shipped description."""
     dataset = json.loads(DATASET_PATH.read_text(encoding="utf-8"))
     cases = dataset["cases"]
     manifest = parse_yaml_front_matter(

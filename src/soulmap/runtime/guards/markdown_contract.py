@@ -41,22 +41,11 @@ _RESERVED_NAME_WORDS = ("anthropic", "claude")
 
 # Keys the repository actually uses. An allowlist is what catches a typo such as
 # `licence` or `verison`, which the presence check alone reads as simply absent.
-_ALLOWED_FRONT_MATTER_KEYS = frozenset(
-    {
-        "name",
-        "description",
-        "version",
-        "license",
-        "compatibility",
-        "metadata",
-        "allowed-tools",
-        "disable-model-invocation",
-        "time_scope",
-        "reviewed",
-        "title",
-        "doctrine_source",
-        "soulmap_version",
-    }
+_AGENT_SKILL_FRONT_MATTER_KEYS = frozenset(
+    {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+)
+_INTEGRATION_FRONT_MATTER_KEYS = frozenset(
+    {"title", "description", "doctrine_source", "soulmap_version"}
 )
 
 _INTEGRATION_METADATA = ("title", "description", "doctrine_source", "soulmap_version")
@@ -139,20 +128,22 @@ def _front_matter_issues(
     rel: Path,
     lines: list[str],
     *,
-    is_skill_manifest: bool,
+    is_skill_entrypoint: bool,
+    match_skill_directory: bool,
 ) -> list[Issue]:
-    """Check front matter against the Agent Skills constraints.
+    """Check Skill or integration-guide front matter against its own contract.
 
     The repository parser supports simple scalar pairs. This check separately
-    understands the specification's optional metadata string mapping so nested
+    understands the Agent Skills optional metadata string mapping so nested
     metadata is not mistaken for unknown top-level fields.
 
     Args:
         path: File being checked, used for issue reporting.
         rel: Repository-relative path of that file.
         lines: The file's lines, for inspecting the raw block.
-        is_skill_manifest: True for a SKILL.md inside a skill directory, which
-            must additionally match its directory name.
+        is_skill_entrypoint: True for the root or a nested Agent Skills SKILL.md.
+        match_skill_directory: True for a nested Skill whose name must match its
+            containing directory.
 
     Returns:
         Every front-matter violation found, in rule order.
@@ -235,79 +226,98 @@ def _front_matter_issues(
         if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
             value = value[1:-1]
         meta[key] = value
-        in_metadata = key == "metadata" and value == ""
-        if key == "metadata" and value and not (
-            value.startswith("{") and value.endswith("}")
+        in_metadata = is_skill_entrypoint and key == "metadata" and value == ""
+        if (
+            is_skill_entrypoint
+            and key == "metadata"
+            and value
+            and not (value.startswith("{") and value.endswith("}"))
         ):
             issues.append(
                 Issue(path, offset, "Front matter metadata must be a string mapping")
             )
 
-    unknown = sorted(set(meta) - _ALLOWED_FRONT_MATTER_KEYS)
+    allowed_keys = (
+        _AGENT_SKILL_FRONT_MATTER_KEYS
+        if is_skill_entrypoint
+        else _INTEGRATION_FRONT_MATTER_KEYS
+    )
+    unknown = sorted(set(meta) - allowed_keys)
     if unknown:
         issues.append(
             Issue(path, 1, f"Unknown front matter key(s): {', '.join(unknown)}")
         )
 
-    name = meta.get("name", "")
-    if name:
-        if len(name) > _SKILL_NAME_MAX:
-            issues.append(
-                Issue(path, 1, f"Front matter name exceeds {_SKILL_NAME_MAX} characters")
-            )
-        if not _SKILL_NAME_RE.match(name):
+    if is_skill_entrypoint:
+        name = meta.get("name", "")
+        if name:
+            if len(name) > _SKILL_NAME_MAX:
+                issues.append(
+                    Issue(
+                        path,
+                        1,
+                        f"Front matter name exceeds {_SKILL_NAME_MAX} characters",
+                    )
+                )
+            if not _SKILL_NAME_RE.match(name):
+                issues.append(
+                    Issue(
+                        path,
+                        1,
+                        "Front matter name must be lowercase letters, digits, and single "
+                        f"hyphens: {name!r}",
+                    )
+                )
+            if any(word in name.lower() for word in _RESERVED_NAME_WORDS):
+                issues.append(
+                    Issue(path, 1, f"Front matter name uses a reserved word: {name!r}")
+                )
+            if match_skill_directory and name != rel.parent.name:
+                issues.append(
+                    Issue(
+                        path,
+                        1,
+                        f"Front matter name {name!r} must match its directory "
+                        f"{rel.parent.name!r}",
+                    )
+                )
+
+        description = meta.get("description", "")
+        if not description.strip():
+            issues.append(Issue(path, 1, "Front matter description must not be empty"))
+        if len(description) > _SKILL_DESCRIPTION_MAX:
             issues.append(
                 Issue(
                     path,
                     1,
-                    "Front matter name must be lowercase letters, digits, and single "
-                    f"hyphens: {name!r}",
+                    f"Front matter description is {len(description)} characters, "
+                    f"over the {_SKILL_DESCRIPTION_MAX} limit",
                 )
             )
-        if any(word in name.lower() for word in _RESERVED_NAME_WORDS):
-            issues.append(
-                Issue(path, 1, f"Front matter name uses a reserved word: {name!r}")
-            )
-        if is_skill_manifest and name != rel.parent.name:
+
+        compatibility = meta.get("compatibility")
+        if compatibility is not None:
+            if not compatibility.strip():
+                issues.append(
+                    Issue(path, 1, "Front matter compatibility must not be empty")
+                )
+            if len(compatibility) > 500:
+                issues.append(
+                    Issue(path, 1, "Front matter compatibility exceeds 500 characters")
+                )
+
+        for key in ("license", "allowed-tools"):
+            if key in meta and not meta[key].strip():
+                issues.append(Issue(path, 1, f"Front matter {key} must not be empty"))
+        allowed_tools = meta.get("allowed-tools", "")
+        if allowed_tools.startswith(("[", "{")):
             issues.append(
                 Issue(
                     path,
                     1,
-                    f"Front matter name {name!r} must match its directory "
-                    f"{rel.parent.name!r}",
+                    "Front matter allowed-tools must be a space-separated string",
                 )
             )
-
-    description = meta.get("description", "")
-    if not description.strip():
-        issues.append(Issue(path, 1, "Front matter description must not be empty"))
-    if len(description) > _SKILL_DESCRIPTION_MAX:
-        issues.append(
-            Issue(
-                path,
-                1,
-                f"Front matter description is {len(description)} characters, "
-                f"over the {_SKILL_DESCRIPTION_MAX} limit",
-            )
-        )
-
-    compatibility = meta.get("compatibility")
-    if compatibility is not None:
-        if not compatibility.strip():
-            issues.append(Issue(path, 1, "Front matter compatibility must not be empty"))
-        if len(compatibility) > 500:
-            issues.append(
-                Issue(path, 1, "Front matter compatibility exceeds 500 characters")
-            )
-
-    for key in ("license", "allowed-tools"):
-        if key in meta and not meta[key].strip():
-            issues.append(Issue(path, 1, f"Front matter {key} must not be empty"))
-    allowed_tools = meta.get("allowed-tools", "")
-    if allowed_tools.startswith(("[", "{")):
-        issues.append(
-            Issue(path, 1, "Front matter allowed-tools must be a space-separated string")
-        )
 
     return issues
 
@@ -378,7 +388,8 @@ def check_markdown_file(path: Path, repo_root: Path) -> list[Issue]:
                     path,
                     rel,
                     lines,
-                    is_skill_manifest=is_skill_manifest,
+                    is_skill_entrypoint=is_skill_entrypoint,
+                    match_skill_directory=is_skill_manifest,
                 )
             )
         if is_integration_guide:
