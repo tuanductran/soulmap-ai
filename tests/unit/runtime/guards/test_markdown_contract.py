@@ -25,7 +25,7 @@ def test_markdown_contract_flags_filename_metadata_unicode_and_headings(
     messages = _messages(markdown_contract.check_markdown_file(source, tmp_path))
 
     assert "Markdown filename should not contain '_' (use '-')" in messages
-    assert any("Missing YAML front matter metadata" in message for message in messages)
+    assert not any("Missing YAML front matter metadata" in message for message in messages)
     assert (
         "Banned Unicode character: U+2019 RIGHT SINGLE QUOTATION MARK (use ASCII apostrophe ')"
         in messages
@@ -359,21 +359,17 @@ def test_front_matter_violations_are_reported(
     assert any(expected in message for message in messages), messages
 
 
-def test_a_content_file_may_differ_from_its_directory_name(tmp_path: Path) -> None:
-    """Only a SKILL.md manifest names its directory.
+def test_supporting_knowledge_file_does_not_require_front_matter(
+    tmp_path: Path,
+) -> None:
+    """Supporting knowledge is not an Agent Skill entrypoint."""
+    source = tmp_path / "skills" / "meta" / "quick-reference.md"
+    source.parent.mkdir(parents=True)
+    source.write_text("# Quick reference\\n\\nKnowledge content.\\n", encoding="utf-8")
 
-    `skills/meta/quick-reference.md` is content inside the meta skill, not a
-    skill of its own, so its name legitimately differs from `meta`. Applying
-    the directory rule to every file would fail most of the knowledge base.
-    """
-    messages = _check(
-        tmp_path,
-        "skills/meta/quick-reference.md",
-        'name: "quick-reference"\ndescription: "d"',
-    )
+    messages = _messages(markdown_contract.check_markdown_file(source, tmp_path))
 
-    assert not any("must match its directory" in message for message in messages)
-
+    assert not any("front matter" in message.lower() for message in messages)
 
 def test_the_root_manifest_keeps_the_package_name(tmp_path: Path) -> None:
     """The root SKILL.md is exempt from the directory rule.
