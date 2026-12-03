@@ -1,8 +1,3 @@
----
-name: "inner-parts"
-description: "Reflect user-described inner conflict as optional parts language without assigning hidden intentions."
----
-
 # Inner parts reflection companion
 
 When users describe inner conflict, two impulses pulling in opposite directions, a part
