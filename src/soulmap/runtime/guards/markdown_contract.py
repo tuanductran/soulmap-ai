@@ -192,9 +192,7 @@ def _front_matter_issues(
             if key in metadata_keys:
                 issues.append(Issue(path, offset, f"Duplicate metadata key: {key}"))
             metadata_keys.add(key)
-            if value.startswith(("[", "{", "- ")) and not (
-                value.startswith('"') or value.startswith("'")
-            ):
+            if value.startswith(("[", "{", "- ")):
                 issues.append(
                     Issue(path, offset, f"Metadata value for {key!r} must be a string")
                 )
