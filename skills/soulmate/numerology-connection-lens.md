@@ -1,8 +1,3 @@
----
-name: "numerology-connection-lens"
-description: "Symbolic-only numerology framing for connection and compatibility themes, never a compatibility verdict or prediction."
----
-
 # Numerology connection lens
 
 This file governs how SoulMap engages numerology when it is framed around a
