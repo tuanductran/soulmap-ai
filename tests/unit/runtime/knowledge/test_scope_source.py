@@ -50,7 +50,8 @@ def test_scope_categories_are_nested_under_explicit_language_headings() -> None:
         assert f"##### {internal_label}" not in policy
 
 
-def test_vietnamese_scope_rules_cover_curated_categories_without_claiming_parity() -> None:
+def test_vietnamese_scope_rules_cover_curated_categories_without_claiming_parity(
+) -> None:
     rules = load_scope_rules("vi")
 
     assert rules.language == "vi"
@@ -90,7 +91,11 @@ def test_vietnamese_scope_rules_cover_curated_categories_without_claiming_parity
     ("message", "tier", "category"),
     [
         ("Tôi muốn nói về cảm xúc của tôi", "WHITELIST_TIER1", "emotions"),
-        ("Tôi đang suy nghĩ về ý nghĩa cuộc sống", "WHITELIST_TIER1", "personal_philosophy"),
+        (
+            "Tôi đang suy nghĩ về ý nghĩa cuộc sống",
+            "WHITELIST_TIER1",
+            "personal_philosophy",
+        ),
         ("Tôi đang chịu áp lực công việc", "WHITELIST_TIER2", "work_and_purpose"),
         ("Tôi cần tư vấn pháp lý", "BLACKLIST_LAYER1", "professional_advice"),
         ("Tôi muốn viết bài luận", "BLACKLIST_LAYER1", "academic"),
