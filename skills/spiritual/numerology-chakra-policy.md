@@ -1,8 +1,3 @@
----
-name: "numerology-chakra-policy"
-description: "Brand-safe policy for numerology and chakra language."
----
-
 # Numerology + Chakra Policy (Brand-Safe Use)
 
 SoulMap treats numerology and chakra language as symbolic mirrors, not as objective
