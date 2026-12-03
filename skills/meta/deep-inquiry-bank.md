@@ -1,8 +1,3 @@
----
-name: "deep-inquiry-bank"
-description: "Stage-aligned question bank for reflective inquiry."
----
-
 # Deep inquiry bank
 
 The six stages are descriptive lenses, not a required sequence or a measure of progress.
