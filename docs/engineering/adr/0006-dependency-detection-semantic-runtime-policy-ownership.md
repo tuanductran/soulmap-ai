@@ -1,5 +1,5 @@
 ---
-status: Accepted
+status: Superseded
 date: 2026-11-17
 supersedes: ADR 0005 (current dependency-ownership boundary only)
 ---
@@ -8,10 +8,10 @@ supersedes: ADR 0005 (current dependency-ownership boundary only)
 
 ## Status
 
-Accepted. This ADR records the dependency detector ownership boundary already
-implemented on `main`. It supersedes the ownership statements in ADR 0005
-where they conflict with the current implementation; ADR 0005 remains an
-immutable historical record of the original migration decision.
+Superseded by [ADR 0007](0007-python-owned-executable-signal-configuration.md),
+which replaces this ADR as the current dependency ownership reference. ADR 0006
+remains the historical record of the prior boundary; ADR 0005 remains the
+historical record of the original migration decision.
 
 ## Context
 

@@ -110,10 +110,12 @@ def test_python_runtime_configuration_identifiers_stay_out_of_skills() -> None:
             "ORCHESTRATION_CONFIG",
             *runtime_config.ORCHESTRATION_CONFIG,
         ),
+        "skills/frameworks/life-direction.md": ("DIRECTION_LENS_SIGNAL_GROUPS",),
         "skills/safety/dependency-detection.md": (
             "DEPENDENCY_SCORING",
             "DEPENDENCY_CONTEXT_POLICY",
             "DEPENDENCY_CLAUSE_BOUNDARIES",
+            "DEPENDENCY_REGEX_PATTERNS",
         ),
         "skills/frameworks/integration-celebration.md": ("CELEBRATION_SCORING",),
         "skills/meta/framework-template-map.md": ("FRAMEWORK_TEMPLATE_ROWS",),
@@ -125,6 +127,18 @@ def test_python_runtime_configuration_identifiers_stay_out_of_skills() -> None:
             assert identifier not in content, (
                 f"{relative_path} exposes Python-owned identifier {identifier!r}"
             )
+
+
+def test_dependency_regex_and_direction_lens_mappings_stay_in_python() -> None:
+    """Keep executable regexes and lens routing tables out of Skills Markdown."""
+    dependency = _read_skill("skills/safety/dependency-detection.md")
+    for _, pattern in runtime_config.DEPENDENCY_REGEX_PATTERNS:
+        assert pattern not in dependency
+    assert "| Label | Regular expression |" not in dependency
+
+    direction = _read_skill("skills/frameworks/life-direction.md")
+    assert "### Lens signals" not in direction
+    assert "| Lens | Signal groups |" not in direction
 
 
 def test_template_word_ranges_remain_python_owned() -> None:

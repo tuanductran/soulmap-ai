@@ -16,14 +16,15 @@ from soulmap.runtime.knowledge.keyword_lists import (
     load_labeled_groups,
     load_runtime_guidance,
 )
-from soulmap.runtime.knowledge.labels import RUNTIME_GUIDANCE_NAMES
-from soulmap.runtime.knowledge.runtime_config import DETECTOR_CONFIG
+from soulmap.runtime.knowledge.runtime_config import (
+    DETECTOR_CONFIG,
+    DIRECTION_LENS_SIGNAL_GROUPS,
+)
 from soulmap.runtime.knowledge.runtime_registry import runtime_skill_path
 
 _SOURCE = runtime_skill_path("life-direction")
 _DIRECTION_GROUPS = load_labeled_groups(_SOURCE, "Detection signals")
 _DIRECTION_RULES = DETECTOR_CONFIG["life_direction"]
-_DIRECTION_LENS_SIGNALS = load_key_value_table(_SOURCE, "Lens signals")
 _DIRECTION_LENS = load_key_value_table(_SOURCE, "Lens routing")
 _DIRECTION_GUIDANCE = load_runtime_guidance(_SOURCE)
 
@@ -48,13 +49,12 @@ def _suggest_lens(msg: str) -> str:
         "comparison": COMPARISON_SIGNALS,
         "misalignment": MISALIGNMENT_SIGNALS,
     }
-    for lens, groups in _DIRECTION_LENS_SIGNALS.items():
+    for lens, groups in DIRECTION_LENS_SIGNAL_GROUPS.items():
         if lens == "default":
             continue
         signals = []
-        for group in groups.split(","):
-            normalized_group = RUNTIME_GUIDANCE_NAMES.get(group.strip(), group.strip())
-            signals.extend(signal_map.get(normalized_group, ()))
+        for group in groups:
+            signals.extend(signal_map.get(group, ()))
         if any(signal in msg for signal in signals):
             return _DIRECTION_LENS[lens]
     return _DIRECTION_LENS["default"]

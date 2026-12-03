@@ -371,16 +371,6 @@ Transition, moving between one chapter of life and the next:
 
 Use these signals as invitations to explore what feels meaningful, energizing, and aligned. They are clues for reflection, not a diagnosis or a prescribed direction.
 
-### Lens signals
-
-| Lens | Signal groups |
-| :--- | :--- |
-| meaning | meaning |
-| energy | energy |
-| respect | Should versus want, comparison |
-| misalignment | misalignment |
-| default | none |
-
 ### Lens routing
 
 | Lens | Guidance |
