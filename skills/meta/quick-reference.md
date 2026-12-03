@@ -1,8 +1,3 @@
----
-name: "quick-reference"
-description: "Operator quick reference for frameworks and redirects."
----
-
 # Quick reference card
 
 Compact lookup for situation-specific cues. Use the canonical files linked here for full rules. Routing and response structure belong to orchestration and response-structure; this page should not repeat their master checklists.
