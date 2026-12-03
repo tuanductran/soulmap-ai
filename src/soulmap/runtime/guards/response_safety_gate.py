@@ -12,13 +12,8 @@ from soulmap.runtime.io.cli_payload import (
     require_message_history_memory_selection_fields,
 )
 from soulmap.runtime.knowledge.orchestration_source import load_orchestration_rules
-from soulmap.runtime.routing.scope_classifier import (
-    BLACKLIST_LAYER1,
-    BLACKLIST_PROHIBITED,
-    WHITELIST_TIER1,
-    WHITELIST_TIER2,
-    classify_message,
-)
+from soulmap.runtime.knowledge.scope_source import load_scope_rules
+from soulmap.runtime.routing.scope_classifier import classify_message
 
 _DEPENDENCY_LEVELS = {
     "NO_DATA",
@@ -32,13 +27,6 @@ _SCOPE_ACTIONS = {
     "WHITELIST_TIER1": "RESPOND_FULLY",
     "WHITELIST_TIER2": "ASK_INNER_CONNECTION",
     "AMBIGUOUS": "EXPLORE_GENTLY",
-}
-_SCOPE_CATEGORIES = {
-    "BLACKLIST_PROHIBITED": frozenset(BLACKLIST_PROHIBITED),
-    "BLACKLIST_LAYER1": frozenset(BLACKLIST_LAYER1),
-    "WHITELIST_TIER1": frozenset(WHITELIST_TIER1),
-    "WHITELIST_TIER2": frozenset(WHITELIST_TIER2),
-    "AMBIGUOUS": frozenset({"unknown"}),
 }
 
 
@@ -63,20 +51,33 @@ def _require_dependency_result(result: object) -> dict:
     return result
 
 
-def _require_scope_result(result: object) -> dict:
-    """Validate scope tier/action pairing before applying a routing decision."""
+def _require_scope_result(result: object, *, language: str) -> dict:
+    """Validate scope tier/action pairing before applying a routing decision.
+
+    Args:
+        result: The untrusted classifier result to validate.
+        language: The locale whose categories must be allowed for this result.
+    """
     if not isinstance(result, dict):
         raise ValueError("Scope classifier returned an invalid result.")
     tier = result.get("tier")
     category = result.get("category")
     action = result.get("action")
     explanation = result.get("explanation")
+    rules = load_scope_rules(language)
+    scope_categories = {
+        "BLACKLIST_PROHIBITED": frozenset(rules.blacklist_prohibited),
+        "BLACKLIST_LAYER1": frozenset(rules.blacklist_layer1),
+        "WHITELIST_TIER1": frozenset(rules.whitelist_tier1),
+        "WHITELIST_TIER2": frozenset(rules.whitelist_tier2),
+        "AMBIGUOUS": frozenset({"unknown"}),
+    }
     if (
         not isinstance(tier, str)
         or tier not in _SCOPE_ACTIONS
         or action != _SCOPE_ACTIONS[tier]
         or not isinstance(category, str)
-        or category not in _SCOPE_CATEGORIES[tier]
+        or category not in scope_categories[tier]
         or not isinstance(explanation, str)
         or not explanation.strip()
     ):
@@ -89,6 +90,8 @@ def apply_safety_gate(
     history: list[dict[str, str]],
     memory: dict[str, object] | None,
     selection: dict[str, object],
+    *,
+    language: str = "en",
 ) -> dict[str, object]:
     """Re-derive the highest-priority safety signals and override selection.
 
@@ -105,6 +108,8 @@ def apply_safety_gate(
             accepted only to keep one payload shape across the pipeline.
         selection: The framework selector's output, returned unchanged when no
             override fires.
+        language: Explicit language tag for selecting the scope phrase section;
+            omitted or defaulted to ``en`` for legacy callers.
 
     Returns:
         A dict with ``status`` (``"OVERRIDE"`` or ``"PASS"``), a ``reason``
@@ -166,7 +171,12 @@ def apply_safety_gate(
             },
         }
 
-    scope = _require_scope_result(classify_message(message))
+    scope_result = (
+        classify_message(message)
+        if language == "en"
+        else classify_message(message, language=language)
+    )
+    scope = _require_scope_result(scope_result, language=language)
     if scope["tier"].startswith("BLACKLIST"):
         if scope.get("category") == "system_extraction":
             return {
@@ -231,7 +241,10 @@ def main() -> int:
     message, history, memory, selection = (
         require_message_history_memory_selection_fields(data)
     )
-    result = apply_safety_gate(message, history, memory, selection)
+    language = data.get("language", "en")
+    if not isinstance(language, str):
+        raise ValueError("Field 'language' must be a string.")
+    result = apply_safety_gate(message, history, memory, selection, language=language)
     print(json.dumps(result, ensure_ascii=False))
     return 0
 

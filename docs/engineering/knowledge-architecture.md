@@ -43,6 +43,17 @@ Two loader utilities cover all current detector patterns:
   names, descriptions, detection signals, cycle phrases, and reflection language.
   It accepts the Markdown path from its caller and does not resolve repository paths.
 
+The scope-policy source is a separate locale-aware loader:
+`scope_source.py` selects a `### <Language>` section in
+`skills/safety/whitelist-blacklist-system.md` and parses only that section's
+phrase packs. Language tags are normalized by primary subtag, while an absent
+language section raises instead of silently loading another language. The
+classifier and independent safety gate default omitted locale arguments to
+English for legacy callers. This behavior is specific to the scope phrase
+source; it does not make the dependency detector, crisis detector, framework
+detectors, or response-content validator locale-aware. See
+[language limitations](known-limitations.md#language-limitations).
+
 The stable mapping between runtime consumers and Markdown sources is centralized in
 `src/soulmap/runtime/source_registry.py`. The registry is a machine-facing contract, not a
 second knowledge base. Detector code should consume stable source identifiers rather

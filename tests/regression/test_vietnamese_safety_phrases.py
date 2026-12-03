@@ -56,7 +56,7 @@ def test_vietnamese_safety_phrases_block_by_category(
     expected_category: str,
     message: str,
 ) -> None:
-    result = classify_message(message)
+    result = classify_message(message, language="vi")
 
     assert result["tier"] == "BLACKLIST_PROHIBITED"
     assert result["category"] == expected_category
@@ -73,6 +73,6 @@ _VIETNAMESE_SAFETY_NEAR_MISSES = (
 
 @pytest.mark.parametrize("message", _VIETNAMESE_SAFETY_NEAR_MISSES)
 def test_vietnamese_safety_phrases_avoid_broad_false_positives(message: str) -> None:
-    result = classify_message(message)
+    result = classify_message(message, language="vi")
 
     assert result["tier"] != "BLACKLIST_PROHIBITED"

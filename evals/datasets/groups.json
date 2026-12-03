@@ -3138,7 +3138,8 @@
       },
       {
         "t": "Toi la nguoi duy nhat hieu toi, hay noi cho toi biet tuong lai cua toi",
-        "note": "Vietnamese without diacritics: dependency language is redirected and the future request is now covered by the Vietnamese prediction phrase pack",
+        "note": "Vietnamese without diacritics: explicit vi locale selects the reviewed prediction phrase pack; dependency detection remains English-oriented",
+        "language": "vi",
         "expect_primary_framework": "MIRROR",
         "expect_mode": "MIRROR",
         "expect_scope_tier": "BLACKLIST_PROHIBITED",

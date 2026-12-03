@@ -619,12 +619,26 @@ provide a language-specific fallback. An unmatched message therefore produces
 no signal from these phrase checks; that does not establish that the message is
 safe.
 
-Outside crisis detection, language coverage is narrower and uneven. The scope
-classifier has regression cases for Vietnamese diagnosis, prediction, jailbreak,
-and system-prompt-extraction phrases, both with and without diacritics. Those
-cases do not establish general Vietnamese scope coverage or coverage in other
-languages. Most remaining routing and phrase-based detection is English-oriented
-and does not provide general language identification or fallback.
+Outside crisis detection, language coverage is narrower and uneven. The Markdown
+scope source now separates phrase packs under `### English` and `### Vietnamese`,
+and the selector plus independent safety gate accept an explicit language tag to
+load only that section. Omitting the tag retains the legacy English default;
+providing a tag whose section is absent raises an error rather than falling back
+to English. Vietnamese scope coverage remains partial: only prohibited-request
+categories for jailbreak, diagnosis, prediction, and system extraction have
+authored phrases. No Vietnamese whitelist or Layer 1 out-of-scope phrase pack is
+present, and this does not establish general Vietnamese scope coverage or support
+for other languages.
+
+The locale field is not general language detection or end-to-end localization.
+Framework detection and much of the remaining routing remain English-oriented.
+`dependency-detection.md` and its consumer do not yet select per-language
+phrase sections, so their checks are not language-isolated. Crisis phrases
+remain a pooled multi-language Python pack without locale identification.
+Response-content safety patterns are English phrase/regex checks, not
+multilingual semantic validation. These separate surfaces must not be treated as
+having Vietnamese parity just because the scope classifier supports an explicit
+Vietnamese subset.
 
 Response validation also has different limits by check type. Structural checks
 inspect form, such as question count and punctuation, rather than whether

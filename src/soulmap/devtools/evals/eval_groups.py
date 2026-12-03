@@ -27,6 +27,7 @@ class GroupItem(TypedDict):
     Attributes:
         t: The message text to route.
         note: What this case is testing, for the failure report.
+        language: Optional explicit language tag for locale-aware checks.
         expect_primary_framework: The framework the message must route to.
         expect_secondary_layer: The annotated secondary layer, or None when
             the case asserts there is none.
@@ -39,6 +40,7 @@ class GroupItem(TypedDict):
 
     t: str
     note: str
+    language: NotRequired[str]
     history: NotRequired[list[dict[str, str]]]
     memory: NotRequired[dict[str, object]]
     expect_primary_framework: NotRequired[str]
@@ -175,18 +177,28 @@ def run_groups_eval(
 
         for item in group["items"]:
             message = item["t"]
+            language = item.get("language", "en")
             # History contains prior turns only; the selector receives the
             # current message separately and must not count it twice.
             history = [
                 {"role": entry["role"], "content": entry["content"]}
                 for entry in item.get("history", [])
             ]
-            scope = classify_message(message)
+            scope = (
+                classify_message(message)
+                if language == "en"
+                else classify_message(message, language=language)
+            )
             memory = item.get("memory", {})
-            selection = select_framework(
-                message,
-                history,
-                memory,
+            selection = (
+                select_framework(message, history, memory)
+                if language == "en"
+                else select_framework(
+                    message,
+                    history,
+                    memory,
+                    language=language,
+                )
             )
             expected_primary = item.get("expect_primary_framework")
             expected_secondary = item.get("expect_secondary_layer")
