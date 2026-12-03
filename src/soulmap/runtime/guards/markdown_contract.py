@@ -175,7 +175,9 @@ def _front_matter_issues(
                 metadata_indent = indent
             elif indent != metadata_indent:
                 issues.append(
-                    Issue(path, offset, "Metadata entries must use consistent indentation")
+                    Issue(
+                        path, offset, "Metadata entries must use consistent indentation"
+                    )
                 )
                 continue
             if ":" not in stripped:
@@ -233,7 +235,11 @@ def _front_matter_issues(
             and raw_value != "{}"
         ):
             issues.append(
-                Issue(path, offset, "Front matter metadata must use a block string mapping")
+                Issue(
+                    path,
+                    offset,
+                    "Front matter metadata must use a block string mapping",
+                )
             )
 
     allowed_keys = (

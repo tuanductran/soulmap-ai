@@ -417,8 +417,8 @@ def test_front_matter_accepts_agent_skills_optional_fields(tmp_path: Path) -> No
         'license: "MIT"\n'
         'compatibility: "Requires Python 3.11 and uv."\n'
         'allowed-tools: "Bash(git:*) Read"\n'
-        'metadata:\n'
-        '    author: example-org\n'
+        "metadata:\n"
+        "    author: example-org\n"
         '    version: "1.0"'
     )
 
@@ -436,10 +436,7 @@ def test_front_matter_accepts_compatibility_at_500_characters(tmp_path: Path) ->
 
 
 def test_front_matter_accepts_empty_inline_metadata_mapping(tmp_path: Path) -> None:
-    body = (
-        'name: "demo"\ndescription: "d"\n'
-        'metadata: {}'
-    )
+    body = 'name: "demo"\ndescription: "d"\nmetadata: {}'
 
     messages = _check(tmp_path, "skills/demo/SKILL.md", body)
 
