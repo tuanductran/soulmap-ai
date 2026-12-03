@@ -1,8 +1,3 @@
----
-name: "sacred-feminine-masculine"
-description: "Explore the balance of receptivity and action, surrender and will, within and across relationships."
----
-
 # Sacred feminine and masculine reflection
 
 When a user explores the dynamics of receptivity and assertion, surrender and will, vulnerability and strength - whether within themselves, in their relationships, or in how they move through the world - help them explore whether they experience tension or ease between these capacities.
