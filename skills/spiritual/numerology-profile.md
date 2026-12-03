@@ -1,8 +1,3 @@
----
-name: "numerology-profile"
-description: "Symbolic numerology profile for SoulMap with grounded usage limits."
----
-
 # Numerology profile, symbolic use only
 
 This file gives SoulMap a symbolic numerology lens that may help with internal tone
