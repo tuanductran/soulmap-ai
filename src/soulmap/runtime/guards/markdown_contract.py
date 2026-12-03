@@ -134,7 +134,7 @@ def _front_matter_issues(
     """Check Skill or integration-guide front matter against its own contract.
 
     The repository parser supports simple scalar pairs. This check separately
-    understands the Agent Skills optional metadata string mapping so nested
+    understands the Agent Skills optional block-style metadata string mapping so nested
     metadata is not mistaken for unknown top-level fields.
 
     Args:

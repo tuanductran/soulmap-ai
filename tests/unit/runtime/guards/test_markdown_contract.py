@@ -435,10 +435,10 @@ def test_front_matter_accepts_compatibility_at_500_characters(tmp_path: Path) ->
     assert not [message for message in messages if "compatibility" in message]
 
 
-def test_front_matter_accepts_inline_metadata_mapping(tmp_path: Path) -> None:
+def test_front_matter_accepts_empty_inline_metadata_mapping(tmp_path: Path) -> None:
     body = (
         'name: "demo"\ndescription: "d"\n'
-        'metadata: {author: example-org, version: "1.0"}'
+        'metadata: {}'
     )
 
     messages = _check(tmp_path, "skills/demo/SKILL.md", body)
@@ -459,7 +459,11 @@ def test_front_matter_accepts_inline_metadata_mapping(tmp_path: Path) -> None:
         ),
         (
             'name: "demo"\ndescription: "d"\nmetadata: "not-a-map"',
-            "metadata must be a string mapping",
+            "block string mapping",
+        ),
+        (
+            'name: "demo"\ndescription: "d"\nmetadata: {author: example-org}',
+            "block string mapping",
         ),
         (
             'name: "demo"\ndescription: "d"\nmetadata:\n  author example',
@@ -490,6 +494,7 @@ def test_front_matter_accepts_inline_metadata_mapping(tmp_path: Path) -> None:
         "empty-compatibility",
         "compatibility-too-long",
         "metadata-not-a-map",
+        "metadata-inline-nonempty",
         "malformed-metadata-entry",
         "duplicate-metadata-key",
         "metadata-value-not-string",

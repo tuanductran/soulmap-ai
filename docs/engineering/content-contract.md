@@ -22,7 +22,7 @@ or carry a separate documented integration contract:
 
 - The root `SKILL.md` is the shipped Agent Skill entrypoint and must declare
   `name` and `description`. Optional Agent Skills fields are `license`,
-  `compatibility` (1-500 characters), `metadata` (a string-to-string mapping), and
+  `compatibility` (1-500 characters), `metadata` (a block-style string-to-string mapping), and
   `allowed-tools` (a space-separated string; experimental). The validator enforces
   the required name/description limits, compatibility length, optional-field shapes,
   duplicate-key checks, and unknown top-level-key rejection.
@@ -93,7 +93,9 @@ invocation.
 For an actual trigger evaluation, install the built Skill in a clean Claude Code
 environment and run each query in an independent session three times. Observe whether
 Claude Code invokes the `Skill` tool for `soulmap-ai`. A positive query passes when
-the invocation rate is above 0.5; a negative query passes when it is below 0.5. Record
+the invocation rate is above 0.5; a negative query passes when it is below 0.5. These
+0.5 thresholds are repository review heuristics, not Agent Skills specification rules.
+Record
 the invocation evidence and review false positives and false negatives before
 changing the description. This manual client-level evaluation is separate from
 deterministic repository CI.

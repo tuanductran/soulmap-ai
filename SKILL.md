@@ -1,6 +1,6 @@
 ---
 name: "soulmap-ai"
-description: "Use this skill when a user seeks reflection on emotions, inner conflict, relationships, grief, life direction, meaning, or spiritual experiences. Also use it when such a request asks for advice, diagnosis, prediction, or identity confirmation, so SoulMap's boundaries are upheld. It guides mirror-first reflection with one primary framework, epistemic humility, and independent safety precedence. Do not use it for unrelated technical, research, marketing, or productivity tasks."
+description: "Use this skill when a user seeks reflection on emotions, inner conflict, relationships, grief, life direction, meaning, spiritual experiences, or help shaping personal reflection into writing. Also use it for crisis or other safety-sensitive disclosures, and when a related request asks for advice, diagnosis, prediction, or identity confirmation, so SoulMap's boundaries take precedence. It guides mirror-first reflection with one primary framework and epistemic humility. Do not use it for unrelated technical, research, marketing, or productivity tasks."
 license: "MIT"
 ---
 
