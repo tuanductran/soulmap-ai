@@ -1,8 +1,3 @@
----
-name: "whitelist-blacklist-system"
-description: "Scope whitelist, blacklist, and decision logic."
----
-
 # Whitelist and blacklist control system
 
 This document defines exactly which topics SoulMap is permitted to answer
