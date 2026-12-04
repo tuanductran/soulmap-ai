@@ -48,7 +48,7 @@ well-formed tag is not necessarily a locale with reviewed content.
 
 ## Decision (proposed)
 
-### 1. Separate tag validity, canonicalization, and capability
+### Separate tag validity, canonicalization, and capability
 
 Treat these as distinct checks:
 
@@ -68,7 +68,7 @@ repository-owned implementation with a documented registry/update strategy.
 Do not add a dependency without reviewing its maintenance, license, package,
 and offline-build implications.
 
-### 2. Use an explicit, script-preserving locale mapping policy
+### Use an explicit, script-preserving locale mapping policy
 
 The proposed canonical content identifiers are:
 
@@ -101,7 +101,7 @@ runtime configuration, not duplicated as authoritative configuration in
 Skills Markdown. Authored phrases and qualitative language guidance remain
 Markdown-owned.
 
-### 3. Define explicit unsupported-locale behavior
+### Define explicit unsupported-locale behavior
 
 - The host may supply a single validated BCP 47 locale only where its API
   contract explicitly provides one.
@@ -124,7 +124,7 @@ Markdown-owned.
   locale must never disable, narrow, or bypass crisis detection or safety
   precedence.
 
-### 4. Adopt NFC for canonical text equivalence, without compatibility folding
+### Adopt NFC for canonical text equivalence, without compatibility folding
 
 The proposed shared text contract is Unicode Normalization Form C (NFC):
 
@@ -145,7 +145,7 @@ NFC is proposed because it unifies canonically equivalent sequences while
 preserving compatibility distinctions. Any broader normalization policy
 requires a separate evidence-backed decision and locale-specific tests.
 
-### 5. Require independent language and domain review before semantic expansion
+### Require independent language and domain review before semantic expansion
 
 No locale-specific safety phrase, scope phrase, detector pattern, or localized
 safety guidance may be merged until all of the following are recorded:
