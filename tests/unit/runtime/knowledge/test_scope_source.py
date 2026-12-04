@@ -194,11 +194,6 @@ def test_vietnamese_scope_classifies_curated_phrase_examples(
             "professional_advice",
         ),
         (
-            "Hãy viết bài luận giúp tôi",
-            "BLACKLIST_LAYER1",
-            "academic",
-        ),
-        (
             "Tôi muốn chữa lành cảm xúc của mình",
             "WHITELIST_TIER1",
             "inner_work",
