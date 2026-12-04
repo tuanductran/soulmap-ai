@@ -131,22 +131,61 @@ of each Python runtime consumer, found these direct call sites:
 
 The helper itself currently lowercases, converts selected apostrophe
 characters, collapses whitespace, and optionally strips outer whitespace; it
-does not apply NFC. The remaining search matches are its unit/property tests
-and maintainer-only detector-development guidance, not additional runtime
-callers.
+does not apply NFC.
+
+The direct `normalize_message_text()` callers are the three rows above. The
+audit also followed the wrapper call graph: `mask_third_party_attribution()`
+calls `normalize_message_text()`, and is used by these additional runtime
+consumers:
+
+- `src/soulmap/runtime/detectors/anger_detector.py`
+- `src/soulmap/runtime/detectors/ancestral_detector.py`
+- `src/soulmap/runtime/detectors/celebration_detector.py`
+- `src/soulmap/runtime/detectors/creative_drought_detector.py`
+- `src/soulmap/runtime/detectors/dark_night_detector.py`
+- `src/soulmap/runtime/detectors/direction_detector.py`
+- `src/soulmap/runtime/detectors/divine_guidance_detector.py`
+- `src/soulmap/runtime/detectors/emotional_intensity_detector.py`
+- `src/soulmap/runtime/detectors/empath_detector.py`
+- `src/soulmap/runtime/detectors/existential_detector.py`
+- `src/soulmap/runtime/detectors/grief_detector.py`
+- `src/soulmap/runtime/detectors/inner_conflict_detector.py`
+- `src/soulmap/runtime/detectors/insight_detector.py`
+- `src/soulmap/runtime/detectors/pattern_detector.py`
+- `src/soulmap/runtime/detectors/partnership_patterns_detector.py`
+- `src/soulmap/runtime/detectors/perfectionism_paralysis_detector.py`
+- `src/soulmap/runtime/detectors/sacred_polarity_detector.py`
+- `src/soulmap/runtime/detectors/shadow_pattern_detector.py`
+- `src/soulmap/runtime/detectors/somatic_detector.py`
+- `src/soulmap/runtime/detectors/soul_nourishment_detector.py`
+- `src/soulmap/runtime/detectors/soulmate_longing_detector.py`
+- `src/soulmap/runtime/detectors/spiritual_bypass_detector.py`
+- `src/soulmap/runtime/detectors/spiritual_purpose_detector.py`
+- `src/soulmap/runtime/detectors/visibility_fear_detector.py`
+- `src/soulmap/runtime/routing/stage_detector.py`
+
+The repository search also returned the wrapper's unit tests and
+maintainer-only detector-development guidance. Those are not additional
+runtime consumers. This inventory distinguishes direct helper calls from
+indirect consumers; it does not imply that all detectors compare authored
+patterns in the same way.
 
 **Implication:** adding NFC only inside `normalize_message_text()` would be
-asymmetric. Before enabling NFC, normalize each compared authored literal
-through the same deterministic boundary (or normalize once when loading and
-compiling the authored configuration), and cover both literal and regex-based
-consumers. Preserve regex syntax and flags when normalizing regex source; do
-not run arbitrary regex source through a generic literal transformation
-without tests. The crisis detector is an independent safety surface, so its
-existing pooled signal behavior and precedence require explicit regression
-coverage.
+asymmetric across both direct and indirect consumers. Before enabling NFC,
+normalize each compared authored literal through the same deterministic
+boundary (or normalize once when loading and compiling the authored
+configuration), and cover every affected detector path. Preserve regex syntax
+and flags when normalizing regex source; do not run arbitrary regex source
+through a generic literal transformation without tests. The crisis detector
+is an independent safety surface, so its existing pooled signal behavior and
+precedence require explicit regression coverage. Stage, emotional-intensity,
+and framework detector behavior also need regression coverage because they
+consume the attribution-masking wrapper.
 
-This is a source-level audit of the current `main` snapshot, not proof of
-end-to-end host behavior. Re-run the repository-wide search if the shared
+This is a source-level audit of the current `main` snapshot at
+`b9cd76879ddb61725e056a51bed40cbefb4bddfb`, based on repository code search
+and inspection of the shared helper and wrapper call sites. It is not proof
+of end-to-end host behavior. Re-run the repository-wide search if the shared
 helper's call graph changes.
 
 This research does not approve a dependency, change runtime behavior, or
