@@ -1,6 +1,7 @@
 # Locale Capability Matrix
 
 **Evidence snapshot:** 2026-12-04  
+**Last reviewed:** 2026-12-04  
 **Baseline:** `main` at the repository state inspected for this change  
 **Purpose:** Record what the checked-in implementation actually does per locale and runtime surface. This is an inventory, not a rollout commitment or a claim of locale parity.
 
