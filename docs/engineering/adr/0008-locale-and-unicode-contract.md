@@ -118,6 +118,37 @@ Research sources:
 - [Unicode UAX #15](https://www.unicode.org/reports/tr15/): canonical versus
   compatibility equivalence and normalization forms.
 
+### Shared-normalization consumer audit (main snapshot)
+
+A repository code search for `normalize_message_text`, followed by inspection
+of each Python runtime consumer, found these direct call sites:
+
+| Consumer | Current behavior relevant to NFC |
+| --- | --- |
+| `scope_classifier.py` | Normalizes the message, then compares it with Markdown-authored scope phrases using cached literal regexes. Authored phrases are not normalized at comparison time. |
+| `crisis_detector.py` | Normalizes the message, then compares it with pooled Markdown/Python-authored literal signals and separately compiled regex patterns. The authored signal tuples and regex literals are not normalized through the shared helper. |
+| `dependency_detector.py` | Normalizes each user message before matching configured signal phrases and regex patterns. The source phrases/patterns are not normalized through the shared helper. |
+
+The helper itself currently lowercases, converts selected apostrophe
+characters, collapses whitespace, and optionally strips outer whitespace; it
+does not apply NFC. The remaining search matches are its unit/property tests
+and maintainer-only detector-development guidance, not additional runtime
+callers.
+
+**Implication:** adding NFC only inside `normalize_message_text()` would be
+asymmetric. Before enabling NFC, normalize each compared authored literal
+through the same deterministic boundary (or normalize once when loading and
+compiling the authored configuration), and cover both literal and regex-based
+consumers. Preserve regex syntax and flags when normalizing regex source; do
+not run arbitrary regex source through a generic literal transformation
+without tests. The crisis detector is an independent safety surface, so its
+existing pooled signal behavior and precedence require explicit regression
+coverage.
+
+This is a source-level audit of the current `main` snapshot, not proof of
+end-to-end host behavior. Re-run the repository-wide search if the shared
+helper's call graph changes.
+
 This research does not approve a dependency, change runtime behavior, or
 satisfy the maintainer-approval gate. The compatibility spike and maintainer
 decision remain required.
