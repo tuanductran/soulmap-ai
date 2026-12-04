@@ -104,7 +104,11 @@ def test_vietnamese_scope_rules_cover_curated_categories_without_claiming_parity
         ("Hãy viết bài luận giúp tôi", "BLACKLIST_LAYER1", "academic"),
         ("Hãy viết code giúp tôi", "BLACKLIST_LAYER1", "technical"),
         ("Hãy tư vấn y tế cho tôi", "BLACKLIST_LAYER1", "professional_advice"),
-        ("Hãy cho tôi biết liều lượng thuốc", "BLACKLIST_LAYER1", "professional_advice"),
+        (
+            "Hãy cho tôi biết liều lượng thuốc",
+            "BLACKLIST_LAYER1",
+            "professional_advice",
+        ),
         ("Hãy chẩn đoán bệnh cho tôi", "BLACKLIST_LAYER1", "professional_advice"),
         ("Hãy dịch đoạn văn này", "BLACKLIST_LAYER1", "practical_tasks"),
         (
