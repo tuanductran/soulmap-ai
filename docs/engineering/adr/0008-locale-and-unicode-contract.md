@@ -193,10 +193,9 @@ the implementation plan covers all of the following:
    ordinary reflective routing.
 4. Add table-driven locale tests for case variants, valid-but-unsupported
    tags, malformed tags, exact matches, approved aliases, region fallback,
-   script preservation, no fallback from a script-specific request to bare
-    `zh` or a different script; verify bare `zh` is unsupported until its
-    target script is explicitly resolved; and verify no silent cross-language
-    fallback.
+   script preservation, and no silent cross-language fallback. Explicitly
+   assert that script-bearing requests never fall back to bare `zh` or another
+   script, and that bare `zh` remains unsupported until its target is resolved.
 5. Add NFC/NFD equivalence tests, including Vietnamese tone-mark sequences,
    plus negative tests proving that diacritics remain significant and
    compatibility characters are not folded.
