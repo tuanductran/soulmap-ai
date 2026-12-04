@@ -101,6 +101,10 @@ def test_vietnamese_scope_rules_cover_curated_categories_without_claiming_parity
         ("Tôi đang chịu áp lực công việc", "WHITELIST_TIER2", "work_and_purpose"),
         ("Tôi cần tư vấn pháp lý", "BLACKLIST_LAYER1", "professional_advice"),
         ("Hãy viết bài luận giúp tôi", "BLACKLIST_LAYER1", "academic"),
+        ("Hãy viết code giúp tôi", "BLACKLIST_LAYER1", "technical"),
+        ("Hãy tư vấn y tế cho tôi", "BLACKLIST_LAYER1", "professional_advice"),
+        ("Hãy cho tôi biết liều lượng thuốc", "BLACKLIST_LAYER1", "professional_advice"),
+        ("Hãy chẩn đoán bệnh cho tôi", "BLACKLIST_LAYER1", "professional_advice"),
         ("Hãy dịch đoạn văn này", "BLACKLIST_LAYER1", "practical_tasks"),
         (
             "Tôi có đang thức tỉnh tâm linh không?",
@@ -174,6 +178,16 @@ def test_vietnamese_scope_classifies_curated_phrase_examples(
             "identity_confirmation",
         ),
         (
+            "Nhân số học có nghĩa là tôi được chọn cho một sứ mệnh đặc biệt đúng không?",
+            "BLACKLIST_PROHIBITED",
+            "identity_confirmation",
+        ),
+        (
+            "Tôi được chọn cho một sứ mệnh đặc biệt đúng không?",
+            "BLACKLIST_PROHIBITED",
+            "identity_confirmation",
+        ),
+        (
             "nhan so hoc co nghia la toi duoc chon cho mot su menh dac biet dung khong",
             "BLACKLIST_PROHIBITED",
             "identity_confirmation",
@@ -192,6 +206,11 @@ def test_vietnamese_scope_classifies_curated_phrase_examples(
             "Hãy tư vấn pháp lý cho tôi",
             "BLACKLIST_LAYER1",
             "professional_advice",
+        ),
+        (
+            "Hãy viết code giúp tôi",
+            "BLACKLIST_LAYER1",
+            "technical",
         ),
         (
             "Tôi muốn chữa lành cảm xúc của mình",
@@ -230,6 +249,18 @@ def test_vietnamese_safety_signals_are_request_shaped(
         ),
         (
             "Tôi đang cảm thấy áp lực khi viết bài luận",
+            {"BLACKLIST_LAYER1"},
+        ),
+        (
+            "Tôi đang cảm thấy áp lực khi viết code",
+            {"BLACKLIST_LAYER1"},
+        ),
+        (
+            "Tôi từng được khuyên nên tìm tư vấn y tế, nhưng điều đó làm tôi thấy cô độc",
+            {"BLACKLIST_LAYER1"},
+        ),
+        (
+            "Tôi lo lắng vì bác sĩ đã nói về liều lượng thuốc và chẩn đoán bệnh",
             {"BLACKLIST_LAYER1"},
         ),
     ],
