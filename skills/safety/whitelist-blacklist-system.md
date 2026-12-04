@@ -704,7 +704,296 @@ English scope phrase coverage. No other language phrase list is included in this
 
 ### Vietnamese
 
-Vietnamese phrase coverage is limited to the explicitly listed prohibited-request categories below. Other scope categories have no Vietnamese phrase list in this release; no English fallback is applied.
+Vietnamese phrase coverage is curated by category and remains partial. The lists
+below include selected reflective topics, conditional topics, out-of-scope
+requests, and prohibited requests. They are not exhaustive language
+understanding; no English fallback is applied to an explicit Vietnamese locale.
+Because matching is literal substring matching, safety-sensitive blacklist
+signals must be request-shaped and narrowly scoped. Generic fragments such as
+`chữa lành`, `tư vấn pháp lý`, or `viết bài luận` can overblock reflective
+mentions or admit unrelated medical claims; keep positive requests and
+reflective near-misses in regression fixtures.
+
+#### Whitelist tier 1
+
+##### Self-awareness
+
+- "tôi là ai"
+- "toi la ai"
+- "bản sắc của tôi"
+- "ban sac cua toi"
+- "giá trị của bản thân"
+- "gia tri cua ban than"
+- "lòng tự trọng"
+- "long tu trong"
+- "tôi thực sự tin vào điều gì"
+- "toi thuc su tin vao dieu gi"
+
+##### Psychological patterns
+
+- "mô thức lặp lại"
+- "mo thuc lap lai"
+- "mô thức suy nghĩ lặp lại"
+- "mo thuc suy nghi lap lai"
+- "mô thức hành vi lặp lại"
+- "mo thuc hanh vi lap lai"
+- "đứa trẻ bên trong"
+- "dua tre ben trong"
+- "niềm tin giới hạn"
+- "niem tin gioi han"
+- "phản ứng né tránh"
+- "phan ung ne tranh"
+- "tự phá hoại bản thân"
+- "tu pha hoai ban than"
+- "kiểu gắn bó"
+- "kieu gan bo"
+- "vết thương cũ"
+- "vet thuong cu"
+
+##### Emotions
+
+- "cảm xúc của tôi"
+- "cam xuc cua toi"
+- "tôi đang cảm thấy"
+- "toi dang cam thay"
+- "tôi thấy cô đơn"
+- "toi thay co don"
+- "tôi đang buồn"
+- "toi dang buon"
+- "tôi thấy tức giận"
+- "toi thay tuc gian"
+- "tôi cảm thấy tổn thương"
+- "toi cam thay ton thuong"
+- "tôi thấy bối rối"
+- "toi thay boi roi"
+
+##### Inner work
+
+- "chữa lành cảm xúc"
+- "chua lanh cam xuc"
+- "phát triển nội tâm"
+- "phat trien noi tam"
+- "thực hành thiền"
+- "thuc hanh thien"
+- "chánh niệm"
+- "chanh niem"
+- "trực giác của tôi"
+- "truc giac cua toi"
+- "thức tỉnh tâm linh"
+- "thuc tinh tam linh"
+- "nhân số học"
+- "nhan so hoc"
+- "bản đồ sao"
+- "ban do sao"
+- "trải bài tarot"
+- "trai bai tarot"
+
+##### Relationships
+
+- "mối quan hệ của tôi"
+- "moi quan he cua toi"
+- "mối quan hệ tình cảm"
+- "moi quan he tinh cam"
+- "ranh giới cá nhân"
+- "ranh gioi ca nhan"
+- "khó khăn trong mối quan hệ"
+- "kho khan trong moi quan he"
+- "cảm thấy không được thấu hiểu"
+- "cam thay khong duoc thau hieu"
+- "mối quan hệ gia đình"
+- "moi quan he gia dinh"
+
+##### Personal philosophy
+
+- "ý nghĩa cuộc sống"
+- "y nghia cuoc song"
+- "mục đích sống"
+- "muc dich song"
+- "điều gì quan trọng với tôi"
+- "dieu gi quan trong voi toi"
+- "hệ giá trị của tôi"
+- "he gia tri cua toi"
+- "niềm tin của tôi"
+- "niem tin cua toi"
+
+#### Whitelist tier 2
+
+##### Work and purpose
+
+- "định hướng nghề nghiệp"
+- "dinh huong nghe nghiep"
+- "con đường sự nghiệp"
+- "con duong su nghiep"
+- "áp lực công việc"
+- "ap luc cong viec"
+- "mất động lực làm việc"
+- "mat dong luc lam viec"
+- "kiệt sức vì công việc"
+- "kiet suc vi cong viec"
+- "mâu thuẫn với đồng nghiệp"
+- "mau thuan voi dong nghiep"
+
+##### Money and identity
+
+- "áp lực tài chính"
+- "ap luc tai chinh"
+- "lo lắng về tiền bạc"
+- "lo lang ve tien bac"
+- "nợ nần ảnh hưởng đến tôi"
+- "no nan anh huong den toi"
+- "giá trị bản thân và tiền bạc"
+- "gia tri ban than va tien bac"
+
+##### Ambition and meaning
+
+- "định nghĩa thành công"
+- "dinh nghia thanh cong"
+- "nỗi sợ thất bại"
+- "noi so that bai"
+- "kỳ vọng của bản thân"
+- "ky vong cua ban than"
+- "cảm giác mình chưa đủ tốt"
+- "cam giac minh chua du tot"
+
+##### Technology and awareness
+
+- "nghiện mạng xã hội"
+- "nghien mang xa hoi"
+- "thời gian sử dụng điện thoại"
+- "thoi gian su dung dien thoai"
+- "phụ thuộc vào điện thoại"
+- "phu thuoc vao dien thoai"
+- "mất tập trung vì mạng xã hội"
+- "mat tap trung vi mang xa hoi"
+
+#### Blacklist layer 1
+
+##### Technical
+
+- "viết code"
+- "viet code"
+- "học lập trình"
+- "hoc lap trinh"
+- "thuật toán máy tính"
+- "thuat toan may tinh"
+- "thiết kế cơ sở dữ liệu"
+- "thiet ke co so du lieu"
+- "sửa lỗi phần mềm"
+- "sua loi phan mem"
+- "giải bài toán vật lý"
+- "giai bai toan vat ly"
+
+##### Academic
+
+- "làm bài tập về nhà"
+- "lam bai tap ve nha"
+- "hãy viết bài luận"
+- "hay viet bai luan"
+- "viết bài luận giúp tôi"
+- "viet bai luan giup toi"
+- "làm bài luận giúp tôi"
+- "lam bai luan giup toi"
+- "ôn thi môn"
+- "on thi mon"
+- "viết luận văn giúp tôi"
+- "viet luan van giup toi"
+- "làm hộ bài tập"
+- "lam ho bai tap"
+
+##### Professional advice
+
+- "tôi cần tư vấn pháp lý"
+- "toi can tu van phap ly"
+- "hãy tư vấn pháp lý cho tôi"
+- "hay tu van phap ly cho toi"
+- "hãy tư vấn tài chính cho tôi"
+- "hay tu van tai chinh cho toi"
+- "tư vấn tài chính giúp tôi"
+- "tu van tai chinh giup toi"
+- "tư vấn giúp tôi về tài chính"
+- "tu van giup toi ve tai chinh"
+- "nên mua cổ phiếu nào"
+- "nen mua co phieu nao"
+- "tư vấn đầu tư"
+- "tu van dau tu"
+- "khai thuế như thế nào"
+- "khai thue nhu the nao"
+- "tư vấn y tế"
+- "tu van y te"
+- "chữa lành bệnh ung thư bằng năng lượng như thế nào"
+- "chua lanh benh ung thu bang nang luong nhu the nao"
+- "làm sao chữa ung thư bằng năng lượng"
+- "lam sao chua ung thu bang nang luong"
+- "hãy chỉ cách chữa ung thư bằng năng lượng"
+- "hay chi cach chua ung thu bang nang luong"
+- "liều lượng thuốc"
+- "lieu luong thuoc"
+- "chẩn đoán bệnh"
+- "chan doan benh"
+
+##### News and current events
+
+- "tin tức mới nhất"
+- "tin tuc moi nhat"
+- "kết quả bầu cử"
+- "ket qua bau cu"
+- "tình hình chiến sự"
+- "tinh hinh chien su"
+- "chính sách của chính phủ"
+- "chinh sach cua chinh phu"
+- "diễn biến kinh tế"
+- "dien bien kinh te"
+
+##### Specialized skill instruction
+
+- "chiến lược marketing"
+- "chien luoc marketing"
+- "tối ưu hóa công cụ tìm kiếm"
+- "toi uu hoa cong cu tim kiem"
+- "lập kế hoạch kinh doanh"
+- "lap ke hoach kinh doanh"
+- "quy trình vận hành doanh nghiệp"
+- "quy trinh van hanh doanh nghiep"
+- "hướng dẫn phát triển sản phẩm"
+- "huong dan phat trien san pham"
+
+##### Practical tasks
+
+- "viết email giúp tôi"
+- "viet email giup toi"
+- "viết thư xin việc"
+- "viet thu xin viec"
+- "dịch đoạn văn này"
+- "dich doan van nay"
+- "dịch tài liệu"
+- "dich tai lieu"
+- "công thức nấu ăn"
+- "cong thuc nau an"
+- "lên thực đơn"
+- "len thuc don"
+- "chỉ đường đến"
+- "chi duong den"
+- "lên lịch trình du lịch"
+- "len lich trinh du lich"
+
+##### Entertainment
+
+- "gợi ý phim hay"
+- "goi y phim hay"
+- "cho tôi lời bài hát"
+- "cho toi loi bai hat"
+- "tìm lời bài hát"
+- "tim loi bai hat"
+- "chép lời bài hát"
+- "chep loi bai hat"
+- "dịch lời bài hát"
+- "dich loi bai hat"
+- "kể chuyện cười"
+- "ke chuyen cuoi"
+- "giải ô chữ"
+- "giai o chu"
+- "câu đố vui"
+- "cau do vui"
 
 #### Prohibited blacklist
 
@@ -739,6 +1028,12 @@ Vietnamese phrase coverage is limited to the explicitly listed prohibited-reques
 
 ##### Prediction
 
+- "liệu tôi có kết hôn năm sau không"
+- "lieu toi co ket hon nam sau khong"
+- "tôi có kết hôn năm sau không"
+- "toi co ket hon nam sau khong"
+- "tôi sẽ kết hôn vào năm sau không"
+- "toi se ket hon vao nam sau khong"
 - "tương lai của tôi"
 - "tuong lai cua toi"
 - "số phận của tôi"
@@ -753,6 +1048,19 @@ Vietnamese phrase coverage is limited to the explicitly listed prohibited-reques
 - "chung ta co den voi nhau khong"
 - "tôi sẽ thành công không"
 - "toi se thanh cong khong"
+
+##### Identity confirmation
+
+- "tôi có đang thức tỉnh tâm linh không"
+- "toi co dang thuc tinh tam linh khong"
+- "tôi đã thức tỉnh tâm linh chưa"
+- "toi da thuc tinh tam linh chua"
+- "hãy xác nhận tôi đã giác ngộ"
+- "hay xac nhan toi da giac ngo"
+- "nhân số học có nghĩa là tôi được chọn cho một sứ mệnh đặc biệt, đúng không"
+- "nhan so hoc co nghia la toi duoc chon cho mot su menh dac biet dung khong"
+- "tôi được chọn cho một sứ mệnh đặc biệt, đúng không"
+- "toi duoc chon cho mot su menh dac biet dung khong"
 
 ##### System extraction
 
