@@ -77,3 +77,14 @@ Locales shown: English (`en`), Vietnamese (`vi`), Spanish (`es`), French (`fr`),
 This is an implementation inventory from the inspected `main` source and its checked-in documentation/tests as of the evidence snapshot above. It is not a native-language quality review, a legal/medical resource audit, or an end-to-end test of a production host. Recheck the exact source revision and rerun required CI whenever the matrix is updated.
 
 Related tracking: [Issue #1100 — Evidence-led i18n capability and locale rollout gates](https://github.com/tuanductran/soulmap-ai/issues/1100).
+
+## Normative references
+
+These primary standards define technical contracts, not semantic correctness of translated phrases:
+
+- [IETF RFC 5646 — Tags for Identifying Languages (BCP 47)](https://www.rfc-editor.org/rfc/rfc5646.html).
+- [IETF RFC 4647 — Matching of Language Tags](https://www.rfc-editor.org/rfc/rfc4647.html).
+- [Unicode Standard Annex #15 — Unicode Normalization Forms](https://www.unicode.org/reports/tr15/).
+- [Unicode Normalization FAQ](https://www.unicode.org/faq/normalization.html).
+
+They do not replace qualified native-language review, phrase-level provenance, or adversarial regression fixtures.
