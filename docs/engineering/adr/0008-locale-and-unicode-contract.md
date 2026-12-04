@@ -68,6 +68,130 @@ repository-owned implementation with a documented registry/update strategy.
 Do not add a dependency without reviewing its maintenance, license, package,
 and offline-build implications.
 
+### Parser research and implementation recommendation (2026-12-04)
+
+A repository and public-package review was performed against the Python 3.11
+baseline and the requirement for deterministic, offline validation.
+
+| Candidate | Evidence observed | Trade-off for SoulMap |
+| --- | --- | --- |
+| `language-tags` | PyPI 1.3.2; MIT; Python >=3.10 and <3.16; PyPI reports five maintainers and Production/Stable. The package describes BCP 47 validation and lookup using bundled IANA registry data. | Strongest maturity/maintainer signal among the candidates reviewed. The 1.3.2 release has no PyPI provenance attestation. The package page says 1.3.0 migrated to latest data but does not expose the exact registry snapshot date in the reviewed release notes. Verify the bundled registry snapshot and extension/private-use behavior before adoption. |
+| `iana-bcp47` | PyPI 0.2.1; MIT; Python >=3.11; local RFC 5646 validation against bundled IANA registry; documented weekly registry-check workflow; PyPI provenance attestation. | Best-documented offline registry refresh and artifact provenance. It is classified Beta and has one maintainer, so bus-factor and maturity are material risks. It validates tags but does not interpret extension-specific standards. |
+| `langcodes` | PyPI 3.5.1; MIT; Python >=3.9; BCP 47/CLDR-oriented parsing and standardization. | Not the default candidate for this contract: `standardize_tag()` intentionally shortens tags, removes redundant script subtags, and applies preferred-value/macrolanguage substitutions. Those transformations are broader than the conservative, script-preserving capability mapping required here. |
+
+**Proposed spike, not an accepted dependency decision:** evaluate
+`language-tags` 1.3.2 first, with `iana-bcp47` 0.2.1 as the comparison
+candidate. Before choosing either, add a small isolated compatibility test
+matrix covering ordinary tags, grandfathered/redundant tags, extensions,
+private-use tags, deprecated subtags, malformed ordering, unregistered
+subtags, and case variants. Record the exact bundled IANA registry date,
+package dependency tree, license, wheel contents, offline behavior, and
+Python 3.11 result. Do not call a package's normalization/standardization
+function as the capability resolver.
+
+The selected parser must be used only to validate/parse the caller-supplied
+tag and expose its subtags. SoulMap-owned code must separately perform
+conservative casing and explicit allowlist matching. Preferred-value aliases,
+macrolanguage mappings, script elision, region fallback, and support decisions
+must not be inherited implicitly from a library. Pin the selected dependency
+through `uv.lock`; upgrades that refresh registry data must be reviewed and
+tested like code changes.
+
+The Python standard library's `unicodedata.normalize` provides NFC without
+an additional runtime dependency. It is the preferred implementation
+mechanism for the proposed Unicode policy, subject to the consumer audit and
+regression gates below.
+
+Research sources:
+
+- [IETF RFC 5646](https://www.rfc-editor.org/rfc/rfc5646.html) and
+  [RFC 4647](https://www.rfc-editor.org/rfc/rfc4647.html): normative tag and
+  matching behavior.
+- [language-tags on PyPI](https://pypi.org/project/language-tags/): release,
+  license, Python, maintainer, and registry-data claims.
+- [iana-bcp47 on PyPI](https://pypi.org/project/iana-bcp47/): offline
+  validation, registry refresh, license, Python, maturity, and provenance.
+- [langcodes on PyPI](https://pypi.org/project/langcodes/): standardization
+  behavior and dependency/license information.
+- [Python 3.11 unicodedata documentation](https://docs.python.org/3.11/library/unicodedata.html):
+  standard-library NFC implementation.
+- [Unicode UAX #15](https://www.unicode.org/reports/tr15/): canonical versus
+  compatibility equivalence and normalization forms.
+
+### Shared-normalization consumer audit (main snapshot)
+
+A repository code search for `normalize_message_text`, followed by inspection
+of each Python runtime consumer, found these direct call sites:
+
+| Consumer | Current behavior relevant to NFC |
+| --- | --- |
+| `scope_classifier.py` | Normalizes the message, then compares it with Markdown-authored scope phrases using cached literal regexes. Authored phrases are not normalized at comparison time. |
+| `crisis_detector.py` | Normalizes the message, then compares it with pooled Markdown/Python-authored literal signals and separately compiled regex patterns. The authored signal tuples and regex literals are not normalized through the shared helper. |
+| `dependency_detector.py` | Normalizes each user message before matching configured signal phrases and regex patterns. The source phrases/patterns are not normalized through the shared helper. |
+
+The helper itself currently lowercases, converts selected apostrophe
+characters, collapses whitespace, and optionally strips outer whitespace; it
+does not apply NFC.
+
+The direct `normalize_message_text()` callers are the three rows above. The
+audit also followed the wrapper call graph: `mask_third_party_attribution()`
+calls `normalize_message_text()`, and is used by these additional runtime
+consumers:
+
+- `src/soulmap/runtime/detectors/anger_detector.py`
+- `src/soulmap/runtime/detectors/ancestral_detector.py`
+- `src/soulmap/runtime/detectors/celebration_detector.py`
+- `src/soulmap/runtime/detectors/creative_drought_detector.py`
+- `src/soulmap/runtime/detectors/dark_night_detector.py`
+- `src/soulmap/runtime/detectors/direction_detector.py`
+- `src/soulmap/runtime/detectors/divine_guidance_detector.py`
+- `src/soulmap/runtime/detectors/emotional_intensity_detector.py`
+- `src/soulmap/runtime/detectors/empath_detector.py`
+- `src/soulmap/runtime/detectors/existential_detector.py`
+- `src/soulmap/runtime/detectors/grief_detector.py`
+- `src/soulmap/runtime/detectors/inner_conflict_detector.py`
+- `src/soulmap/runtime/detectors/insight_detector.py`
+- `src/soulmap/runtime/detectors/pattern_detector.py`
+- `src/soulmap/runtime/detectors/partnership_patterns_detector.py`
+- `src/soulmap/runtime/detectors/perfectionism_paralysis_detector.py`
+- `src/soulmap/runtime/detectors/sacred_polarity_detector.py`
+- `src/soulmap/runtime/detectors/shadow_pattern_detector.py`
+- `src/soulmap/runtime/detectors/somatic_detector.py`
+- `src/soulmap/runtime/detectors/soul_nourishment_detector.py`
+- `src/soulmap/runtime/detectors/soulmate_longing_detector.py`
+- `src/soulmap/runtime/detectors/spiritual_bypass_detector.py`
+- `src/soulmap/runtime/detectors/spiritual_purpose_detector.py`
+- `src/soulmap/runtime/detectors/visibility_fear_detector.py`
+- `src/soulmap/runtime/routing/stage_detector.py`
+
+The repository search also returned the wrapper's unit tests and
+maintainer-only detector-development guidance. Those are not additional
+runtime consumers. This inventory distinguishes direct helper calls from
+indirect consumers; it does not imply that all detectors compare authored
+patterns in the same way.
+
+**Implication:** adding NFC only inside `normalize_message_text()` would be
+asymmetric across both direct and indirect consumers. Before enabling NFC,
+normalize each compared authored literal through the same deterministic
+boundary (or normalize once when loading and compiling the authored
+configuration), and cover every affected detector path. Preserve regex syntax
+and flags when normalizing regex source; do not run arbitrary regex source
+through a generic literal transformation without tests. The crisis detector
+is an independent safety surface, so its existing pooled signal behavior and
+precedence require explicit regression coverage. Stage, emotional-intensity,
+and framework detector behavior also need regression coverage because they
+consume the attribution-masking wrapper.
+
+This is a source-level audit of the current `main` snapshot at
+`b9cd76879ddb61725e056a51bed40cbefb4bddfb`, based on repository code search
+and inspection of the shared helper and wrapper call sites. It is not proof
+of end-to-end host behavior. Re-run the repository-wide search if the shared
+helper's call graph changes.
+
+This research does not approve a dependency, change runtime behavior, or
+satisfy the maintainer-approval gate. The compatibility spike and maintainer
+decision remain required.
+
 ### Use an explicit, script-preserving locale mapping policy
 
 The proposed canonical content identifiers are:
