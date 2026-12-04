@@ -628,9 +628,11 @@ callers; providing a tag whose section is absent raises an error rather than
 falling back to another language. Vietnamese scope now has curated phrase
 examples across selected whitelist tier 1, whitelist tier 2, Layer 1, and
 prohibited-request categories. This is a meaningful expansion, not language
-parity or exhaustive coverage: phrases are finite substring signals, categories
-remain incomplete, and qualified native-language review is still required
-before treating the corpus as release-complete. Spanish, French, and Chinese
+parity or exhaustive coverage: phrases are finite substring signals that do not
+resolve negation, quotation, or intent; categories remain incomplete, and
+qualified native-language review is still required before treating the corpus as
+release-complete. Each new signal therefore needs both positive and adversarial
+context tests. Spanish, French, and Chinese
 scope sections remain absent.
 
 The locale field is not general language detection or end-to-end localization.
