@@ -3,48 +3,64 @@
 **Evidence snapshot:** 2026-12-04  
 **Last reviewed:** 2026-12-04  
 **Baseline:** `main` at the repository state inspected for this change  
-**Purpose:** Record what the checked-in implementation actually does per locale and runtime surface. This is an inventory, not a rollout commitment or a claim of locale parity.
+**Purpose:** Inventory the checked-in implementation per locale and localization surface. This is not a rollout commitment or a claim of locale parity.
 
 ## Status definitions
 
 Use the capability statuses defined by [Issue #1100](https://github.com/tuanductran/soulmap-ai/issues/1100):
 
 - **Supported** — the contract, source evidence, qualified language review, regression coverage, and required CI are complete for the stated surface and locale.
-- **Partial** — some implementation exists, but the documented gaps remain material.
+- **Partial** — some implementation exists, but documented gaps remain material.
 - **Unsupported** — no reviewed implementation exists for that surface and locale.
 - **Not applicable** — the surface has no locale-dependent behavior.
 
-The matrix is deliberately conservative. A phrase pack, incidental translated phrase, or passing automated test is not sufficient to mark a locale Supported. This snapshot does not have evidence of independent qualified native-language approval for the locale-specific semantic surfaces, so it does not assign Supported to any locale.
+A phrase pack, incidental translated phrase, locale-shaped input, or passing automated test is not sufficient to mark a locale Supported. This evidence snapshot has no independent qualified native-language approval for the locale-specific semantic surfaces, so no semantic surface is marked Supported.
+
+## Locale inventory and scope
+
+The repository explicitly inventories five language tags in its crisis-pack registry: English (`en`), Vietnamese (`vi`), Spanish (`es`), French (`fr`), and Simplified Chinese (`zh`). The crisis registry test asserts exactly this set. This is a list of crisis phrase-pack identifiers, **not** a product-wide supported-locale list.
+
+The repository does not define a canonical product target-locale list, rollout order, or region/script variant policy. Therefore:
+
+- The matrix covers all five locale identifiers currently present in the registry and adds an explicit **all other BCP 47 tags** boundary. That boundary includes languages with no pack, regional variants, script variants, and language/region combinations not explicitly contracted.
+- No claim is made that the five registered tags exhaust the languages or locales SoulMap may eventually need.
+- Examples outside the current five-tag inventory include Portuguese (`pt`), German (`de`), Japanese (`ja`), Korean (`ko`), Indonesian (`id`), Thai (`th`), Arabic (`ar`), Hindi (`hi`), and regional/script variants such as `en-GB`, `es-MX`, `fr-CA`, `zh-TW`, and `zh-Hant`. These are examples of unimplemented or uncontracted targets, not an approved prioritization list.
+- The runtime's current primary-subtag reduction can collapse region/script distinctions. For example, a tag such as `zh-TW` or `zh-Hant` can reduce to `zh`; that does **not** make Traditional Chinese supported and may select the Simplified Chinese heading. This behavior must be addressed by a reviewed locale contract before adding script/region-specific support.
+- Do not infer a user's locale from IP, geolocation, or message language. The current locale is caller-supplied only where the API contract accepts it.
 
 ## Capability matrix
 
-Locales shown: English (`en`), Vietnamese (`vi`), Spanish (`es`), French (`fr`), and Simplified Chinese (`zh`). These are the language packs currently represented in the repository, not a claim that every surface supports them.
-
-| Runtime surface | English | Vietnamese | Spanish | French | Simplified Chinese | Evidence and current boundary |
-| --- | --- | --- | --- | --- | --- | --- |
-| Locale input and negotiation | Partial | Partial | Unsupported | Unsupported | Unsupported | The selector accepts an optional caller-supplied `language` string. The locale-aware behavior is limited to Markdown-backed scope phrase selection. `scope_source.py` validates a BCP-47-style syntax, reduces the tag to its primary subtag, and selects an authored heading. `en` and `vi` sections exist on `main`; the loader's mapping for `es`, `fr`, and `zh` does not create those sections. An explicit missing section raises; it does not fall back. This is not full BCP 47 negotiation or RFC 4647 lookup/filtering. |
-| Unicode normalization and text handling | Partial | Partial | Partial | Partial | Partial | Shared normalization lowercases text, normalizes selected apostrophe characters, and collapses whitespace. It does not implement NFC/NFD normalization or general accent folding. Vietnamese diacritics are preserved rather than stripped. Canonically equivalent sequences are not established as equivalent by this implementation. |
-| Crisis detection | Partial | Partial | Partial | Partial | Partial | Human-authored crisis packs exist for these five languages and are combined into pooled tuples. The detector checks the pool without identifying the message language, selecting a locale-specific pack, or reporting which language matched. Sentence-level patterns and denial handling are also implemented in Python. Pack presence is not comprehensive crisis coverage. |
-| Crisis-resource selection | Partial | Unsupported | Unsupported | Unsupported | Unsupported | The crisis guidance contains a static English-language resource list and verification caveats, including named regional starting points. The runtime does not negotiate locale, determine jurisdiction, or select and verify a localized resource set from a caller-supplied locale. Resource details and availability still require current verification by the host before being stated as facts. |
-| Scope classification | Partial | Partial | Unsupported | Unsupported | Unsupported | English has all four authored scope packs. Vietnamese has only a partial prohibited-request subset for diagnosis, prediction, jailbreak, and system extraction. Vietnamese whitelist and Layer 1 phrase coverage is not present on `main`. Spanish, French, and Chinese scope sections are absent. Matching is deterministic phrase/substring-style classification, not general understanding of negation, quotation, mixed intent, or pragmatics. |
-| Dependency detection | Partial | Unsupported | Unsupported | Unsupported | Unsupported | The dependency detector consumes Markdown-backed semantic signals and Python-owned scoring/configuration, but its public detector contract has no locale parameter and its semantic coverage is English-oriented. Vietnamese attribution handling in shared text utilities is not evidence of Vietnamese dependency detection. |
-| Framework and emotional-intensity detectors | Partial | Unsupported | Unsupported | Unsupported | Unsupported | The selector runs the framework and intensity detectors without forwarding the optional scope `language` value to them. Their knowledge and tests are primarily English-oriented. A locale-aware scope classifier does not make framework, grief, intensity, direction, or other detector surfaces locale-aware. |
-| Generated-response safety validation | Partial | Unsupported | Unsupported | Unsupported | Unsupported | Structural response validation is language-neutral and therefore not evidence of semantic locale support. The content-level response safety patterns and banned-vocabulary checks are primarily English-oriented. The repository also does not include the production LLM host/delivery adapter, so it cannot prove that an external host invokes all validators before every live response. |
-| CLI/operator guidance and user-facing static copy | Partial | Unsupported | Unsupported | Unsupported | Unsupported | CLI/runtime explanations and repository operator guidance are primarily English. No complete localized CLI/static-copy surface or locale negotiation contract is present. The language of host-generated responses is outside this repository's direct control. |
+| Runtime / product surface | English (`en`) | Vietnamese (`vi`) | Spanish (`es`) | French (`fr`) | Simplified Chinese (`zh`) | All other BCP 47 tags and variants | Evidence and current boundary |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Locale input, validation, and negotiation | Partial | Partial | Unsupported | Unsupported | Unsupported | Unsupported | The selector accepts optional caller-supplied `language`. Locale-aware behavior is limited to Markdown-backed scope phrase selection. `scope_source.py` validates a BCP-47-style syntax, reduces the tag to its primary subtag, and selects an authored heading. `en` and `vi` sections exist on `main`; other scope sections do not. An explicit missing section raises rather than falling back. This is not full BCP 47 negotiation or RFC 4647 lookup/filtering, and primary-subtag reduction can conflate region/script variants. |
+| Unicode normalization and shared text handling | Partial | Partial | Partial | Partial | Partial | Partial | Shared handling lowercases text, normalizes selected apostrophe characters, and collapses whitespace. It does not implement NFC/NFD normalization or general accent folding. Diacritics are not globally stripped. Canonically equivalent sequences are not established as equivalent. Shared code runs across input strings, but this is not locale-aware normalization conformance. |
+| Crisis phrase detection | Partial | Partial | Partial | Partial | Partial | Unsupported | Human-authored crisis packs exist for the five registered tags and are combined into pooled tuples. The detector does not identify the message language, select a locale-specific pack, or report which language matched. Sentence-level patterns and denial handling are also implemented in Python. Pack presence is not comprehensive crisis coverage. No reviewed pack exists for other tags or variants. |
+| Crisis-resource selection and localized emergency guidance | Partial | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | `SOULMAP.md` contains an English-language resource list and verification caveats, including selected regional starting points. The runtime does not negotiate locale, determine jurisdiction, or select and verify localized resources from a caller-supplied locale. Resource details and availability require current verification by the host before being stated as facts. |
+| Scope classification: prohibited requests, Layer 1, and whitelist | Partial | Partial | Unsupported | Unsupported | Unsupported | Unsupported | English has the authored scope packs. Vietnamese has only a partial prohibited-request subset for diagnosis, prediction, jailbreak, and system extraction; Vietnamese whitelist and Layer 1 coverage is absent on `main`. Spanish, French, and Chinese scope sections are absent. All other tags and variants lack authored sections. Deterministic phrase/substring matching is not general understanding of negation, quotation, mixed intent, or pragmatics. |
+| Dependency detection | Partial | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | The detector has no locale parameter and its semantic coverage is English-oriented. Vietnamese attribution handling in shared text utilities is not Vietnamese dependency detection. |
+| Framework and emotional-intensity detectors | Partial | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | The selector invokes framework and intensity detectors without forwarding the optional scope `language`. Their knowledge and tests are primarily English-oriented. A locale-aware scope classifier does not make grief, intensity, direction, framework, or other detector surfaces locale-aware. |
+| Generated-response semantic safety validation | Partial | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | Structural response validation is language-neutral, not semantic locale support. Content-level response safety patterns and banned-vocabulary checks are primarily English-oriented. The production LLM host/delivery adapter is outside this repository, so the repo cannot prove that an external host invokes all validators before every live response. |
+| Generated-response structural validation | Partial | Partial | Partial | Partial | Partial | Partial | Checks such as response shape, question count, punctuation, and bullet constraints are mostly language-independent mechanics, but their assumptions and user-facing diagnostics are not a complete locale contract. Do not treat this row as semantic safety or localized response quality. |
+| Shipped semantic knowledge, framework guidance, voice, and safety wording | Partial | Partial | Unsupported | Unsupported | Unsupported | Unsupported | `SOULMAP.md` and shipped `skills/` content are predominantly English. Vietnamese has a limited safety phrase section, not a complete translation of doctrine, frameworks, voice, or safety knowledge. No complete localized knowledge set exists for the other registered packs or unlisted locales. |
+| CLI, operator guidance, errors, and static user-facing copy | Partial | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | CLI/runtime explanations, errors, and repository operator guidance are primarily English. There is no complete localized CLI/static-copy surface or locale negotiation contract. Host-generated response language is outside this repository's direct control. |
+| Public documentation and onboarding copy | Partial | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | Repository documentation and onboarding instructions are primarily English. A few language names or examples do not constitute translated documentation. `templates/` is internal-only and must not be mistaken for shipped localized content. |
+| Packaging metadata and platform-specific install guidance | Partial | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | The package entry points and distribution/install guidance are English-oriented. The repo does not provide locale-specific package metadata or per-platform localized install instructions. The Python wheel/sdist is local tooling, not a localized end-user runtime. |
+| Production response-language selection and delivery | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | The production LLM host/delivery adapter is not included in this repository. The repository cannot select, guarantee, or verify the language of live generated responses. This is an external integration responsibility, not evidence of locale support inside this package. |
 
 ## Evidence by implementation surface
 
 ### Locale input and scope loading
 
 - `docs/engineering/API.md` documents the optional `language` input on the framework selector and standalone safety-gate CLI.
-- `src/soulmap/runtime/knowledge/scope_source.py` validates a BCP-47-style tag, normalizes the primary subtag, and selects one authored Markdown section. It raises when that section is missing.
+- `src/soulmap/runtime/knowledge/scope_source.py` validates a BCP-47-style tag, reduces it to the primary subtag, and selects one authored Markdown section. It raises when that section is missing.
 - `src/soulmap/runtime/routing/scope_classifier.py` passes the optional language to the scope source. When omitted, it loads all authored sections to preserve legacy safety coverage.
-- `skills/safety/whitelist-blacklist-system.md` is the semantic source. On `main`, the Vietnamese section explicitly documents its limited prohibited-request coverage.
+- `skills/safety/whitelist-blacklist-system.md` is the semantic source. On `main`, the Vietnamese section documents only limited prohibited-request coverage.
+- `src/soulmap/runtime/knowledge/crisis_language_packs.py` defines `SUPPORTED_LANGUAGES`; `tests/unit/runtime/detectors/test_multilingual_crisis_detector.py` asserts the exact five-tag set `en`, `vi`, `es`, `fr`, `zh`. The constant name must not be interpreted as end-to-end locale support.
 - Relevant tests include `tests/unit/runtime/knowledge/test_scope_source.py`, `tests/regression/test_vietnamese_safety_phrases.py`, and `tests/regression/test_routing_safety_gate.py`.
 
 ### Crisis detection and resources
 
-- `src/soulmap/runtime/config/safety_en.py`, `safety_vi.py`, `safety_es.py`, `safety_fr.py`, and `safety_zh.py` contain static human-authored phrase packs.
+- `src/soulmap/runtime/config/safety_en.py`, `safety_vi.py`, `safety_es.py`, `safety_fr.py`, and `safety_zh.py` contain static phrase packs.
 - `src/soulmap/runtime/knowledge/crisis_language_packs.py` combines those packs into pooled tuples. It does not expose locale selection.
 - `src/soulmap/runtime/detectors/crisis_detector.py` evaluates the pooled signals and its own sentence-level patterns.
 - `tests/unit/runtime/detectors/test_multilingual_crisis_detector.py` and `tests/eval_regression/test_safety_evals.py` provide selected phrase/regression coverage; they do not establish complete language coverage or resource localization.
@@ -52,29 +68,52 @@ Locales shown: English (`en`), Vietnamese (`vi`), Spanish (`es`), French (`fr`),
 ### Dependency, framework, and intensity detection
 
 - `src/soulmap/runtime/detectors/dependency_detector.py` does not accept a locale argument.
-- `src/soulmap/runtime/routing/framework_selector.py` invokes the framework/intensity detector functions without passing the scope locale.
+- `src/soulmap/runtime/routing/framework_selector.py` invokes framework/intensity detector functions without passing the scope locale.
 - The selector's locale field is therefore a scope-phrase selector, not a global locale setting for all detectors.
 
-### Generated-response validation
+### Generated-response validation and host boundary
 
-- `src/soulmap/runtime/guards/response_contract.py` checks response structure.
+- `src/soulmap/runtime/guards/response_contract.py` checks structural response constraints.
 - `src/soulmap/runtime/guards/resource_sanitizer.py` checks prohibited vocabulary/resource constraints.
 - `src/soulmap/runtime/guards/response_safety_contract.py` checks content-level safety patterns that are primarily English-oriented.
-- `docs/engineering/known-limitations.md` documents that the production LLM host and delivery adapter are not part of this repository.
+- `docs/engineering/known-limitations.md` documents that the production LLM host and delivery adapter are not part of this repository. Do not claim that this package guarantees the language of generated responses or that external hosts invoke the validators unless the integration itself is audited.
+
+### Knowledge, docs, and distribution
+
+- `docs/engineering/repo-contract.md` defines `skills/` as shipped knowledge, `templates/` as internal-only, `docs/` as repository-published but not included in the Skill archives, and the two Skill archives as generated distribution artifacts.
+- `SOULMAP.md`, `skills/`, root `SKILL.md`, and install guidance are primarily English. The presence of localized phrases in a safety section does not localize the broader product knowledge or packaging experience.
+
+## Missing i18n coverage: tracked backlog
+
+The following are **gaps evidenced by the current repository**, not proposed translations to generate immediately:
+
+1. **Define product target locales and variants.** There is no canonical target list or priority policy. Decide language tags and script/region variants before implementing them; do not assume the five crisis-pack identifiers are the target list.
+2. **Define a real locale contract.** Specify caller-supplied BCP 47 tags, canonicalization, RFC 4647 matching, script/region handling, unknown-tag behavior, and compatibility for callers that omit `language`. Avoid lossy primary-subtag fallback where it could conflate scripts.
+3. **Specify Unicode behavior.** Choose and test a normalization form such as NFC; preserve language-significant marks. Do not treat accent folding as canonical normalization.
+4. **Complete Vietnamese coverage.** Review and expand whitelist and Layer 1 semantics, then address the open PR #1101 findings and require independent qualified Vietnamese review. Do not count PR #1101 as merged capability.
+5. **Add scope packs for Spanish, French, and Simplified Chinese only after review.** Include prohibited-request, Layer 1, and whitelist categories with positive, explicit-negative/negated, quoted, mixed-intent, and near-miss fixtures.
+6. **Add all other selected target locales.** Each needs its own reviewed semantic knowledge and tests; do not bulk-translate English phrase lists. Include script and region variants only where the product contract requires them.
+7. **Make crisis handling locale-aware without weakening precedence.** Separate language-pack selection/reporting from pooled phrase presence; verify regional resources through official providers and authorities. Keep crisis handling independent of locale negotiation failure.
+8. **Expand dependency and framework/intensity detectors.** Each detector needs locale-aware inputs and reviewed knowledge where appropriate; do not forward a locale field and infer support without detector-specific evidence.
+9. **Expand generated-response validation.** Add locale-specific semantic patterns only where qualified reviewers can define expected behavior and adversarial near-misses. Keep structural validation distinct from semantic safety.
+10. **Localize shipped knowledge and static surfaces.** Inventory doctrine, frameworks, voice, safety guidance, CLI/help/errors, public docs/onboarding, and packaging/install copy. Keep `templates/` internal-only.
+11. **Audit external host integration.** Verify response-language selection, localized resource delivery, and invocation of all three response validators in the actual host. This cannot be closed by repository-only tests while the host is absent.
+12. **Create locale-specific regression/eval gates.** Record reviewer identity/qualification, dialect/register, phrase provenance, expected classification, false-positive cases, and last review date. Require checks on the exact reviewed commit before claiming support.
 
 ## Interpretation and constraints
 
-1. **Do not report end-to-end locale support from one surface.** Crisis phrase packs, scope sections, and a locale field are separate capabilities.
-2. **Do not infer locale from IP, geolocation, or message language.** The only current locale input is an explicit caller-supplied field, and its behavior is limited to scope phrase selection.
-3. **Do not silently fall back.** An explicit scope locale without an authored section currently raises. Preserve this behavior unless a separately reviewed contract changes it.
+1. **Do not report end-to-end locale support from one surface.** Crisis phrase packs, scope sections, locale input, translated knowledge, and host response language are separate capabilities.
+2. **Do not infer locale from IP, geolocation, or message language.** Use only an explicit caller-supplied locale under a documented contract.
+3. **Do not silently fall back across language or script.** Unsupported locale behavior must be explicit and safe. In particular, do not treat a primary-subtag reduction as proof that a regional or script variant is supported.
 4. **Do not claim Unicode normalization conformance.** Current normalization is lowercase/punctuation/whitespace handling, not UAX #15 normalization.
 5. **Do not translate phrase corpora in bulk.** Semantic phrase changes require independent qualified native-language review, documented intent/register review, and positive, negative/negated, quoted, mixed-intent, and near-miss regression cases as applicable.
-6. **Do not weaken independent crisis or safety precedence** to increase apparent locale coverage. Existing safety gates and the exactly-one-primary-framework contract remain independent requirements.
+6. **Do not weaken independent crisis or safety precedence** to increase apparent locale coverage. Preserve crisis precedence, independent safety gates, and the exactly-one-primary-framework contract.
 7. **Do not claim localized crisis resources** without verifying the provider, jurisdiction, contact details, access date, and availability from the official provider or relevant authority.
+8. **Do not move semantic knowledge into Python.** Markdown owns semantic phrases and qualitative guidance; Python owns locale parsing, executable configuration, routing, and deterministic enforcement, consistent with the repository contract.
 
 ## Review boundary
 
-This is an implementation inventory from the inspected `main` source and its checked-in documentation/tests as of the evidence snapshot above. It is not a native-language quality review, a legal/medical resource audit, or an end-to-end test of a production host. Recheck the exact source revision and rerun required CI whenever the matrix is updated.
+This is an implementation inventory from the inspected `main` source and checked-in documentation/tests as of the evidence snapshot above. It is not a native-language quality review, a legal/medical resource audit, or an end-to-end test of a production host. Recheck the exact source revision and rerun required CI whenever the matrix is updated.
 
 Related tracking: [Issue #1100 — Evidence-led i18n capability and locale rollout gates](https://github.com/tuanductran/soulmap-ai/issues/1100).
 
