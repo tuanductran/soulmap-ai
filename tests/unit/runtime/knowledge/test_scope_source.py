@@ -50,8 +50,9 @@ def test_scope_categories_are_nested_under_explicit_language_headings() -> None:
         assert f"##### {internal_label}" not in policy
 
 
-def test_vietnamese_scope_rules_cover_curated_categories_without_claiming_parity(
-) -> None:
+def test_vietnamese_scope_rules_cover_curated_categories_without_claiming_parity() -> (
+    None
+):
     rules = load_scope_rules("vi")
 
     assert rules.language == "vi"
