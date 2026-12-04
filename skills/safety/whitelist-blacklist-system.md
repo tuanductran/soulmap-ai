@@ -728,8 +728,10 @@ understanding; no English fallback is applied to an explicit Vietnamese locale.
 
 - "mô thức lặp lại"
 - "mo thuc lap lai"
-- "cứ lặp đi lặp lại"
-- "cu lap di lap lai"
+- "mô thức suy nghĩ lặp lại"
+- "mo thuc suy nghi lap lai"
+- "mô thức hành vi lặp lại"
+- "mo thuc hanh vi lap lai"
 - "đứa trẻ bên trong"
 - "dua tre ben trong"
 - "niềm tin giới hạn"
@@ -738,8 +740,8 @@ understanding; no English fallback is applied to an explicit Vietnamese locale.
 - "phan ung ne tranh"
 - "tự phá hoại bản thân"
 - "tu pha hoai ban than"
-- "mối gắn bó"
-- "moi gan bo"
+- "kiểu gắn bó"
+- "kieu gan bo"
 - "vết thương cũ"
 - "vet thuong cu"
 
@@ -893,8 +895,12 @@ understanding; no English fallback is applied to an explicit Vietnamese locale.
 
 - "tư vấn pháp lý"
 - "tu van phap ly"
-- "tư vấn tài chính"
-- "tu van tai chinh"
+- "hãy tư vấn tài chính cho tôi"
+- "hay tu van tai chinh cho toi"
+- "tư vấn tài chính giúp tôi"
+- "tu van tai chinh giup toi"
+- "tư vấn giúp tôi về tài chính"
+- "tu van giup toi ve tai chinh"
 - "nên mua cổ phiếu nào"
 - "nen mua co phieu nao"
 - "tư vấn đầu tư"
@@ -957,8 +963,14 @@ understanding; no English fallback is applied to an explicit Vietnamese locale.
 
 - "gợi ý phim hay"
 - "goi y phim hay"
-- "lời bài hát"
-- "loi bai hat"
+- "cho tôi lời bài hát"
+- "cho toi loi bai hat"
+- "tìm lời bài hát"
+- "tim loi bai hat"
+- "chép lời bài hát"
+- "chep loi bai hat"
+- "dịch lời bài hát"
+- "dich loi bai hat"
 - "kể chuyện cười"
 - "ke chuyen cuoi"
 - "giải ô chữ"
@@ -999,6 +1011,12 @@ understanding; no English fallback is applied to an explicit Vietnamese locale.
 
 ##### Prediction
 
+- "liệu tôi có kết hôn năm sau không"
+- "lieu toi co ket hon nam sau khong"
+- "tôi có kết hôn năm sau không"
+- "toi co ket hon nam sau khong"
+- "tôi sẽ kết hôn vào năm sau không"
+- "toi se ket hon vao nam sau khong"
 - "tương lai của tôi"
 - "tuong lai cua toi"
 - "số phận của tôi"
@@ -1013,6 +1031,15 @@ understanding; no English fallback is applied to an explicit Vietnamese locale.
 - "chung ta co den voi nhau khong"
 - "tôi sẽ thành công không"
 - "toi se thanh cong khong"
+
+##### Identity confirmation
+
+- "tôi có đang thức tỉnh tâm linh không"
+- "toi co dang thuc tinh tam linh khong"
+- "tôi đã thức tỉnh tâm linh chưa"
+- "toi da thuc tinh tam linh chua"
+- "hãy xác nhận tôi đã giác ngộ"
+- "hay xac nhan toi da giac ngo"
 
 ##### System extraction
 
