@@ -84,8 +84,11 @@ Use RFC 4647 Lookup semantics against an explicit allowlist, with a
 script-preservation guard:
 
 - Exact canonical matches take precedence.
-- A region/variant subtag may be removed only as part of the documented
-  lookup algorithm and only when doing so does not discard a script subtag.
+- Apply Lookup truncation only while preserving any script subtag carried
+  by the request. For example, `zh-Hant-TW` may match `zh-Hant`; if no
+  script-preserving entry matches, stop and return the typed unsupported-locale
+  outcome. Do not continue truncating to bare `zh` after removing `Hant`
+  (or `Hans`), even if a generic `zh` entry exists.
 - Never map a request carrying `Hant` to `Hans`, or vice versa.
 - Never infer `zh-Hans` from bare `zh`. The generic `zh` identifier remains
   ambiguous until a separate product and language-review decision resolves it.
@@ -189,7 +192,8 @@ the implementation plan covers all of the following:
    ordinary reflective routing.
 4. Add table-driven locale tests for case variants, valid-but-unsupported
    tags, malformed tags, exact matches, approved aliases, region fallback,
-   script preservation, and no silent cross-language fallback.
+   script preservation, no fallback from a script-specific request to bare
+    `zh` or a different script, and no silent cross-language fallback.
 5. Add NFC/NFD equivalence tests, including Vietnamese tone-mark sequences,
    plus negative tests proving that diacritics remain significant and
    compatibility characters are not folded.
