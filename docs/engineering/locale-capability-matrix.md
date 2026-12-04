@@ -18,7 +18,7 @@ A phrase pack, incidental translated phrase, locale-shaped input, or passing aut
 
 ## Locale inventory and scope
 
-The repository explicitly inventories five language tags in its crisis-pack registry: English (`en`), Vietnamese (`vi`), Spanish (`es`), French (`fr`), and Simplified Chinese (`zh`). The crisis registry test asserts exactly this set. This is a list of crisis phrase-pack identifiers, **not** a product-wide supported-locale list.
+The repository explicitly inventories five language tags in its crisis-pack registry: English (`en`), Vietnamese (`vi`), Spanish (`es`), French (`fr`), and Chinese (`zh`). The `safety_zh.py` source module describes its phrase pack as Simplified Chinese, but the registry identifier `zh` does not encode a script subtag (`Hans` or `Hant`). The crisis registry test asserts exactly this set. This is a list of crisis phrase-pack identifiers, **not** a product-wide supported-locale list.
 
 The repository does not define a canonical product target-locale list, rollout order, or region/script variant policy. Therefore:
 
@@ -30,7 +30,7 @@ The repository does not define a canonical product target-locale list, rollout o
 
 ## Capability matrix
 
-| Runtime / product surface | English (`en`) | Vietnamese (`vi`) | Spanish (`es`) | French (`fr`) | Simplified Chinese (`zh`) | Uncontracted aliases with authored primary section (`en-*`, `vi-*`) | Other tags without an authored primary section | Evidence and current boundary |
+| Runtime / product surface | English (`en`) | Vietnamese (`vi`) | Spanish (`es`) | French (`fr`) | Simplified Chinese phrase pack (`zh`, script not encoded) | Uncontracted aliases with authored primary section (`en-*`, `vi-*`) | Other tags without an authored primary section | Evidence and current boundary |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Locale input, validation, and negotiation | Partial | Partial | Unsupported | Unsupported | Unsupported | Partial | Unsupported | The selector accepts optional caller-supplied `language`. `scope_source.py` validates a BCP-47-style syntax and selects by primary subtag. `en-GB` and `vi-VN` therefore select English and Vietnamese sections, but those region variants are not separately contracted. `zh-TW` and `zh-Hant` reduce to `zh` and currently fail because no Chinese scope section exists. An explicit tag with no authored section raises; there is no fallback. When `language` is omitted or null, all authored sections are combined (currently English and Vietnamese). This is not full BCP 47 negotiation or RFC 4647 lookup/filtering. |
 | Unicode normalization and shared text handling | Partial | Partial | Partial | Partial | Partial | Partial | Partial | Shared handling lowercases text, normalizes selected apostrophe characters, and collapses whitespace. It does not implement NFC/NFD normalization or general accent folding. Diacritics are not globally stripped. Canonically equivalent sequences are not established as equivalent. This is not locale-aware normalization conformance. |
