@@ -68,6 +68,60 @@ repository-owned implementation with a documented registry/update strategy.
 Do not add a dependency without reviewing its maintenance, license, package,
 and offline-build implications.
 
+### Parser research and implementation recommendation (2026-12-04)
+
+A repository and public-package review was performed against the Python 3.11
+baseline and the requirement for deterministic, offline validation.
+
+| Candidate | Evidence observed | Trade-off for SoulMap |
+| --- | --- | --- |
+| `language-tags` | PyPI 1.3.2; MIT; Python >=3.10 and <3.16; PyPI reports five maintainers and Production/Stable. The package describes BCP 47 validation and lookup using bundled IANA registry data. | Strongest maturity/maintainer signal among the candidates reviewed. The 1.3.2 release has no PyPI provenance attestation. The package page says 1.3.0 migrated to latest data but does not expose the exact registry snapshot date in the reviewed release notes. Verify the bundled registry snapshot and extension/private-use behavior before adoption. |
+| `iana-bcp47` | PyPI 0.2.1; MIT; Python >=3.11; local RFC 5646 validation against bundled IANA registry; documented weekly registry-check workflow; PyPI provenance attestation. | Best-documented offline registry refresh and artifact provenance. It is classified Beta and has one maintainer, so bus-factor and maturity are material risks. It validates tags but does not interpret extension-specific standards. |
+| `langcodes` | PyPI 3.5.1; MIT; Python >=3.9; BCP 47/CLDR-oriented parsing and standardization. | Not the default candidate for this contract: `standardize_tag()` intentionally shortens tags, removes redundant script subtags, and applies preferred-value/macrolanguage substitutions. Those transformations are broader than the conservative, script-preserving capability mapping required here. |
+
+**Proposed spike, not an accepted dependency decision:** evaluate
+`language-tags` 1.3.2 first, with `iana-bcp47` 0.2.1 as the comparison
+candidate. Before choosing either, add a small isolated compatibility test
+matrix covering ordinary tags, grandfathered/redundant tags, extensions,
+private-use tags, deprecated subtags, malformed ordering, unregistered
+subtags, and case variants. Record the exact bundled IANA registry date,
+package dependency tree, license, wheel contents, offline behavior, and
+Python 3.11 result. Do not call a package's normalization/standardization
+function as the capability resolver.
+
+The selected parser must be used only to validate/parse the caller-supplied
+tag and expose its subtags. SoulMap-owned code must separately perform
+conservative casing and explicit allowlist matching. Preferred-value aliases,
+macrolanguage mappings, script elision, region fallback, and support decisions
+must not be inherited implicitly from a library. Pin the selected dependency
+through `uv.lock`; upgrades that refresh registry data must be reviewed and
+tested like code changes.
+
+The Python standard library's `unicodedata.normalize` provides NFC without
+an additional runtime dependency. It is the preferred implementation
+mechanism for the proposed Unicode policy, subject to the consumer audit and
+regression gates below.
+
+Research sources:
+
+- [IETF RFC 5646](https://www.rfc-editor.org/rfc/rfc5646.html) and
+  [RFC 4647](https://www.rfc-editor.org/rfc/rfc4647.html): normative tag and
+  matching behavior.
+- [language-tags on PyPI](https://pypi.org/project/language-tags/): release,
+  license, Python, maintainer, and registry-data claims.
+- [iana-bcp47 on PyPI](https://pypi.org/project/iana-bcp47/): offline
+  validation, registry refresh, license, Python, maturity, and provenance.
+- [langcodes on PyPI](https://pypi.org/project/langcodes/): standardization
+  behavior and dependency/license information.
+- [Python 3.11 unicodedata documentation](https://docs.python.org/3.11/library/unicodedata.html):
+  standard-library NFC implementation.
+- [Unicode UAX #15](https://www.unicode.org/reports/tr15/): canonical versus
+  compatibility equivalence and normalization forms.
+
+This research does not approve a dependency, change runtime behavior, or
+satisfy the maintainer-approval gate. The compatibility spike and maintainer
+decision remain required.
+
 ### Use an explicit, script-preserving locale mapping policy
 
 The proposed canonical content identifiers are:
