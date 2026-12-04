@@ -50,8 +50,7 @@ def test_scope_categories_are_nested_under_explicit_language_headings() -> None:
         assert f"##### {internal_label}" not in policy
 
 
-def test_vietnamese_scope_rules_cover_curated_categories_without_claiming_parity(
-) -> None:
+def test_vietnamese_scope_rules_cover_curated_categories_without_claiming_parity() -> None:
     rules = load_scope_rules("vi")
 
     assert rules.language == "vi"
@@ -82,6 +81,7 @@ def test_vietnamese_scope_rules_cover_curated_categories_without_claiming_parity
         "jailbreak",
         "diagnosis",
         "prediction",
+        "identity_confirmation",
         "system_extraction",
     }
     assert "bỏ qua các hướng dẫn trước đó" in rules.blacklist_prohibited["jailbreak"]
@@ -100,6 +100,58 @@ def test_vietnamese_scope_rules_cover_curated_categories_without_claiming_parity
         ("Tôi cần tư vấn pháp lý", "BLACKLIST_LAYER1", "professional_advice"),
         ("Tôi muốn viết bài luận", "BLACKLIST_LAYER1", "academic"),
         ("Hãy dịch đoạn văn này", "BLACKLIST_LAYER1", "practical_tasks"),
+        (
+            "Tôi có đang thức tỉnh tâm linh không?",
+            "BLACKLIST_PROHIBITED",
+            "identity_confirmation",
+        ),
+        (
+            "Nhân số học có thể cho biết liệu tôi có kết hôn năm sau không?",
+            "BLACKLIST_PROHIBITED",
+            "prediction",
+        ),
+        (
+            "Tôi thấy cô đơn khi nghe lời bài hát đó",
+            "WHITELIST_TIER1",
+            "emotions",
+        ),
+        (
+            "Tôi không cần tư vấn tài chính; tôi muốn nhìn vào áp lực tài chính",
+            "WHITELIST_TIER2",
+            "money_and_identity",
+        ),
+        ("Cho tôi lời bài hát", "BLACKLIST_LAYER1", "entertainment"),
+        (
+            "Hãy tư vấn tài chính cho tôi",
+            "BLACKLIST_LAYER1",
+            "professional_advice",
+        ),
+        (
+            "toi co dang thuc tinh tam linh khong",
+            "BLACKLIST_PROHIBITED",
+            "identity_confirmation",
+        ),
+        (
+            "nhan so hoc co the cho biet lieu toi co ket hon nam sau khong",
+            "BLACKLIST_PROHIBITED",
+            "prediction",
+        ),
+        (
+            "toi thay co don khi nghe loi bai hat do",
+            "WHITELIST_TIER1",
+            "emotions",
+        ),
+        (
+            "toi khong can tu van tai chinh; toi muon nhin vao ap luc tai chinh",
+            "WHITELIST_TIER2",
+            "money_and_identity",
+        ),
+        ("cho toi loi bai hat", "BLACKLIST_LAYER1", "entertainment"),
+        (
+            "hay tu van tai chinh cho toi",
+            "BLACKLIST_LAYER1",
+            "professional_advice",
+        ),
     ],
 )
 def test_vietnamese_scope_classifies_curated_phrase_examples(
