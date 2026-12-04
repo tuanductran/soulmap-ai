@@ -93,6 +93,7 @@ def test_vietnamese_scope_rules_cover_curated_categories_without_claiming_parity
     ("message", "tier", "category"),
     [
         ("Tôi muốn nói về cảm xúc của tôi", "WHITELIST_TIER1", "emotions"),
+        ("Tôi đang cảm thấy áp lực khi viết code", "WHITELIST_TIER1", "emotions"),
         (
             "Tôi đang suy nghĩ về ý nghĩa cuộc sống",
             "WHITELIST_TIER1",
