@@ -72,6 +72,12 @@ The repository does not define a canonical product target-locale list, rollout o
 - `src/soulmap/runtime/routing/framework_selector.py` invokes framework/intensity detector functions without passing the scope locale.
 - The selector's locale field is therefore a scope-phrase selector, not a global locale setting for all detectors.
 
+### Stage classification and conversation synthesis
+
+- `src/soulmap/runtime/routing/stage_detector.py` classifies recent user messages using keyword signals loaded by `src/soulmap/runtime/knowledge/stage_classifier.py`; the detector has no locale argument.
+- `src/soulmap/runtime/synthesis/conversation_synthesizer.py` matches explicit-request, cross-session request, and recurring-theme signals loaded by `src/soulmap/runtime/knowledge/synthesis_source.py`; the synthesizer has no locale argument.
+- Both surfaces therefore remain English-oriented independently of the scope classifier's optional `language` field.
+
 ### Generated-response validation and host boundary
 
 - `src/soulmap/runtime/guards/response_contract.py` checks structural response constraints.
