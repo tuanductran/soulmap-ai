@@ -90,8 +90,9 @@ script-preservation guard:
   outcome. Do not continue truncating to bare `zh` after removing `Hant`
   (or `Hans`), even if a generic `zh` entry exists.
 - Never map a request carrying `Hant` to `Hans`, or vice versa.
-- Never infer `zh-Hans` from bare `zh`. The generic `zh` identifier remains
-  ambiguous until a separate product and language-review decision resolves it.
+- Never infer `zh-Hans` or `zh-Hant` from bare `zh`. Until a separate
+  product and language-review decision resolves its meaning, bare `zh` must
+  take the typed unsupported-locale path rather than selecting either script.
 - Do not create region-specific contracts such as `es-MX` or `fr-CA`
   unless terminology, jurisdiction/resources, orthography, or delivery
   requires a distinct reviewed contract.
@@ -193,7 +194,9 @@ the implementation plan covers all of the following:
 4. Add table-driven locale tests for case variants, valid-but-unsupported
    tags, malformed tags, exact matches, approved aliases, region fallback,
    script preservation, no fallback from a script-specific request to bare
-    `zh` or a different script, and no silent cross-language fallback.
+    `zh` or a different script; verify bare `zh` is unsupported until its
+    target script is explicitly resolved; and verify no silent cross-language
+    fallback.
 5. Add NFC/NFD equivalence tests, including Vietnamese tone-mark sequences,
    plus negative tests proving that diacritics remain significant and
    compatibility characters are not folded.
