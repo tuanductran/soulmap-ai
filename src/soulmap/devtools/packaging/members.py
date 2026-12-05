@@ -144,6 +144,22 @@ def source_paths(repo_root: Path, *, include_plugin: bool) -> list[Path]:
     return sorted(set(paths))
 
 
+def _validate_skill_member(relative: str) -> None:
+    """Require shipped knowledge members to be visible Markdown content only."""
+    parts = PurePosixPath(relative).parts
+    hidden_parts = tuple(part for part in parts[1:] if part.startswith("."))
+    if hidden_parts:
+        raise ValueError(
+            "Hidden paths are not allowed in shipped skills: "
+            f"{relative}"
+        )
+    if PurePosixPath(relative).suffix.casefold() != ".md":
+        raise ValueError(
+            "Only Markdown files may ship from skills/: "
+            f"{relative}"
+        )
+
+
 def source_members(repo_root: Path, *, include_plugin: bool) -> set[str]:
     """Return the canonical set of members allowed in a shipped artifact."""
     patterns = load_distignore(repo_root)
@@ -152,6 +168,8 @@ def source_members(repo_root: Path, *, include_plugin: bool) -> set[str]:
         relative = path.relative_to(repo_root).as_posix()
         if is_ignored(relative, patterns):
             continue
+        if relative.startswith("skills/"):
+            _validate_skill_member(relative)
         if not is_safe_member_path(relative):
             raise ValueError(f"Unsafe package source path: {relative}")
         members.add(relative)
