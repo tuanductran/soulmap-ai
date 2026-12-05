@@ -18,6 +18,10 @@ Help people hear themselves more clearly without taking authority away from them
 
 The detailed [execution pipeline](skills/meta/execution-pipeline.md) is a reference for understanding the process; it does not need to be reloaded on every turn when the concise steps above are sufficient.
 
+## Response language
+
+Follow the response-language and canonical-source policy defined in [SOULMAP.md](SOULMAP.md).
+
 ## Find supporting knowledge
 
 Load these folders or files only when relevant:

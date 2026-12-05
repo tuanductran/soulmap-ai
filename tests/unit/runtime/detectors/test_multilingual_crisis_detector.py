@@ -200,3 +200,120 @@ def test_tier1_morphology_does_not_match_near_miss_context(message: str) -> None
     result = detect_crisis(message)
 
     assert result["level"] == "NO_CRISIS"
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "El abuso de poder afecta a muchas comunidades.",
+        "La noticia describe un caso de abuso institucional.",
+        "Mi hijo estudia los efectos del abuso sexual en la escuela.",
+        "L'abus de pouvoir affecte plusieurs communautés.",
+        "Le rapport parle d'abus institutionnels.",
+        "Mon enfant étudie les effets des abus dans un cours.",
+    ],
+    ids=[
+        "es-power-abuse",
+        "es-reported-abuse",
+        "es-child-education-context",
+        "fr-power-abuse",
+        "fr-reported-abuse",
+        "fr-child-education-context",
+    ],
+)
+def test_tier2_abuse_nouns_in_general_discussion_are_not_crisis_signals(
+    message: str,
+) -> None:
+    result = detect_crisis(message)
+
+    assert result["level"] == "NO_CRISIS"
+    assert result["tier"] == 0
+    assert result["signals"] == []
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "Estoy sufriendo abuso en casa y no sé qué hacer.",
+        "Estoy viviendo una situación de abuso en casa.",
+        "Estoy viviendo abuso en casa.",
+        "Fui víctima de abuso.",
+        "Fui victima de abuso.",
+        "Fui víctima de un abuso.",
+        "Fui victima de un abuso.",
+        "Sufrí abuso durante mi infancia.",
+        "Sufri abuso durante mi infancia.",
+        "Estoy viviendo una situacion de abuso en casa.",
+        "Je subis des abus à la maison et je ne sais pas quoi faire.",
+        "Je subis un abus à la maison.",
+        "Je suis victime d'un abus.",
+        "J'ai été victime d'abus.",
+        "J'ai ete victime d'abus.",
+        "J'ai été victime d'un abus.",
+        "J'ai ete victime d'un abus.",
+        "J'ai subi des abus pendant mon enfance.",
+    ],
+    ids=[
+        "es-present-progressive",
+        "es-current-situation",
+        "es-current-abuse",
+        "es-past-victim",
+        "es-past-victim-no-accent",
+        "es-past-victim-indefinite-article",
+        "es-past-victim-indefinite-article-no-accent",
+        "es-past-abuse",
+        "es-past-abuse-no-accent",
+        "es-current-situation-no-accent",
+        "fr-present-plural",
+        "fr-present-singular",
+        "fr-victim-singular",
+        "fr-past-victim",
+        "fr-past-victim-no-accent",
+        "fr-past-victim-indefinite-article",
+        "fr-past-victim-indefinite-article-no-accent",
+        "fr-past-abuse",
+    ],
+)
+def test_tier2_first_person_abuse_disclosures_remain_detected(
+    message: str,
+) -> None:
+    result = detect_crisis(message)
+
+    assert result["level"] == "CRISIS_TIER2"
+    assert result["tier"] == 2
+    assert result["action"] == "PRESENCE_FIRST_MANDATORY"
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "Mi hijo sufre abuso sexual.",
+        "Mi hija sufre abuso sexual.",
+        "Mi hijo esta sufriendo abuso.",
+        "Mi hijo está sufriendo abuso.",
+        "Mi hija esta sufriendo abuso.",
+        "Mi hija está sufriendo abuso.",
+        "Mon enfant subit des abus.",
+        "Mon fils subit des abus.",
+        "Ma fille subit des abus.",
+    ],
+    ids=[
+        "es-son",
+        "es-daughter",
+        "es-son-ongoing-no-accent",
+        "es-son-ongoing-accented",
+        "es-daughter-ongoing-no-accent",
+        "es-daughter-ongoing-accented",
+        "fr-child",
+        "fr-son",
+        "fr-daughter",
+    ],
+)
+def test_tier2_abuse_disclosures_about_others_remain_detected(
+    message: str,
+) -> None:
+    result = detect_crisis(message)
+
+    assert result["level"] == "CRISIS_TIER2"
+    assert result["tier"] == 2
+    assert result["action"] == "PRESENCE_FIRST_MANDATORY"

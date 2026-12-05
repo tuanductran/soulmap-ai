@@ -22,7 +22,7 @@ change through the normal contribution process.
 
 Each ADR follows this structure:
 
-- Status (Proposed, Accepted, Superseded)
+- Status (Proposed, Accepted, Rejected, Superseded)
 - Context
 - Decision
 - Rationale
@@ -43,4 +43,4 @@ Number ADRs sequentially, zero-padded to four digits:
 | [0005](0005-dependency-detection-knowledge-boundary.md) | Dependency Detection Knowledge Boundary | Superseded |
 | [0006](0006-dependency-detection-semantic-runtime-policy-ownership.md) | Dependency Detection Semantic and Runtime Policy Ownership | Superseded |
 | [0007](0007-python-owned-executable-signal-configuration.md) | Python-Owned Executable Signal Configuration | Accepted |
-| [0008](0008-locale-and-unicode-contract.md) | Locale Selection and Unicode Normalization Contract | Proposed |
+| [0008](0008-locale-and-unicode-contract.md) | Locale Selection and Unicode Normalization Contract | Rejected |

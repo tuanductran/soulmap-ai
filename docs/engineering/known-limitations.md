@@ -558,6 +558,26 @@ it is superseded by a newer ADR that explicitly replaces it.
 
 ## Language limitations
 
+### English-first response policy
+
+English is the canonical authoring language for SoulMap doctrine and shipped
+knowledge. The root Skill instructs the LLM to respond in the user's language
+unless the user requests another language. This model instruction does not
+make deterministic Python detectors multilingual and cannot establish how an
+external production host selects response language.
+
+The runtime retains selected crisis phrase packs for English, Vietnamese,
+Spanish, French, and Chinese, plus limited Vietnamese scope phrases. These
+are narrow safety-oriented signals, not comprehensive language support.
+Dependency detection, stage/framework detection, and response-content safety
+patterns remain predominantly English-oriented. Structural validation is
+language-neutral only where its implementation permits; punctuation-specific
+checks may not cover every writing system.
+
+Do not infer runtime locale from message language or location. Do not bulk
+translate the knowledge base or expand locale negotiation without a separate
+product requirement and engineering decision.
+
 ### What it is
 
 Crisis detection has curated phrase packs for five languages: English (`en`),
