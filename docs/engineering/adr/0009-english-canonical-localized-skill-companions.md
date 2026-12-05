@@ -36,7 +36,7 @@ layer offers a smaller first step while preserving English as the source of trut
 
 ## Decision
 
-### 1. Keep English canonical
+### Keep English canonical
 
 - English remains authoritative for doctrine, safety boundaries, framework selection,
   qualitative guidance, and the original meaning of every Skill.
@@ -45,7 +45,7 @@ layer offers a smaller first step while preserving English as the source of trut
 - When a localized text is abbreviated, ambiguous, or inconsistent with its English
   source, follow the English source and correct the translation.
 
-### 2. Ship localized Skills as Markdown
+### Ship localized Skills as Markdown
 
 - Localized knowledge belongs under `skills/locales/` and ships with the existing
   Markdown knowledge archive and Skill package.
@@ -60,7 +60,7 @@ layer offers a smaller first step while preserving English as the source of trut
   remain marked Partial until the relevant surfaces have actually been localized
   and verified.
 
-### 3. Translate meaning and adapt register, not product doctrine
+### Translate meaning and adapt register, not product doctrine
 
 - Translate from the canonical English source. Do not use literal word-for-word
   translation when it produces unnatural or misleading language.
@@ -77,7 +77,7 @@ layer offers a smaller first step while preserving English as the source of trut
 - Do not infer locale from IP, physical location, name, or timezone. Use the
   language visible in the current message or an explicit user preference.
 
-### 4. Preserve all behavioral invariants
+### Preserve all behavioral invariants
 
 Localized companions must preserve, without weakening or reinterpreting:
 
@@ -96,7 +96,7 @@ A companion may clarify idiomatic expression. It may not introduce new safety ru
 remove an existing prohibition, create a detector signal, alter runtime routing, or
 claim that a runtime capability exists.
 
-### 5. Keep Python and Markdown ownership separate
+### Keep Python and Markdown ownership separate
 
 - Markdown owns translated semantic knowledge, examples, domain language, and
   qualitative response guidance.
@@ -108,7 +108,7 @@ claim that a runtime capability exists.
 - A crisis phrase pack remains a phrase inventory, not a product-wide supported
   language declaration.
 
-### 6. No user-by-user review gate for derivative translations
+### No user-by-user review gate for derivative translations
 
 - A direct translation of already approved English guidance does not require the
   product owner to review every phrase or file.
@@ -124,7 +124,7 @@ claim that a runtime capability exists.
   be checked against current authoritative sources at the time they are used. Do not
   bake unverified country-specific claims into a translation.
 
-### 7. Load localized companions alongside selected canonical knowledge
+### Load localized companions alongside selected canonical knowledge
 
 The root Skill entrypoint and SOULMAP doctrine instruct the model to load the matching
 language companion when available. The selected English framework remains necessary
