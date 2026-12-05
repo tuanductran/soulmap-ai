@@ -1,6 +1,6 @@
 """Combine isolated per-language crisis signal packs for detection.
 
-Each supported language lives in its own ``soulmap.runtime.config.safety_<code>``
+Each registered crisis phrase pack lives in its own ``soulmap.runtime.config.safety_<code>``
 module so a pack can be reviewed, audited, or extended without touching any
 other language's signals. This module is the single place that imports every
 pack directly and combines them into the flat tuples ``crisis_detector.py``
@@ -81,7 +81,7 @@ from soulmap.runtime.config.safety_zh import (
     LANGUAGE_CODE as LANGUAGE_CODE_ZH,
 )
 
-SUPPORTED_LANGUAGES: tuple[str, ...] = (
+CRISIS_PACK_LANGUAGE_CODES: tuple[str, ...] = (
     LANGUAGE_CODE_EN,
     LANGUAGE_CODE_VI,
     LANGUAGE_CODE_ES,
