@@ -6,6 +6,12 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[3]
 LOCALE_ROOT = REPO_ROOT / "skills" / "locales"
 LOCALE_CODES = ("vi", "es", "fr", "zh")
+PRIMARY_FRAMEWORK_TERMS = {
+    "vi": "một framework chính",
+    "es": "exactamente un marco principal",
+    "fr": "un seul cadre principal",
+    "zh": "唯一主要框架",
+}
 
 
 def test_localized_skill_companion_set_is_explicit_and_complete() -> None:
@@ -28,13 +34,7 @@ def test_each_companion_declares_partial_derivative_coverage() -> None:
         assert marker.search(source), code
         assert "../../SOULMAP.md" in source
         assert "../meta/orchestration.md" in source
-        primary_framework_terms = {
-            "vi": "một framework chính",
-            "es": "exactamente un marco principal",
-            "fr": "un seul cadre principal",
-            "zh": "唯一主要框架",
-        }
-        assert primary_framework_terms[code] in source
+        assert PRIMARY_FRAMEWORK_TERMS[code] in source
 
 
 def test_locale_index_links_each_companion() -> None:
@@ -46,8 +46,10 @@ def test_locale_index_links_each_companion() -> None:
 
 def test_localized_companion_links_resolve_inside_shipped_knowledge() -> None:
     link_pattern = re.compile(r"\[[^\]]+\]\(([^)]+\.md)(?:#[^)]+)?\)")
+    paths = [LOCALE_ROOT / "README.md"]
+    paths.extend(LOCALE_ROOT / f"{code}.md" for code in LOCALE_CODES)
 
-    for path in [LOCALE_ROOT / "README.md", *(LOCALE_ROOT / f"{code}.md" for code in LOCALE_CODES)]:
+    for path in paths:
         source = path.read_text(encoding="utf-8")
         for target in link_pattern.findall(source):
             if target.startswith(("http://", "https://")):
