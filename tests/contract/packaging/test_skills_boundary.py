@@ -99,3 +99,10 @@ def test_ai_facing_placeholders_and_human_labels_remain_allowed() -> None:
         "Stage 1 and High emotional intensity are human-readable labels."
     )
     assert audit_markdown("skills/example.md", text) == []
+
+
+def test_build_content_audit_rejects_internal_self_declarations() -> None:
+    text = "This is an internal planning document, not shipped knowledge."
+    findings = audit_markdown("skills/example.md", text)
+
+    assert any("internal-only self-declaration" in finding for finding in findings)
