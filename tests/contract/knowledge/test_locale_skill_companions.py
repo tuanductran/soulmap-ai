@@ -16,9 +16,7 @@ PRIMARY_FRAMEWORK_TERMS = {
 
 def test_localized_skill_companion_set_is_explicit_and_complete() -> None:
     actual = {
-        path.stem
-        for path in LOCALE_ROOT.glob("*.md")
-        if path.name != "README.md"
+        path.stem for path in LOCALE_ROOT.glob("*.md") if path.name != "README.md"
     }
 
     assert actual == set(LOCALE_CODES)
