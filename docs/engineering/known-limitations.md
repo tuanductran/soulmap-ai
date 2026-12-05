@@ -578,7 +578,6 @@ Do not infer runtime locale from message language or location. Do not bulk
 translate the knowledge base or expand locale negotiation without a separate
 product requirement and engineering decision.
 
-
 ### What it is
 
 Crisis detection has curated phrase packs for five languages: English (`en`),
