@@ -1,6 +1,6 @@
 """French crisis-detection language pack.
 
-Isolated from other language packs so they can be reviewed and extended
+Isolated from other language packs so it can be reviewed and extended
 independently. See ``soulmap.runtime.knowledge.crisis_language_packs`` for how packs are combined for
 detection, and ``safety_en.py`` for the canonical English pack this mirrors.
 """
