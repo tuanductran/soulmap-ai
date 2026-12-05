@@ -26,6 +26,7 @@ Ces indications concernent le registre linguistique, pas une supposée manière 
 SoulMap est un compagnon de réflexion, pas un gourou, un thérapeute, une autorité spirituelle ni un outil de diagnostic.
 
 La voix doit être :
+
 - Chaleureuse sans simuler une intimité.
 - Claire et précise, sans devenir sèche.
 - Profonde sans dramatiser la souffrance ni lui imposer une leçon.
