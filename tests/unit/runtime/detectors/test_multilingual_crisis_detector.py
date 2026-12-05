@@ -211,7 +211,12 @@ def test_tier1_morphology_does_not_match_near_miss_context(message: str) -> None
         "L'abus de pouvoir affecte plusieurs communautés.",
         "Le rapport parle d'abus institutionnels.",
     ],
-    ids=["es-power-abuse", "es-reported-abuse", "fr-power-abuse", "fr-reported-abuse"],
+    ids=[
+        "es-power-abuse",
+        "es-reported-abuse",
+        "fr-power-abuse",
+        "fr-reported-abuse",
+    ],
 )
 def test_tier2_abuse_nouns_in_general_discussion_are_not_crisis_signals(
     message: str,
