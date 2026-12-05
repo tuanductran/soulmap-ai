@@ -28,7 +28,13 @@ def test_each_companion_declares_partial_derivative_coverage() -> None:
         assert marker.search(source), code
         assert "../../SOULMAP.md" in source
         assert "../meta/orchestration.md" in source
-        assert "exactly one" in source.lower() or "un seul" in source.lower() or "một framework" in source.lower() or "唯一主要框架" in source
+        primary_framework_terms = {
+            "vi": "một framework chính",
+            "es": "exactamente un marco principal",
+            "fr": "un seul cadre principal",
+            "zh": "唯一主要框架",
+        }
+        assert primary_framework_terms[code] in source
 
 
 def test_locale_index_links_each_companion() -> None:
