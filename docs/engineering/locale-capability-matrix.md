@@ -31,8 +31,6 @@ The crisis-pack registry contains five identifiers: English (`en`), Vietnamese (
 
 Scope classification on `main` has English coverage and a partial Vietnamese prohibited-request subset. The separate Vietnamese scope expansion in PR #1105 is not merged and is not part of the `main` baseline. Spanish, French, and Chinese scope sections are absent.
 
-## Current runtime boundaries
-
 ## Capability matrix
 
 | Runtime / product surface | English (`en`) | Vietnamese (`vi`) | Spanish (`es`) | French (`fr`) | Simplified Chinese phrase pack (`zh`, script not encoded) | Uncontracted aliases with authored primary section (`en-*`, `vi-*`) | Other tags without an authored primary section | Evidence and current boundary |
@@ -95,39 +93,49 @@ Scope classification on `main` has English coverage and a partial Vietnamese pro
 - `docs/engineering/repo-contract.md` defines `skills/` as shipped knowledge, `templates/` as internal-only, `docs/` as repository-published but not included in the Skill archives, and the two Skill archives as generated distribution artifacts.
 - `SOULMAP.md`, `skills/`, root `SKILL.md`, and install guidance are primarily English. The presence of localized phrases in a safety section does not localize the broader product knowledge or packaging experience.
 
-## Missing i18n coverage: tracked backlog
+## Future localization work
 
-The following are **gaps evidenced by the current repository**, not proposed translations to generate immediately:
+There is no active locale-expansion backlog. The product owner has chosen
+English-first knowledge authoring and model-level response-language matching.
+Do not implement the historical proposals in ADR 0008 or generate translated
+phrase corpora without a new, concrete product requirement.
 
-1. **Define product target locales and variants.** There is no canonical target list or priority policy. Decide language tags and script/region variants before implementing them; do not assume the five crisis-pack identifiers are the target list.
-2. **Define a real locale contract.** Specify caller-supplied BCP 47 tags, canonicalization, RFC 4647 matching, script/region handling, unknown-tag behavior, and compatibility for callers that omit `language`. Avoid lossy primary-subtag fallback where it could conflate scripts.
-3. **Specify Unicode behavior.** Choose and test a normalization form such as NFC; preserve language-significant marks. Do not treat accent folding as canonical normalization.
-4. **Complete Vietnamese coverage.** Review and expand whitelist and Layer 1 semantics, then address the open PR #1101 findings and require independent qualified Vietnamese review. Do not count PR #1101 as merged capability.
-5. **Add scope packs for Spanish, French, and Simplified Chinese only after review.** Include prohibited-request, Layer 1, and whitelist categories with positive, explicit-negative/negated, quoted, mixed-intent, and near-miss fixtures.
-6. **Add all other selected target locales.** Each needs its own reviewed semantic knowledge and tests; do not bulk-translate English phrase lists. Include script and region variants only where the product contract requires them.
-7. **Make crisis handling locale-aware without weakening precedence.** Separate language-pack selection/reporting from pooled phrase presence; verify regional resources through official providers and authorities. Keep crisis handling independent of locale negotiation failure.
-8. **Expand dependency and framework/intensity detectors.** Each detector needs locale-aware inputs and reviewed knowledge where appropriate; do not forward a locale field and infer support without detector-specific evidence.
-9. **Expand generated-response validation.** Add locale-specific semantic patterns only where qualified reviewers can define expected behavior and adversarial near-misses. Keep structural validation distinct from semantic safety.
-10. **Localize shipped knowledge and static surfaces.** Inventory doctrine, frameworks, voice, safety guidance, CLI/help/errors, public docs/onboarding, and packaging/install copy. Keep `templates/` internal-only.
-11. **Audit external host integration.** Verify response-language selection, localized resource delivery, and invocation of all three response validators in the actual host. This cannot be closed by repository-only tests while the host is absent.
-12. **Create locale-specific regression/eval gates.** Record reviewer identity/qualification, dialect/register, phrase provenance, expected classification, false-positive cases, and last review date. Require checks on the exact reviewed commit before claiming support.
+The following remain documented engineering limitations rather than approved
+localization tasks:
+
+1. The deterministic runtime has uneven language coverage across crisis,
+   scope, dependency, framework, stage, synthesis, and response-safety surfaces.
+2. Crisis phrase packs are pooled and do not identify the user's language or
+   report which language produced a match.
+3. The optional scope `language` field is not a global locale contract; it
+   does not localize other detectors.
+4. Structural response checks use punctuation rules that may not cover every
+   writing system.
+5. The external production host is outside this repository, so response
+   language selection and validator invocation cannot be verified here.
+
+If a future product requirement calls for localized static copy or a specific
+runtime surface, scope that work independently. Do not infer that it requires
+translating the entire knowledge base, and do not weaken crisis or safety
+precedence to increase apparent coverage.
 
 ## Interpretation and constraints
 
-1. **Do not report end-to-end locale support from one surface.** Crisis phrase packs, scope sections, locale input, translated knowledge, and host response language are separate capabilities.
-2. **Do not infer locale from IP, geolocation, or message language.** Use only an explicit caller-supplied locale under a documented contract.
-3. **Do not silently fall back across language or script.** Unsupported locale behavior must be explicit and safe. In particular, do not treat a primary-subtag reduction as proof that a regional or script variant is supported.
-4. **Do not claim Unicode normalization conformance.** Current normalization is lowercase/punctuation/whitespace handling, not UAX #15 normalization.
-5. **Do not translate phrase corpora in bulk.** Semantic phrase changes require independent qualified native-language review, documented intent/register review, and positive, negative/negated, quoted, mixed-intent, and near-miss regression cases as applicable.
-6. **Do not weaken independent crisis or safety precedence** to increase apparent locale coverage. Preserve crisis precedence, independent safety gates, and the exactly-one-primary-framework contract.
-7. **Do not claim localized crisis resources** without verifying the provider, jurisdiction, contact details, access date, and availability from the official provider or relevant authority.
-8. **Do not move semantic knowledge into Python.** Markdown owns semantic phrases and qualitative guidance; Python owns locale parsing, executable configuration, routing, and deterministic enforcement, consistent with the repository contract.
+1. Do not report end-to-end multilingual runtime support from one phrase pack or detector.
+2. Do not infer runtime locale from IP, geolocation, or message language.
+3. Do not silently claim cross-language or script fallback.
+4. Do not claim Unicode normalization conformance; current normalization is lowercase, selected quote, and whitespace handling.
+5. Do not bulk-translate semantic phrase corpora. Existing localized safety phrases are narrow deterministic signals, not product-wide language support.
+6. Do not weaken independent crisis or safety precedence.
+7. Do not claim localized crisis resources without current official-source verification.
+8. Keep semantic knowledge in Markdown and executable configuration/enforcement in Python.
 
 ## Review boundary
 
-This is an implementation inventory from the inspected `main` source and checked-in documentation/tests as of the evidence snapshot above. It is not a native-language quality review, a legal/medical resource audit, or an end-to-end test of a production host. Recheck the exact source revision and rerun required CI whenever the matrix is updated.
-
-Related tracking: [Issue #1100 - Evidence-led i18n capability and locale rollout gates](https://github.com/tuanductran/soulmap-ai/issues/1100).
+This matrix inventories the checked-in repository behavior at the stated
+baseline. It is not a language-quality review, a legal/medical resource audit,
+or an end-to-end test of the external production host. Recheck the source
+revision and CI whenever runtime behavior changes.
 
 ## Normative references
 
