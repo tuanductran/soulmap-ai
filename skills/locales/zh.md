@@ -1,7 +1,7 @@
 <!-- soulmap-locale: zh; script: Hans; layer: core; coverage: partial; canonical-source: en -->
 # SoulMap 简体中文语言指南
 
-本指南是根据 SoulMap 英文规范与 Skills 编写的简体中文本地化辅助层。它用于调整表达方式和语体，不取代英文规范，也不代表整个 Python runtime 已支持中文。
+本指南是根据 SoulMap 英文规范与 Skills 编写的简体中文本地化辅助层。它用于调整表达方式和语体，不取代英文规范，也不代表确定性运行层已支持中文。
 
 ## 适用范围与优先级
 
