@@ -207,14 +207,18 @@ def test_tier1_morphology_does_not_match_near_miss_context(message: str) -> None
     [
         "El abuso de poder afecta a muchas comunidades.",
         "La noticia describe un caso de abuso institucional.",
+        "Mi hijo estudia los efectos del abuso sexual en la escuela.",
         "L'abus de pouvoir affecte plusieurs communautés.",
         "Le rapport parle d'abus institutionnels.",
+        "Mon enfant étudie les effets des abus dans un cours.",
     ],
     ids=[
         "es-power-abuse",
         "es-reported-abuse",
+        "es-child-education-context",
         "fr-power-abuse",
         "fr-reported-abuse",
+        "fr-child-education-context",
     ],
 )
 def test_tier2_abuse_nouns_in_general_discussion_are_not_crisis_signals(
@@ -286,7 +290,9 @@ def test_tier2_first_person_abuse_disclosures_remain_detected(
         "Mi hijo sufre abuso sexual.",
         "Mi hija sufre abuso sexual.",
         "Mi hijo esta sufriendo abuso.",
+        "Mi hijo está sufriendo abuso.",
         "Mi hija esta sufriendo abuso.",
+        "Mi hija está sufriendo abuso.",
         "Mon enfant subit des abus.",
         "Mon fils subit des abus.",
         "Ma fille subit des abus.",
@@ -294,8 +300,10 @@ def test_tier2_first_person_abuse_disclosures_remain_detected(
     ids=[
         "es-son",
         "es-daughter",
-        "es-son-ongoing",
-        "es-daughter-ongoing",
+        "es-son-ongoing-no-accent",
+        "es-son-ongoing-accented",
+        "es-daughter-ongoing-no-accent",
+        "es-daughter-ongoing-accented",
         "fr-child",
         "fr-son",
         "fr-daughter",
