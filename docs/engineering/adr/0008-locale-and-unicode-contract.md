@@ -1,5 +1,5 @@
 ---
-status: Rejected
+status: Superseded
 date: 2026-12-04
 related:
   - Issue #1100
