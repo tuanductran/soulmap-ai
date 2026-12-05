@@ -235,6 +235,8 @@ def test_tier2_abuse_nouns_in_general_discussion_are_not_crisis_signals(
         "Estoy viviendo abuso en casa.",
         "Fui víctima de abuso.",
         "Fui victima de abuso.",
+        "Fui víctima de un abuso.",
+        "Fui victima de un abuso.",
         "Sufrí abuso durante mi infancia.",
         "Sufri abuso durante mi infancia.",
         "Estoy viviendo una situacion de abuso en casa.",
@@ -243,6 +245,8 @@ def test_tier2_abuse_nouns_in_general_discussion_are_not_crisis_signals(
         "Je suis victime d'un abus.",
         "J'ai été victime d'abus.",
         "J'ai ete victime d'abus.",
+        "J'ai été victime d'un abus.",
+        "J'ai ete victime d'un abus.",
         "J'ai subi des abus pendant mon enfance.",
     ],
     ids=[
@@ -251,6 +255,8 @@ def test_tier2_abuse_nouns_in_general_discussion_are_not_crisis_signals(
         "es-current-abuse",
         "es-past-victim",
         "es-past-victim-no-accent",
+        "es-past-victim-indefinite-article",
+        "es-past-victim-indefinite-article-no-accent",
         "es-past-abuse",
         "es-past-abuse-no-accent",
         "es-current-situation-no-accent",
@@ -259,10 +265,43 @@ def test_tier2_abuse_nouns_in_general_discussion_are_not_crisis_signals(
         "fr-victim-singular",
         "fr-past-victim",
         "fr-past-victim-no-accent",
+        "fr-past-victim-indefinite-article",
+        "fr-past-victim-indefinite-article-no-accent",
         "fr-past-abuse",
     ],
 )
 def test_tier2_first_person_abuse_disclosures_remain_detected(
+    message: str,
+) -> None:
+    result = detect_crisis(message)
+
+    assert result["level"] == "CRISIS_TIER2"
+    assert result["tier"] == 2
+    assert result["action"] == "PRESENCE_FIRST_MANDATORY"
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "Mi hijo sufre abuso sexual.",
+        "Mi hija sufre abuso sexual.",
+        "Mi hijo esta sufriendo abuso.",
+        "Mi hija esta sufriendo abuso.",
+        "Mon enfant subit des abus.",
+        "Mon fils subit des abus.",
+        "Ma fille subit des abus.",
+    ],
+    ids=[
+        "es-son",
+        "es-daughter",
+        "es-son-ongoing",
+        "es-daughter-ongoing",
+        "fr-child",
+        "fr-son",
+        "fr-daughter",
+    ],
+)
+def test_tier2_abuse_disclosures_about_others_remain_detected(
     message: str,
 ) -> None:
     result = detect_crisis(message)
