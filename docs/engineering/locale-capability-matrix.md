@@ -55,7 +55,7 @@ Scope classification on `main` has English coverage and a partial Vietnamese pro
 - `src/soulmap/runtime/knowledge/scope_source.py` validates a BCP-47-style tag, reduces it to the primary subtag, and selects one authored Markdown section. It raises when that section is missing and scope loading is reached; the selector's Tier 1 crisis override returns before scope loading.
 - `src/soulmap/runtime/routing/scope_classifier.py` passes the optional language to the scope source. When omitted, it loads all authored sections to preserve legacy safety coverage.
 - `skills/safety/whitelist-blacklist-system.md` is the semantic source. On `main`, the Vietnamese section documents only limited prohibited-request coverage.
-- `src/soulmap/runtime/knowledge/crisis_language_packs.py` defines `SUPPORTED_LANGUAGES`; `tests/unit/runtime/detectors/test_multilingual_crisis_detector.py` asserts the exact five-tag set `en`, `vi`, `es`, `fr`, `zh`. The constant name must not be interpreted as end-to-end locale support.
+- `src/soulmap/runtime/knowledge/crisis_language_packs.py` defines `CRISIS_PACK_LANGUAGE_CODES`; `tests/unit/runtime/detectors/test_multilingual_crisis_detector.py` asserts the exact five-tag set `en`, `vi`, `es`, `fr`, `zh`. These identifiers describe crisis phrase-pack inventory only, not Skills localization, locale negotiation, or end-to-end language support.
 - Relevant tests include `tests/unit/runtime/knowledge/test_scope_source.py`, `tests/regression/test_vietnamese_safety_phrases.py`, and `tests/regression/test_routing_safety_gate.py`.
 
 ### Crisis detection and resources
