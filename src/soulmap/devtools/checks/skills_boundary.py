@@ -25,6 +25,12 @@ _FORBIDDEN_TEXT = (
     "pytest",
     "python -m",
 )
+_INTERNAL_SELF_DECLARATIONS = (
+    "internal planning document",
+    "this is an internal",
+    "internal-only",
+    "not for public",
+)
 _FORBIDDEN_LANGUAGES = re.compile(
     r"(?<![A-Za-z0-9_])"
     r"(?:python|javascript|typescript|java|c[+]{2}|c#|ruby|php|swift|kotlin|"
@@ -72,6 +78,16 @@ def audit_markdown(relative_path: str | Path, text: str) -> list[str]:
 
     rel = Path(relative_path)
     findings: list[str] = []
+
+    if rel.parts and rel.parts[0].casefold() == "skills":
+        lowered = text.casefold()
+        for declaration in _INTERNAL_SELF_DECLARATIONS:
+            start = lowered.find(declaration)
+            if start >= 0:
+                line_no = text.count("\n", 0, start) + 1
+                findings.append(
+                    f"{rel}:{line_no}: internal-only self-declaration: {declaration!r}"
+                )
 
     for match in _IMPLEMENTATION_IDENTIFIER.finditer(text):
         line_no = text.count("\n", 0, match.start()) + 1
