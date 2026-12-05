@@ -2,7 +2,7 @@
 
 **Evidence snapshot:** 2026-12-05  
 **Last reviewed:** 2026-12-05  
-**Baseline:** `main` at `b9cd76879ddb61725e056a51bed40cbefb4bddfb`  
+**Baseline:** `main` at `535c8249a2cad4ccf7caa41b16e642d9eca1ede4`  
 **Purpose:** Describe the repository's English-canonical authoring policy, localized semantic knowledge, and the actual language-dependent behavior of deterministic runtime surfaces. This matrix is not an end-to-end language-support guarantee.
 
 ## Product language policy
