@@ -1,4 +1,5 @@
 <!-- soulmap-locale: es; layer: core; coverage: partial; canonical-source: en -->
+
 # Guía de idioma español de SoulMap
 
 Esta guía es una capa localizada en español, derivada de la doctrina y de las Skills canónicas en inglés. Adapta la expresión y el registro sin sustituir las fuentes inglesas ni afirmar que todo el runtime funciona en español.
