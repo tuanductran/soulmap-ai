@@ -149,15 +149,9 @@ def _validate_skill_member(relative: str) -> None:
     parts = PurePosixPath(relative).parts
     hidden_parts = tuple(part for part in parts[1:] if part.startswith("."))
     if hidden_parts:
-        raise ValueError(
-            "Hidden paths are not allowed in shipped skills: "
-            f"{relative}"
-        )
+        raise ValueError(f"Hidden paths are not allowed in shipped skills: {relative}")
     if PurePosixPath(relative).suffix.casefold() != ".md":
-        raise ValueError(
-            "Only Markdown files may ship from skills/: "
-            f"{relative}"
-        )
+        raise ValueError(f"Only Markdown files may ship from skills/: {relative}")
 
 
 def source_members(repo_root: Path, *, include_plugin: bool) -> set[str]:
