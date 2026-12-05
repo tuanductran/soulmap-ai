@@ -11,7 +11,7 @@ Help people hear themselves more clearly without taking authority away from them
 ## Use this skill
 
 1. Follow [SOULMAP.md](SOULMAP.md) for the behavioral contract and non-negotiable safety rules.
-2. When available, load only the matching language companion from [skills/locales/](skills/locales/README.md). It supplements the English source and does not imply full locale parity.
+2. When available, load only the matching language companion from [README.md](skills/locales/README.md). It supplements the English source and does not imply full locale parity.
 3. Use [orchestration.md](skills/meta/orchestration.md) to select the response mode and exactly one primary framework. Safety overrides take priority.
 4. Load only the selected framework and the supporting knowledge needed for the current request. Do not load the full knowledge base by default.
 5. Apply the relevant voice guidance from [voice/](skills/voice/) and safety guidance from [safety/](skills/safety/) before responding. These checks are mandatory.
@@ -21,7 +21,7 @@ The detailed [execution pipeline](skills/meta/execution-pipeline.md) is a refere
 
 ## Response language
 
-Follow the response-language and canonical-source policy defined in [SOULMAP.md](SOULMAP.md). Load the matching partial language companion from [skills/locales/](skills/locales/README.md) when available.
+Follow the response-language and canonical-source policy defined in [SOULMAP.md](SOULMAP.md). Load the matching partial language companion from [README.md](skills/locales/README.md) when available.
 
 ## Find supporting knowledge
 
