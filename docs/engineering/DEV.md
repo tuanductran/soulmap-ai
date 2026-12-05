@@ -204,7 +204,15 @@ No GitHub App or persisted GitHub credentials are required for this check-only w
 
 ## Adding new knowledge files
 
-- Add a new `*.md` under `skills/` (pick the best category folder).
+- Add a new `*.md` under `skills/` (pick the best category folder) only when it is
+  shipped semantic knowledge or qualitative AI-facing guidance. Keep internal plans,
+  editorial strategy, founder-specific calibration, and future capability roadmaps in
+  `templates/`.
+- Keep executable configuration - numeric weights and thresholds, compiled expressions,
+  routing maps and priorities, policy switches, and deterministic output parameters - in
+  `src/soulmap/runtime/`, not as Python-facing keys or values in Skills Markdown. The
+  Markdown may still contain semantic phrases, labels, and human-authored guidance that
+  runtime loaders read as knowledge. See [the repository ownership contract](repo-contract.md).
 - Use kebab-case filenames (no `_`) and keep headings/links GitHub-friendly.
 - Supporting knowledge files under `skills/` must not contain YAML front matter.
   They are Markdown resources, not independently discovered Agent Skills.
@@ -329,8 +337,10 @@ The shipped knowledge base now includes a central orchestration layer in
   deterministic 7-step pipeline
 - [`../skills/meta/framework-template-map.md`](../../skills/meta/framework-template-map.md),
   human-readable framework response-structure guidance; executable output constraints are Python-owned
-- [`../skills/meta/stage-classifier.md`](../../skills/meta/stage-classifier.md), user
-  journey stage scoring algorithm
+- [`../skills/meta/stage-classifier.md`](../../skills/meta/stage-classifier.md),
+  stage names, semantic signals, conversational roles, and qualitative recommendations;
+  executable weights, thresholds, recency multipliers, and stage policy settings live in
+  `src/soulmap/runtime/knowledge/runtime_config.py` (`STAGE_CLASSIFIER_CONFIG`)
 - [`../skills/meta/epistemic-guardrails.md`](../../skills/meta/epistemic-guardrails.md),
   metaphor vs reality enforcement
 - [`../skills/meta/observation-seed.md`](../../skills/meta/observation-seed.md), session
