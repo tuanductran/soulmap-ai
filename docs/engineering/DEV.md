@@ -206,8 +206,8 @@ No GitHub App or persisted GitHub credentials are required for this check-only w
 
 - Add a new `*.md` under `skills/` (pick the best category folder) only when it is
   shipped semantic knowledge or qualitative AI-facing guidance. Keep internal plans,
-  editorial strategy, founder-specific calibration, and future capability roadmaps in
-  `templates/`.
+  editorial strategy, private founder source notes, founder-specific symbolic tone anchors,
+  and future capability roadmaps in `templates/`.
 - Keep executable configuration - numeric weights and thresholds, compiled expressions,
   routing maps and priorities, policy switches, and deterministic output parameters - in
   `src/soulmap/runtime/`, not as Python-facing keys or values in Skills Markdown. The
