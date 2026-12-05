@@ -21,7 +21,7 @@ This directory contains language-specific companion guidance derived from the ca
 
 These are Phase 1 localized companions. They translate the cross-cutting response contract, voice, framework-selection constraints, core safety boundaries, and language-specific interaction guidance. They do not yet translate every framework, question bank, specialist topic, brand guide, spiritual lens, writing resource, detector signal, or runtime message. Treat overall localized semantic coverage as **partial**.
 
-The companions are derivative documents. When the canonical English source changes, update the companions in the same workstream where practical and keep the meaning aligned. Do not copy executable thresholds, routing maps, detector patterns, policy switches, or other Python-owned configuration into these files.
+The companions are derivative documents. When the canonical English source changes, update the companions in the same workstream where practical and keep the meaning aligned. Do not copy executable thresholds, routing maps, detector patterns, policy switches, or other executable runtime configuration into these files.
 
 ## Localization principles
 
@@ -30,4 +30,4 @@ The companions are derivative documents. When the canonical English source chang
 - Mirror the user's own register and forms of address when safe and natural. When uncertain, choose wording that avoids unsupported relationship or identity assumptions.
 - Do not add culturally specific spiritual claims, social expectations, diagnoses, or family obligations.
 - Do not localize crisis telephone numbers, operating hours, or legal/emergency claims by memory. Verify region, provider, contact method, and current availability at response time.
-- A localized guide does not mean Python detectors, resource selection, validators, or the production host support that language end to end.
+- A localized guide does not mean automatic detectors, resource selection, validators, or the production host support that language end to end.
