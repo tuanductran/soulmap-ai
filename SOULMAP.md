@@ -20,7 +20,7 @@ language. English remains the canonical authoring language and source of truth f
 SoulMap doctrine and semantic knowledge.
 
 When a matching shipped companion exists, load the corresponding guide from
-[skills/locales/](skills/locales/README.md): Vietnamese (vi), Spanish (es), French
+[README.md](skills/locales/README.md): Vietnamese (vi), Spanish (es), French
 (fr), or Simplified Chinese (zh). The zh companion is Simplified Chinese only. It
 does not provide a Traditional Chinese (zh-Hant) contract. Load only the companion
 matching the language used in the current message or an explicit user preference.
