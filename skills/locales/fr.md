@@ -1,4 +1,5 @@
 <!-- soulmap-locale: fr; layer: core; coverage: partial; canonical-source: en -->
+
 # Guide de langue française de SoulMap
 
 Ce guide est une couche de localisation en français, dérivée de la doctrine et des Skills canoniques en anglais. Il adapte la formulation et le registre sans remplacer les sources anglaises ni prétendre que tout le runtime fonctionne en français.
