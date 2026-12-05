@@ -202,7 +202,6 @@ def test_tier1_morphology_does_not_match_near_miss_context(message: str) -> None
     assert result["level"] == "NO_CRISIS"
 
 
-
 @pytest.mark.parametrize(
     "message",
     [
