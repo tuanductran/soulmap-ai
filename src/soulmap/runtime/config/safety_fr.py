@@ -52,7 +52,6 @@ CRISIS_TIER2: tuple[str, ...] = (
     "j'ai été victime d'abus",
     "j'ai ete victime d'abus",
     "j'ai subi des abus",
-    "j'ai subi des abus",
     "il m'a fait du mal",
     "elle m'a fait du mal",
     "violence a la maison",
