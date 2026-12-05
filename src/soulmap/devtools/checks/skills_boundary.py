@@ -86,8 +86,7 @@ def audit_markdown(relative_path: str | Path, text: str) -> list[str]:
             if start >= 0:
                 line_no = text.count("\n", 0, start) + 1
                 findings.append(
-                    f"{rel}:{line_no}: internal-only self-declaration: "
-                    f"{declaration!r}"
+                    f"{rel}:{line_no}: internal-only self-declaration: {declaration!r}"
                 )
 
     for match in _IMPLEMENTATION_IDENTIFIER.finditer(text):
