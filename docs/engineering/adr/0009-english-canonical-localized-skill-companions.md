@@ -126,7 +126,7 @@ claim that a runtime capability exists.
 
 ### Load localized companions alongside selected canonical knowledge
 
-The root Skill entrypoint and SOULMAP doctrine instruct the model to load the matching
+The root Skill entrypoint and SoulMap doctrine instruct the model to load the matching
 language companion when available. The selected English framework remains necessary
 until its own localized source exists. Load only the companion for the user's current
 language, not all locale documents.
