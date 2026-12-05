@@ -44,3 +44,4 @@ Number ADRs sequentially, zero-padded to four digits:
 | [0006](0006-dependency-detection-semantic-runtime-policy-ownership.md) | Dependency Detection Semantic and Runtime Policy Ownership | Superseded |
 | [0007](0007-python-owned-executable-signal-configuration.md) | Python-Owned Executable Signal Configuration | Accepted |
 | [0008](0008-locale-and-unicode-contract.md) | Locale Selection and Unicode Normalization Contract | Rejected |
+| [0009](0009-english-canonical-localized-skill-companions.md) | English Canonical Knowledge with Localized Skill Companions | Accepted |
