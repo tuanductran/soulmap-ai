@@ -22,11 +22,11 @@ def _create_minimal_package(root: Path) -> None:
 
 @pytest.mark.parametrize(
     ("relative_path", "expected_message"),
-    (
+    [
         ("skills/extra.txt", "Only Markdown files"),
         ("skills/config.json", "Only Markdown files"),
         ("skills/.internal/notes.md", "Hidden paths"),
-    ),
+    ],
 )
 def test_shipped_skill_members_must_be_visible_markdown(
     tmp_path: Path,
