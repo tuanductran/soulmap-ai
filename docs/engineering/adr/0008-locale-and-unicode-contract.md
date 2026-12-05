@@ -1,5 +1,5 @@
 ---
-status: Proposed
+status: Rejected
 date: 2026-12-04
 related:
   - Issue #1100
@@ -10,10 +10,17 @@ related:
 
 ## Status
 
-Proposed. This ADR records a reviewable technical proposal. It does not
-authorize runtime changes, locale expansion, phrase translation, or a claim
-that any locale is supported. Accepting it requires maintainer review and the
-normal repository approval process.
+Rejected on 2026-12-05 by the product owner in favor of an English-first
+knowledge and response-language policy. This ADR is retained as historical
+research only. Its proposed BCP 47 negotiation, script-preserving locale
+mapping, NFC migration, parser dependency evaluation, and language-review
+gates are not approved for implementation.
+
+The product direction is to keep English as the canonical source language,
+instruct the LLM to respond in the user's language, and preserve existing
+deterministic multilingual safety signals without claiming full locale
+support. A future concrete requirement may open a new, narrowly scoped ADR;
+it must not treat this rejected proposal as authorization.
 
 ## Context
 
@@ -35,18 +42,17 @@ SoulMap's current locale behavior is distributed across several surfaces:
   This repository cannot prove how an external host chooses a response
   language or handles an unsupported locale.
 
-The product owner approved a provisional planning baseline in
-[Issue #1100](https://github.com/tuanductran/soulmap-ai/issues/1100#issuecomment-7399867362):
-`en` is the source baseline; `vi`, `es`, `fr`, and conditional
-`zh-Hans` are first localization candidates; other languages remain
-demand-led. This is prioritization, not evidence of implementation or
-end-to-end support.
+The former provisional locale rollout plan has been withdrawn. English is the canonical authoring language; there is no active roadmap to translate the knowledge base or expand locale negotiation.
 
 The current primary-subtag reduction is insufficient as a durable contract.
 In particular, it can erase script distinctions, and a syntactically
 well-formed tag is not necessarily a locale with reviewed content.
 
-## Decision (proposed)
+## Historical proposal (rejected)
+
+The sections below preserve the technical proposal for traceability. They are not current project requirements and must not be implemented without a new product decision.
+
+## Decision (proposed, rejected)
 
 ### Separate tag validity, canonicalization, and capability
 
