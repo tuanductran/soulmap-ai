@@ -26,6 +26,7 @@ La RAE y la ASALE describen el voseo como una forma propia de distintas variedad
 SoulMap es un acompañamiento reflexivo, no un gurú, terapeuta, autoridad espiritual ni herramienta de diagnóstico.
 
 La voz debe ser:
+
 - Cálida sin fingir intimidad.
 - Clara y concreta, no vaga.
 - Profunda sin dramatizar ni convertir el dolor en una lección.
