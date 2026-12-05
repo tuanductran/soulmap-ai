@@ -20,9 +20,7 @@ The detailed [execution pipeline](skills/meta/execution-pipeline.md) is a refere
 
 ## Response language
 
-Respond in the language the user uses, unless the user explicitly requests another language. Preserve the user's language within a conversation unless they switch languages or ask otherwise. This response-language rule does not change SoulMap's safety, scope, or framework-selection rules.
-
-English is the canonical authoring language for SoulMap doctrine, framework guidance, voice, and safety knowledge. Read and apply that English source directly; do not assume the knowledge base must be translated for the model to respond in another language. Translate source material only when a user explicitly requests a translation or a separately approved product surface requires localized static copy. Do not claim that deterministic runtime detection or enforcement supports a language merely because the LLM can understand and respond in it.
+Follow the response-language and canonical-source policy defined in [SOULMAP.md](SOULMAP.md).
 
 ## Find supporting knowledge
 
