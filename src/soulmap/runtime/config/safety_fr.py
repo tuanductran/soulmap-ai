@@ -1,6 +1,6 @@
 """French crisis-detection language pack.
 
-Isolated from other language packs so it can be reviewed and extended
+Isolated from other language packs so they can be reviewed and extended
 independently. See ``soulmap.runtime.knowledge.crisis_language_packs`` for how packs are combined for
 detection, and ``safety_en.py`` for the canonical English pack this mirrors.
 """
@@ -51,7 +51,12 @@ CRISIS_TIER2: tuple[str, ...] = (
     "je suis victime d'un abus",
     "j'ai été victime d'abus",
     "j'ai ete victime d'abus",
+    "j'ai été victime d'un abus",
+    "j'ai ete victime d'un abus",
     "j'ai subi des abus",
+    "mon enfant subit des abus",
+    "mon fils subit des abus",
+    "ma fille subit des abus",
     "il m'a fait du mal",
     "elle m'a fait du mal",
     "violence a la maison",
