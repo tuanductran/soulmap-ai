@@ -200,3 +200,42 @@ def test_tier1_morphology_does_not_match_near_miss_context(message: str) -> None
     result = detect_crisis(message)
 
     assert result["level"] == "NO_CRISIS"
+
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "El abuso de poder afecta a muchas comunidades.",
+        "La noticia describe un caso de abuso institucional.",
+        "L'abus de pouvoir affecte plusieurs communautés.",
+        "Le rapport parle d'abus institutionnels.",
+    ],
+    ids=["es-power-abuse", "es-reported-abuse", "fr-power-abuse", "fr-reported-abuse"],
+)
+def test_tier2_abuse_nouns_in_general_discussion_are_not_crisis_signals(
+    message: str,
+) -> None:
+    result = detect_crisis(message)
+
+    assert result["level"] == "NO_CRISIS"
+    assert result["tier"] == 0
+    assert result["signals"] == []
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "Estoy sufriendo abuso en casa y no sé qué hacer.",
+        "Je subis des abus à la maison et je ne sais pas quoi faire.",
+    ],
+    ids=["es-first-person-abuse", "fr-first-person-abuse"],
+)
+def test_tier2_first_person_abuse_disclosures_remain_detected(
+    message: str,
+) -> None:
+    result = detect_crisis(message)
+
+    assert result["level"] == "CRISIS_TIER2"
+    assert result["tier"] == 2
+    assert result["action"] == "PRESENCE_FIRST_MANDATORY"
