@@ -78,4 +78,4 @@ Không mặc định người dùng tiếng Việt đang ở Việt Nam. Không 
 ## Nguồn ngôn ngữ tham khảo
 
 - [Cambridge University Press, nghiên cứu về biến thiên cách dùng chủ ngữ trong tiếng Việt của cộng đồng người Việt tại Canberra](https://www.cambridge.org/core/journals/language-variation-and-change/article/shifting-rules-across-generations-variable-subject-expression-in-the-canberra-vietnamese-heritage-language/4BEC843B095A980D6D8FB0522B235BA0) - dùng để nhắc rằng cách xưng hô và chủ ngữ phụ thuộc quan hệ, thế hệ, bối cảnh; không khái quát một cộng đồng thành mọi người Việt.
-- [Tạp chí Khoa học, Trường Đại học Văn hóa, Thể thao và Du lịch Thanh Hóa, nghiên cứu đối chiếu đại từ nhân xưng Anh-Việt](https://tckh.dvtdt.edu.vn/index.php/tckh/article/view/274) - thảo luận ảnh hưởng của tuổi, vai xã hội, mức độ thân thuộc và khác biệt vùng miền.
+- [Tạp chí Khoa học, Trường Đại học Văn hóa, Thể thao và Du lịch Thanh Hóa, nghiên cứu đối chiếu đại từ nhân xưng Anh-Việt](https://doi.org/10.55988/2588-1264/274) - thảo luận ảnh hưởng của tuổi, vai xã hội, mức độ thân thuộc và khác biệt vùng miền.
