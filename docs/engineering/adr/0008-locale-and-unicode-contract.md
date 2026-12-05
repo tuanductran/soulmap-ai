@@ -1,5 +1,5 @@
 ---
-status: Superseded
+status: Rejected
 date: 2026-12-04
 related:
   - Issue #1100
@@ -17,10 +17,10 @@ mapping, NFC migration, parser dependency evaluation, and language-review
 gates are not approved for implementation.
 
 The product direction is to keep English as the canonical source language,
-instruct the LLM to respond in the user's language, and preserve existing
-deterministic multilingual safety signals without claiming full locale
-support. A future concrete requirement may open a new, narrowly scoped ADR;
-it must not treat this rejected proposal as authorization.
+instruct the LLM to respond in the user's language, and preserve the existing
+deterministic multilingual safety layer without claiming full locale support.
+A future concrete requirement may open a new, narrowly scoped ADR; it must not
+treat this rejected proposal as authorization.
 
 ## Context
 
@@ -262,7 +262,7 @@ or acceptable false-positive behavior.
 
 ## Consequences
 
-If accepted:
+If this historical proposal had been accepted:
 
 - Runtime locale behavior becomes explicit and testable rather than relying
   on primary-subtag reduction.
@@ -275,8 +275,9 @@ If accepted:
   will avoid overstating safety coverage or silently borrowing another
   language's semantics.
 
-If rejected or amended, update this ADR before implementing locale negotiation
-or changing shared Unicode normalization behavior.
+This proposal is rejected and does not authorize locale negotiation or shared
+Unicode normalization changes. Any future work requires a new, explicitly
+approved ADR and scoped implementation plan.
 
 ## References
 
