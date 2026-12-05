@@ -3,7 +3,7 @@
 **Evidence snapshot:** 2026-12-05  
 **Last reviewed:** 2026-12-05  
 **Baseline:** `main` at `b9cd76879ddb61725e056a51bed40cbefb4bddfb`  
-**Purpose:** Describe the repository's English-first authoring policy and the actual language-dependent behavior of deterministic runtime surfaces. This matrix is not an end-to-end language-support guarantee.
+**Purpose:** Describe the repository's English-canonical authoring policy, localized semantic knowledge, and the actual language-dependent behavior of deterministic runtime surfaces. This matrix is not an end-to-end language-support guarantee.
 
 ## Product language policy
 
@@ -23,9 +23,11 @@ These statuses do not describe the LLM's general language ability. They do not i
 
 ## Existing language data
 
-The crisis-pack registry contains five identifiers: English (`en`), Vietnamese (`vi`), Spanish (`es`), French (`fr`), and Chinese (`zh`). The Chinese pack describes Simplified Chinese, but its identifier does not encode a script subtag. These are phrase-pack identifiers only, not a supported-locale list.
+The crisis-pack registry contains five crisis phrase-pack codes: English (`en`), Vietnamese (`vi`), Spanish (`es`), French (`fr`), and Simplified Chinese (`zh`). These are phrase-pack identifiers only, not a supported-locale list.
 
-Scope classification on `main` has English coverage and a partial Vietnamese prohibited-request subset. The separate Vietnamese scope expansion in PR #1105 is not merged and is not part of the `main` baseline. Spanish, French, and Chinese scope sections are absent.
+The shipped `skills/locales/` directory now contains Phase 1 companion guidance for Vietnamese, Spanish, French, and Simplified Chinese. These companions localize shared doctrine, response structure, voice, core safety boundaries, and language-register guidance. They do not yet translate every framework, question bank, specialist topic, detector signal, or runtime message. Their overall semantic coverage is Partial.
+
+Scope classification on `main` has English coverage and a partial Vietnamese prohibited-request subset. Spanish, French, and Chinese scope sections are absent.
 
 ## Capability matrix
 
@@ -42,7 +44,7 @@ Scope classification on `main` has English coverage and a partial Vietnamese pro
 | Framework and emotional-intensity detectors | Partial | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | The selector invokes framework and intensity detector functions without forwarding the optional scope `language`. Their knowledge and tests are primarily English-oriented. A locale-aware scope classifier does not make grief, intensity, direction, framework, or other detector surfaces locale-aware. |
 | Generated-response semantic safety validation | Partial | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | Structural response validation is language-neutral in intent, not semantic locale support. Content-level response safety patterns and banned-vocabulary checks are primarily English-oriented. The production LLM host/delivery adapter is outside this repository, so the repo cannot prove that an external host invokes all validators before every live response. |
 | Generated-response structural validation | Partial | Partial | Partial | Partial | Partial | Partial | Partial | Checks such as response shape and bullet constraints are mostly language-independent mechanics, but punctuation handling is ASCII-only: question counting recognizes `?`, and sentence splitting recognizes `[.!?]`. Fullwidth Chinese punctuation such as `？` and `。` is not counted by these checks. Do not treat this row as semantic safety or localized response quality. |
-| Shipped semantic knowledge, framework guidance, voice, and safety wording | Partial | Partial | Unsupported | Unsupported | Unsupported | Partial | Unsupported | `SOULMAP.md` and shipped `skills/` content are predominantly English. Vietnamese has a limited safety phrase section, not a complete translation of doctrine, frameworks, voice, or safety knowledge. Region aliases that resolve to English or Vietnamese sections inherit those same incomplete knowledge boundaries. |
+| Shipped semantic knowledge, framework guidance, voice, and safety wording | Partial | Partial | Partial | Partial | Partial | Partial | Unsupported | English remains canonical. Phase 1 locale companions provide translated cross-cutting doctrine, voice, response structure, core safety wording, and register guidance for vi, es, fr, and Simplified Chinese. Framework-specific guidance, specialist domains, question banks, detector semantics, and some safety knowledge remain English-only or incomplete. A companion is not end-to-end language support. |
 | CLI, operator guidance, errors, and static user-facing copy | Partial | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | CLI/runtime explanations, errors, and repository operator guidance are primarily English. There is no complete localized CLI/static-copy surface or locale negotiation contract. Host-generated response language is outside this repository's direct control. |
 | Public documentation and onboarding copy | Partial | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | Repository documentation and onboarding instructions are primarily English. A few language names or examples do not constitute translated documentation. `templates/` is internal-only and must not be mistaken for shipped localized content. |
 | Packaging metadata and platform-specific install guidance | Partial | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported | The package entry points and distribution/install guidance are English-oriented. The repo does not provide locale-specific package metadata or per-platform localized install instructions. The Python wheel/sdist is local tooling, not a localized end-user runtime. |
