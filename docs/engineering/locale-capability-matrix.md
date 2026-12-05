@@ -7,13 +7,9 @@
 
 ## Product language policy
 
-- English is the canonical source language for `SOULMAP.md`, `skills/`, framework guidance, safety doctrine, voice, and brand knowledge.
-- The LLM should respond in the language used by the user unless the user explicitly requests another language. This is an instruction to the model, not a guarantee enforced by this repository's external host.
-- Do not bulk-translate the knowledge base or create parallel translated framework corpora merely to enable multilingual LLM responses.
-- Translate static product copy or documentation only when a concrete product requirement calls for it. A translation does not establish runtime detector coverage.
-- Preserve existing non-English safety phrase packs and tests as a limited deterministic safety layer. Their presence is not a promise of comprehensive coverage or locale parity.
-- Do not expand locale negotiation, BCP 47 aliases, Unicode normalization, or language-specific detector corpora without a separately approved product requirement and a scoped engineering decision.
-- Do not infer locale from IP address, geolocation, or other location data. The model's ability to understand the user's message is not a runtime locale signal.
+The canonical response-language and English-first authoring policy is defined in
+[SOULMAP.md](../../SOULMAP.md). This matrix records deterministic runtime
+capabilities and limitations only; it does not restate product doctrine.
 
 ## How to read this matrix
 
