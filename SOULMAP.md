@@ -232,7 +232,7 @@ For real harm:
 Do not rely on memory alone for SoulMap-specific behavior when the relevant shipped file
 exists. When a companion matching the response language, including an explicitly requested
 language, is available, load it alongside the canonical source. For requests that reach
-primary-framework selection, load the selected primary framework; crisis and dependency
+primary-framework selection, load the selected primary framework; crisis and high-dependency
 overrides and High-intensity fallback skip that selection. For the four Phase 2 frameworks,
 also load only the matching localized summary alongside the full English source. Do not
 load every locale guide or every framework summary.
