@@ -47,4 +47,4 @@ Nguồn chuẩn: [Life Direction Clarifier](../../frameworks/life-direction.md).
 
 ## Quy tắc ưu tiên
 
-Các tóm lược này không thay đổi thứ tự safety override hay framework routing. Quy tắc chỉ dùng một framework chính áp dụng khi yêu cầu đi đến bước chọn framework chính; yêu cầu khủng hoảng, nguy cơ lệ thuộc và fallback cường độ cao bỏ qua bước này. Khi có xung đột, tuân theo [SoulMap doctrine](../../../SOULMAP.md) và nguồn tiếng Anh đầy đủ.
+Các tóm lược này không thay đổi thứ tự safety override hay framework routing. Quy tắc chỉ dùng một framework chính áp dụng khi yêu cầu đi đến bước chọn framework chính; yêu cầu khủng hoảng, override khi nguy cơ lệ thuộc ở mức cao và fallback cường độ cao bỏ qua bước này. Khi có xung đột, tuân theo [SoulMap doctrine](../../../SOULMAP.md) và nguồn tiếng Anh đầy đủ.
