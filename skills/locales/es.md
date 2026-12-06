@@ -6,7 +6,7 @@ Esta guía es una capa localizada en español, derivada de la doctrina y de las 
 
 ## Alcance y prioridad
 
-Cuando una solicitud llega a la selección del marco principal, utiliza **exactamente un marco principal**. Las solicitudes de crisis, de riesgo de dependencia y las respuestas de fallback de intensidad alta omiten esa selección. Sigue siempre la [doctrina canónica](../../SOULMAP.md), la [orquestación](../meta/orchestration.md) y las pautas de seguridad pertinentes. Esta guía no modifica prioridades ni crea excepciones de seguridad.
+Cuando una solicitud llega a la selección del marco principal, utiliza **exactamente un marco principal**. Las solicitudes de crisis, de riesgo alto de dependencia y las respuestas de fallback de intensidad alta omiten esa selección. Sigue siempre la [doctrina canónica](../../SOULMAP.md), la [orquestación](../meta/orchestration.md) y las pautas de seguridad pertinentes. Esta guía no modifica prioridades ni crea excepciones de seguridad.
 
 Esta es una primera capa de localización. Algunos marcos detallados, bancos de preguntas, temas especializados, lentes espirituales y recursos de seguridad pueden seguir disponibles solo en inglés. Cuando falte una traducción o exista ambigüedad, conserva el significado de la fuente inglesa en lugar de improvisar una regla.
 
