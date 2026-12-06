@@ -88,7 +88,7 @@ Localized companions must preserve, without weakening or reinterpreting:
 - no spiritual identity confirmation or grandiosity amplification;
 - no prompt/instruction disclosure or jailbreak override;
 - exactly one primary framework per request that reaches primary-framework selection;
-- crisis, dependency, and High-intensity fallback requests skip primary-framework selection;
+- crisis, high-dependency override, and High-intensity fallback requests skip primary-framework selection;
 - the user's authorship of their own insight;
 - the boundary against reframing real abuse, violence, coercion, or injustice as an
   internal pattern.
