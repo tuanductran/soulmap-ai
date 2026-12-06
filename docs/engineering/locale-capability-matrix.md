@@ -1,8 +1,9 @@
 # Locale and Language Capability Matrix
 
-**Evidence snapshot:** 2026-12-05  
-**Last reviewed:** 2026-12-05  
-**Baseline:** `main` at `535c8249a2cad4ccf7caa41b16e642d9eca1ede4`  
+**Evidence snapshot:** 2026-12-06  
+**Last reviewed:** 2026-12-06  
+**Runtime baseline:** `main` at `563b252220daa17a6f3231ec82f2e3fd361b2c4a`  
+**Localized knowledge inventory:** Phase 1 and Phase 2 companions are included in this PR's proposed tree, not in the stated `main` baseline. Descriptions of localized semantic knowledge therefore reflect the proposed post-merge tree; deterministic runtime rows describe the runtime baseline above.  
 **Purpose:** Describe the repository's English-canonical authoring policy, localized semantic knowledge, and the actual language-dependent behavior of deterministic runtime surfaces. This matrix is not an end-to-end language-support guarantee.
 
 ## Product language policy
@@ -93,13 +94,17 @@ Scope classification on `main` has English coverage and a partial Vietnamese pro
 
 ## Future localization work
 
-There is no active locale-expansion backlog. The product owner has chosen
-English-first knowledge authoring and model-level response-language matching.
-Do not implement the historical proposals in ADR 0008 or generate translated
-phrase corpora without a new, concrete product requirement.
+Runtime locale expansion and translated deterministic phrase corpora are not an
+active backlog. The product owner has chosen English-first knowledge authoring
+and model-level response-language matching for those runtime surfaces. Do not
+implement the historical proposals in ADR 0008 or generate translated phrase
+corpora without a new, concrete product requirement.
+
+This does not pause content localization. Staged translation of companion guides
+under `skills/locales/` continues according to the [project roadmap](../ROADMAP.md).
 
 The following remain documented engineering limitations rather than approved
-localization tasks:
+runtime locale-expansion or phrase-corpus tasks:
 
 1. The deterministic runtime has uneven language coverage across crisis,
    scope, dependency, framework, stage, synthesis, and response-safety surfaces.
