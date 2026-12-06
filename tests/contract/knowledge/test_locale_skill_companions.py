@@ -25,6 +25,12 @@ FRAMEWORK_SELECTION_SCOPE_TERMS = {
     "fr": "atteignent la sélection du cadre principal",
     "zh": "进入主要框架选择阶段",
 }
+HIGH_DEPENDENCY_SCOPE_TERMS = {
+    "vi": "nguy cơ lệ thuộc ở mức cao",
+    "es": "riesgo alto de dependencia",
+    "fr": "risque élevé de dépendance",
+    "zh": "高依赖风险",
+}
 
 
 def test_localized_skill_companion_set_is_explicit_and_complete() -> None:
@@ -46,6 +52,8 @@ def test_each_companion_declares_partial_derivative_coverage() -> None:
         assert "../../SOULMAP.md" in source
         assert "../meta/orchestration.md" in source
         assert PRIMARY_FRAMEWORK_TERMS[code] in source
+        assert FRAMEWORK_SELECTION_SCOPE_TERMS[code] in source
+        assert HIGH_DEPENDENCY_SCOPE_TERMS[code] in source
 
 
 def test_locale_index_links_each_companion() -> None:
@@ -76,6 +84,7 @@ def test_each_framework_companion_links_the_four_canonical_sources() -> None:
         for framework in LOCALIZED_FRAMEWORKS:
             assert f"../../frameworks/{framework}" in source, (code, framework)
         assert FRAMEWORK_SELECTION_SCOPE_TERMS[code] in source
+        assert HIGH_DEPENDENCY_SCOPE_TERMS[code] in source
 
 
 def test_framework_locale_index_links_each_companion() -> None:
