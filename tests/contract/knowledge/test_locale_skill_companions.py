@@ -19,6 +19,12 @@ PRIMARY_FRAMEWORK_TERMS = {
     "fr": "un seul cadre principal",
     "zh": "唯一主要框架",
 }
+FRAMEWORK_SELECTION_SCOPE_TERMS = {
+    "vi": "đi đến bước chọn framework chính",
+    "es": "llega a la selección del marco principal",
+    "fr": "atteignent la sélection du cadre principal",
+    "zh": "进入主要框架选择阶段",
+}
 
 
 def test_localized_skill_companion_set_is_explicit_and_complete() -> None:
@@ -69,10 +75,13 @@ def test_each_framework_companion_links_the_four_canonical_sources() -> None:
         assert marker.search(source), code
         for framework in LOCALIZED_FRAMEWORKS:
             assert f"../../frameworks/{framework}" in source, (code, framework)
+        assert FRAMEWORK_SELECTION_SCOPE_TERMS[code] in source
 
 
 def test_framework_locale_index_links_each_companion() -> None:
     index = (FRAMEWORK_LOCALE_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "requests that reach primary-framework selection" in index
+    assert "skip primary-framework selection" in index
 
     for code in LOCALE_CODES:
         assert f"]({code}.md)" in index
