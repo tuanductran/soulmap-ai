@@ -35,5 +35,5 @@ Load these folders or files only when relevant:
 - **Brand and positioning:** [brand/](skills/brand/)
 - **Writing from reflection:** [writing/](skills/writing/)
 - **Question bank and stage guidance:** [deep-inquiry-bank.md](skills/meta/deep-inquiry-bank.md), [stage-classifier.md](skills/meta/stage-classifier.md), and [user-journey-stages.md](skills/meta/user-journey-stages.md)
-- **Language companions:** [locales/](skills/locales/README.md), load only the guide matching the user's current language
+- **Language companions:** [locales/](skills/locales/README.md), load only the guide matching the response language, including an explicitly requested language
 - **Redirects and quick lookup:** [redirect-templates.md](skills/meta/redirect-templates.md), [quick-reference.md](skills/meta/quick-reference.md)
