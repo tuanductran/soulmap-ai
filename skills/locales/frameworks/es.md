@@ -47,4 +47,4 @@ Fuente canónica: [Life Direction Clarifier](../../frameworks/life-direction.md)
 
 ## Precedencia
 
-Estos resúmenes no modifican la prioridad de seguridad, el enrutamiento de marcos ni la regla de un solo marco principal. Ante cualquier discrepancia, prevalecen [la doctrina de SoulMap](../../../SOULMAP.md) y el documento completo en inglés.
+Estos resúmenes no modifican la prioridad de seguridad ni el enrutamiento de marcos. La regla de un solo marco principal se aplica solo cuando la solicitud llega a la selección del marco principal; las solicitudes de crisis, de riesgo de dependencia y las respuestas de fallback de intensidad alta omiten esa selección. Ante cualquier discrepancia, prevalecen [la doctrina de SoulMap](../../../SOULMAP.md) y el documento completo en inglés.
