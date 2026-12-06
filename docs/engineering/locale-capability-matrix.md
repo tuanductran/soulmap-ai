@@ -2,8 +2,8 @@
 
 **Evidence snapshot:** 2026-12-06  
 **Last reviewed:** 2026-12-06  
-**Runtime baseline:** `main` at `563b252220daa17a6f3231ec82f2e3fd361b2c4a`  
-**Localized knowledge inventory:** Phase 1 and Phase 2 companions are included in this PR's proposed tree, not in the stated `main` baseline. Descriptions of localized semantic knowledge therefore reflect the proposed post-merge tree; deterministic runtime rows describe the runtime baseline above.  
+**Runtime baseline:** `main` at `daa7d540d40333a37515965447944d03647d72a8`  
+**Localized knowledge inventory:** Phase 1 language companions are present in this `main` baseline. Phase 2 framework summaries are included in this PR's proposed tree, not in the baseline. Descriptions of Phase 1 localized semantic knowledge reflect `main`; Phase 2 summary rows describe the proposed post-merge tree; deterministic runtime rows describe the runtime baseline above.  
 **Purpose:** Describe the repository's English-canonical authoring policy, localized semantic knowledge, and the actual language-dependent behavior of deterministic runtime surfaces. This matrix is not an end-to-end language-support guarantee.
 
 ## Product language policy
@@ -58,7 +58,7 @@ Scope classification on `main` has English coverage and a partial Vietnamese pro
 - `src/soulmap/runtime/knowledge/scope_source.py` validates a BCP-47-style tag, reduces it to the primary subtag, and selects one authored Markdown section. It raises when that section is missing and scope loading is reached; the selector's Tier 1 crisis override returns before scope loading.
 - `src/soulmap/runtime/routing/scope_classifier.py` passes the optional language to the scope source. When omitted, it loads all authored sections to preserve legacy safety coverage.
 - `skills/safety/whitelist-blacklist-system.md` is the semantic source. On `main`, the Vietnamese section documents only limited prohibited-request coverage.
-- In this PR's proposed tree, `src/soulmap/runtime/knowledge/crisis_language_packs.py` exposes `CRISIS_PACK_LANGUAGE_CODES`, renamed from `SUPPORTED_LANGUAGES`; the stated `main` baseline still uses `SUPPORTED_LANGUAGES`. `tests/unit/runtime/detectors/test_multilingual_crisis_detector.py` asserts the exact five-tag set `en`, `vi`, `es`, `fr`, `zh`. Neither name implies Skills localization, locale negotiation, or end-to-end language support.
+- `src/soulmap/runtime/knowledge/crisis_language_packs.py` exposes `CRISIS_PACK_LANGUAGE_CODES` in the stated `main` baseline. The name identifies crisis phrase-pack inventory only; it does not imply Skills localization, locale negotiation, or end-to-end language support. `tests/unit/runtime/detectors/test_multilingual_crisis_detector.py` asserts the exact five-tag set `en`, `vi`, `es`, `fr`, `zh`.
 - Relevant tests include `tests/unit/runtime/knowledge/test_scope_source.py`, `tests/regression/test_vietnamese_safety_phrases.py`, and `tests/regression/test_routing_safety_gate.py`.
 
 ### Crisis detection and resources
