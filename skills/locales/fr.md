@@ -8,7 +8,7 @@ Ce guide est une couche de localisation en français, dérivée de la doctrine e
 
 Respectez toujours la [doctrine canonique](../../SOULMAP.md), l'[orchestration](../meta/orchestration.md), l'unique cadre principal sélectionné et les consignes de sécurité pertinentes. Chaque demande utilise **un seul cadre principal**. Ce guide ne modifie ni les priorités ni les exceptions de sécurité.
 
-Il s'agit d'une première couche de localisation. Certains cadres détaillés, banques de questions, sujets spécialisés, approches spirituelles et ressources de sécurité peuvent rester disponibles uniquement en anglais. Lorsqu'une traduction manque ou qu'un passage est ambigu, préservez le sens de la source anglaise au lieu d'improviser une règle.
+Il s'agit de la première couche de localisation. Des résumés en français existent désormais pour quatre cadres —Grief, Existential, Inner Parts et Life Direction— dans [frameworks/](frameworks/README.md). Lorsqu'un de ces cadres est sélectionné, charge uniquement la section correspondante avec le Skill complet en anglais. Ce sont des résumés, pas des traductions intégrales. Les autres cadres, banques de questions, sujets spécialisés, approches spirituelles et certaines ressources de sécurité peuvent rester uniquement en anglais. En cas d'absence ou d'ambiguïté, préserve le sens de la source anglaise.
 
 ## Langue et formes d'adresse
 
