@@ -25,7 +25,7 @@ These statuses do not describe the LLM's general language ability. They do not i
 
 The crisis-pack registry contains five crisis phrase-pack codes: English (`en`), Vietnamese (`vi`), Spanish (`es`), French (`fr`), and Simplified Chinese (`zh`). These are phrase-pack identifiers only, not a supported-locale list.
 
-The shipped `skills/locales/` directory now contains Phase 1 companion guidance for Vietnamese, Spanish, French, and Simplified Chinese. These companions localize shared doctrine, response structure, voice, core safety boundaries, and language-register guidance. They do not yet translate every framework, question bank, specialist topic, detector signal, or runtime message. Their overall semantic coverage is Partial.
+The proposed Phase 1 and Phase 2 `skills/locales/` content provides cross-cutting guidance and concise framework summaries for Vietnamese, Spanish, French, and Simplified Chinese. Phase 1 localizes shared doctrine, response structure, voice, core safety boundaries, and language-register guidance. Phase 2 adds summaries for Grief, Existential, Inner Parts, and Life Direction. The summaries do not replace their full English sources. Remaining frameworks, question banks, specialist topics, detector signals, and runtime messages are still English-only or incomplete. Overall semantic coverage remains Partial.
 
 Scope classification on `main` has English coverage and a partial Vietnamese prohibited-request subset. Spanish, French, and Chinese scope sections are absent.
 
