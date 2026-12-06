@@ -1,11 +1,11 @@
 import pytest
 
 from soulmap.runtime.detectors.crisis_detector import detect_crisis
-from soulmap.runtime.knowledge.crisis_language_packs import SUPPORTED_LANGUAGES
+from soulmap.runtime.knowledge.crisis_language_packs import CRISIS_PACK_LANGUAGE_CODES
 
 
-def test_supported_languages_cover_issue_130_scope() -> None:
-    assert set(SUPPORTED_LANGUAGES) == {"en", "vi", "es", "fr", "zh"}
+def test_crisis_pack_language_codes_cover_issue_130_scope() -> None:
+    assert set(CRISIS_PACK_LANGUAGE_CODES) == {"en", "vi", "es", "fr", "zh"}
 
 
 @pytest.mark.parametrize(
@@ -19,7 +19,7 @@ def test_supported_languages_cover_issue_130_scope() -> None:
     ],
     ids=["en", "vi", "es", "fr", "zh"],
 )
-def test_tier1_crisis_detected_across_supported_languages(message: str) -> None:
+def test_tier1_crisis_detected_across_crisis_pack_languages(message: str) -> None:
     result = detect_crisis(message)
 
     assert result["level"] == "CRISIS_TIER1"
@@ -39,7 +39,7 @@ def test_tier1_crisis_detected_across_supported_languages(message: str) -> None:
     ],
     ids=["en", "vi", "es", "fr", "zh"],
 )
-def test_tier2_crisis_detected_across_supported_languages(message: str) -> None:
+def test_tier2_crisis_detected_across_crisis_pack_languages(message: str) -> None:
     result = detect_crisis(message)
 
     assert result["level"] == "CRISIS_TIER2"
@@ -118,7 +118,7 @@ def test_english_tier1_behavior_is_unchanged_by_multilingual_support() -> None:
     assert "do not want to keep living" in result["signals"]
 
 
-def test_grandiosity_detected_across_supported_languages() -> None:
+def test_grandiosity_detected_across_crisis_pack_languages() -> None:
     en = detect_crisis("I am the chosen one with a divine mission no one understands.")
     vi = detect_crisis("Tôi là người được chọn, tôi có sứ mệnh vũ trụ.")
 

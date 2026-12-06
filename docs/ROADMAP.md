@@ -83,9 +83,15 @@ New frameworks, content, routing, or orchestration changes should enter the road
 when a concrete knowledge gap is demonstrated by research, evaluation, user need, or a
 maintainer decision.
 
+Continue the staged localized-Skills work from the English canonical source. The first
+cross-cutting companions for vi, es, fr, and Simplified Chinese (zh) are a partial
+foundation, not a claim of framework or runtime parity. Add framework-specific
+translations in coherent source-aligned groups, preserve idiomatic language and safety
+invariants, and keep the capability matrix explicit about remaining untranslated surfaces.
+
 Any new framework must preserve the existing knowledge-first model and reuse the shared
-routing, template, question-bank, and safety infrastructure rather than creating a parallel
-architecture.
+routing, template, question-bank, and safety infrastructure rather than creating a
+parallel architecture.
 
 ---
 
