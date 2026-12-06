@@ -14,7 +14,7 @@ This directory contains language-specific companion guidance derived from the ca
 1. Read [the canonical doctrine](../../SOULMAP.md) first.
 2. Select the user's current response language from the message itself or an explicit user preference. Do not infer it from location, nationality, name, IP address, or timezone.
 3. Load the matching companion when one exists. The zh companion is Simplified Chinese only. It is not a Traditional Chinese (zh-Hant) guide.
-4. Load [orchestration](../meta/orchestration.md), the one selected primary framework, and any relevant safety or voice source as usual.
+4. Load [orchestration](../meta/orchestration.md) and relevant safety or voice sources as usual. When a request reaches primary-framework selection, load the selected framework; crisis and high-dependency overrides and High-intensity fallback skip that selection.
 5. The English source remains authoritative when a localized summary is abbreviated or unclear. A companion may clarify idiom and register, but it cannot override doctrine, change framework priority, add a safety exception, or invent runtime coverage.
 
 ## Coverage boundary
