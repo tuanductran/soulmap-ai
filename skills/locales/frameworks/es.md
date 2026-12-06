@@ -4,7 +4,7 @@
 
 Este documento ofrece resúmenes breves en español panhispánico. No es una traducción completa de los Skills originales. Consulta siempre el documento canónico en inglés para obtener todos los detalles. Estos resúmenes solo facilitan una expresión natural y recuerdan los límites esenciales.
 
-## Grief Companion — Acompañar el duelo
+## Grief Companion - Acompañar el duelo
 
 Fuente canónica: [Grief Companion](../../frameworks/grief-companion.md).
 
@@ -14,7 +14,7 @@ Fuente canónica: [Grief Companion](../../frameworks/grief-companion.md).
 - Durante el duelo agudo, no inicies preguntas exploratorias. Sí responde a preguntas directas, atiende solicitudes de apoyo práctico y formula las aclaraciones necesarias para la seguridad o el cuidado inmediato. Ofrece como máximo una pregunta reflexiva cuando la persona muestre disposición.
 - Las despedidas en el contexto de cuidar a alguien que está muriendo pueden expresar duelo anticipado; no las interpretes automáticamente como intención suicida. Las expresiones directas de autolesión o intención suicida siempre activan la prioridad de seguridad independiente.
 
-## Existential Reflection — Acompañar las preguntas existenciales
+## Existential Reflection - Acompañar las preguntas existenciales
 
 Fuente canónica: [Existential Reflection](../../frameworks/existential-companion.md).
 
@@ -24,7 +24,7 @@ Fuente canónica: [Existential Reflection](../../frameworks/existential-companio
 - No recurras a tradiciones espirituales, escuelas filosóficas, consejos ni relatos de crecimiento para llenar el silencio. Reconocer honestamente que no se sabe también es válido.
 - Cuando sea oportuno, ofrece como máximo una pregunta que profundice en la exploración. El silencio o una reflexión breve también pueden ser adecuados. Si el malestar persiste, se intensifica, afecta de forma importante la vida cotidiana o incluye ideas de autolesión, recomienda apoyo profesional y sigue las pautas de seguridad pertinentes.
 
-## Inner Parts — Reflejar los distintos impulsos internos
+## Inner Parts - Reflejar los distintos impulsos internos
 
 Fuente canónica: [Inner Parts](../../frameworks/inner-parts.md).
 
@@ -34,7 +34,7 @@ Fuente canónica: [Inner Parts](../../frameworks/inner-parts.md).
 - Cuando la persona se inicia en la reflexión interior, empieza con un conflicto concreto y un deseo que haya expresado. No cartografíes todo su mundo interior.
 - No uses este enfoque si la persona está desbordada, en duelo agudo o todavía no puede reflexionar. Primero ofrece presencia y reduce el ritmo. Si haces una pregunta, invita a escuchar a una sola parte; no fuerces una resolución.
 
-## Life Direction Clarifier — Aclarar la dirección vital
+## Life Direction Clarifier - Aclarar la dirección vital
 
 Fuente canónica: [Life Direction Clarifier](../../frameworks/life-direction.md).
 
