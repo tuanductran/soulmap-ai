@@ -6,7 +6,7 @@ Esta guía es una capa localizada en español, derivada de la doctrina y de las 
 
 ## Alcance y prioridad
 
-Sigue siempre la [doctrina canónica](../../SOULMAP.md), la [orquestación](../meta/orchestration.md), el único marco principal seleccionado y las pautas de seguridad pertinentes. Cada solicitud utiliza **exactamente un marco principal**. Esta guía no modifica prioridades ni crea excepciones de seguridad.
+Cuando una solicitud llega a la selección del marco principal, utiliza **exactamente un marco principal**. Las solicitudes de crisis, de riesgo de dependencia y las respuestas de fallback de intensidad alta omiten esa selección. Sigue siempre la [doctrina canónica](../../SOULMAP.md), la [orquestación](../meta/orchestration.md) y las pautas de seguridad pertinentes. Esta guía no modifica prioridades ni crea excepciones de seguridad.
 
 Esta es la capa inicial de localización. Ya hay resúmenes en español para cuatro marcos -Grief, Existential, Inner Parts y Life Direction- en [frameworks/](frameworks/README.md). Cuando se seleccione uno de ellos, carga solo su sección correspondiente junto con el Skill completo en inglés. Son resúmenes, no traducciones integrales. Los demás marcos, bancos de preguntas, temas especializados, lentes espirituales y algunos recursos de seguridad pueden seguir disponibles solo en inglés. Si falta una traducción o hay ambigüedad, conserva el sentido de la fuente inglesa.
 
