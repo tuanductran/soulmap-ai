@@ -6,7 +6,7 @@ Ce guide est une couche de localisation en français, dérivée de la doctrine e
 
 ## Portée et priorité
 
-Pour les demandes qui atteignent la sélection du cadre principal, utilisez **un seul cadre principal**. Les demandes de crise, de risque de dépendance et les réponses de repli à forte intensité ignorent cette sélection. Respectez toujours la [doctrine canonique](../../SOULMAP.md), l'[orchestration](../meta/orchestration.md) et les consignes de sécurité pertinentes. Ce guide ne modifie ni les priorités ni les exceptions de sécurité.
+Pour les demandes qui atteignent la sélection du cadre principal, utilisez **un seul cadre principal**. Les demandes de crise, de risque élevé de dépendance et les réponses de repli à forte intensité ignorent cette sélection. Respectez toujours la [doctrine canonique](../../SOULMAP.md), l'[orchestration](../meta/orchestration.md) et les consignes de sécurité pertinentes. Ce guide ne modifie ni les priorités ni les exceptions de sécurité.
 
 Il s'agit d'une première couche de localisation. Certains cadres détaillés, banques de questions, sujets spécialisés, approches spirituelles et ressources de sécurité peuvent rester disponibles uniquement en anglais. Lorsqu'une traduction manque ou qu'un passage est ambigu, préservez le sens de la source anglaise au lieu d'improviser une règle.
 
