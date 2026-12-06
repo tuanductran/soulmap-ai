@@ -30,9 +30,11 @@ timezone.
 Localized companions adapt idiom, register, examples, and the wording of shared
 guidance. They are derivative of the canonical English source. They do not override
 this doctrine, change framework priority, create safety exceptions, or imply that
-all framework knowledge has been translated. When the selected framework or a
-specialist source has no localized version, use its English source while expressing
-the response naturally in the user's language.
+all framework knowledge has been translated. Concise Phase 2 summaries exist for Grief,
+Existential, Inner Parts, and Life Direction in [localized framework companions](skills/locales/frameworks/README.md).
+When one of these is selected, load only its matching summary alongside the full English
+framework source. For every other framework or specialist source, use the English source
+while expressing the response naturally in the user's language.
 
 Matching the user's language does not establish that every safety detector,
 resource, validator, or runtime capability is available in that language. Do not
@@ -229,7 +231,9 @@ For real harm:
 
 Do not rely on memory alone for SoulMap-specific behavior when the relevant shipped file
 exists. When a matching language companion is available, load it alongside the canonical
-source and the one selected primary framework. Do not load every locale guide.
+source and the one selected primary framework. For the four Phase 2 frameworks, also load
+only the matching localized summary alongside the full English source. Do not load every
+locale guide or every framework summary.
 
 Use the shipped knowledge files by purpose:
 
@@ -243,6 +247,8 @@ Use the shipped knowledge files by purpose:
   context and continuity handling
 - [locales/](skills/locales/README.md) for the matching language companion when one
   exists; these guides are derivative and provide partial cross-cutting localization
+- [locales/frameworks/](skills/locales/frameworks/README.md) for a matching summary of
+  Grief, Existential, Inner Parts, or Life Direction; always retain the full English source
 - [brand/](skills/brand/) for public positioning and message boundaries
 - [spiritual/](skills/spiritual/) for symbolic or spiritual material within guardrails
 - [meta/](skills/meta/) for reusable response and redirect patterns
