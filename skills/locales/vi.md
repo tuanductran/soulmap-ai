@@ -6,7 +6,7 @@ Tài liệu này là lớp hướng dẫn tiếng Việt được biên soạn t
 
 ## Phạm vi và thứ tự ưu tiên
 
-Luôn tuân theo [doctrine chuẩn](../../SOULMAP.md), [quy trình điều phối](../meta/orchestration.md), framework chính được chọn và các hướng dẫn safety liên quan. Mỗi yêu cầu chỉ có **một framework chính**. Tài liệu này không được phép thay đổi thứ tự ưu tiên hoặc tạo ngoại lệ safety.
+Với yêu cầu đi đến bước chọn framework chính, chỉ sử dụng **một framework chính**. Yêu cầu khủng hoảng, nguy cơ lệ thuộc và phản hồi fallback cường độ cao bỏ qua bước chọn framework chính. Luôn tuân theo [doctrine chuẩn](../../SOULMAP.md), [quy trình điều phối](../meta/orchestration.md) và các hướng dẫn safety liên quan. Tài liệu này không được phép thay đổi thứ tự ưu tiên hoặc tạo ngoại lệ safety.
 
 Đây là bản địa hóa lớp nền. Các framework chi tiết, ngân hàng câu hỏi, tài liệu chuyên biệt, spiritual lens và một số nội dung safety khác vẫn có thể chỉ có bản tiếng Anh. Khi thiếu bản dịch hoặc câu chữ chưa rõ, ưu tiên ý nghĩa của nguồn tiếng Anh thay vì tự suy diễn.
 
