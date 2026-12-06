@@ -14,12 +14,12 @@ This directory contains language-specific companion guidance derived from the ca
 1. Read [the canonical doctrine](../../SOULMAP.md) first.
 2. Select the user's current response language from the message itself or an explicit user preference. Do not infer it from location, nationality, name, IP address, or timezone.
 3. Load the matching companion when one exists. The zh companion is Simplified Chinese only. It is not a Traditional Chinese (zh-Hant) guide.
-4. Load [orchestration](../meta/orchestration.md), the one selected primary framework, and any relevant safety or voice source as usual.
+4. Load [orchestration](../meta/orchestration.md), the one selected primary framework, and any relevant safety or voice source as usual. For Grief, Existential, Inner Parts, or Life Direction, also load only the matching section from [localized framework companions](frameworks/README.md).
 5. The English source remains authoritative when a localized summary is abbreviated or unclear. A companion may clarify idiom and register, but it cannot override doctrine, change framework priority, add a safety exception, or invent runtime coverage.
 
 ## Coverage boundary
 
-These are Phase 1 localized companions. They translate the cross-cutting response contract, voice, framework-selection constraints, core safety boundaries, and language-specific interaction guidance. They do not yet translate every framework, question bank, specialist topic, brand guide, spiritual lens, writing resource, detector signal, or runtime message. Treat overall localized semantic coverage as **partial**.
+These are Phase 1 and Phase 2 localized companions. They translate the cross-cutting response contract, voice, framework-selection constraints, core safety boundaries, and language-specific interaction guidance. They do not yet fully translate every framework, question bank, specialist topic, brand guide, spiritual lens, writing resource, detector signal, or runtime message. Phase 2 adds concise localized summaries for Grief, Existential, Inner Parts, and Life Direction in all four target languages. The full English source remains mandatory for these frameworks. Treat overall localized semantic coverage as **partial**.
 
 The companions are derivative documents. When the canonical English source changes, update the companions in the same workstream where practical and keep the meaning aligned. Do not copy executable thresholds, routing maps, detector patterns, policy switches, or other executable runtime configuration into these files.
 
