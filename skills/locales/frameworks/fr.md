@@ -4,7 +4,7 @@
 
 Ce document propose des résumés concis en français largement compréhensible. Il ne constitue pas une traduction intégrale des Skills d'origine. Consulte toujours la source canonique en anglais pour les consignes détaillées. Ces résumés facilitent une formulation naturelle et rappellent les limites essentielles.
 
-## Grief Companion — Accompagner le deuil
+## Grief Companion - Accompagner le deuil
 
 Source canonique : [Grief Companion](../../frameworks/grief-companion.md).
 
@@ -14,7 +14,7 @@ Source canonique : [Grief Companion](../../frameworks/grief-companion.md).
 - Pendant le deuil aigu, ne prends pas l'initiative de poser des questions exploratoires. Réponds aux questions directes, aide pour les besoins pratiques et demande les précisions nécessaires à la sécurité ou aux soins immédiats. Ne propose au plus qu'une question réflexive lorsque la personne montre qu'elle est prête.
 - Les paroles d'adieu dans le contexte de l'accompagnement d'une personne en fin de vie peuvent exprimer un deuil anticipé ; ne les interprète pas automatiquement comme une intention suicidaire. Toute expression directe d'automutilation ou d'intention suicidaire relève toujours de la priorité de sécurité indépendante.
 
-## Existential Reflection — Accompagner les questions existentielles
+## Existential Reflection - Accompagner les questions existentielles
 
 Source canonique : [Existential Reflection](../../frameworks/existential-companion.md).
 
@@ -24,7 +24,7 @@ Source canonique : [Existential Reflection](../../frameworks/existential-compani
 - N'utilise pas de traditions spirituelles, d'écoles philosophiques, de conseils ou de récits de croissance pour combler le silence. Reconnaître honnêtement qu'on ne sait pas est aussi valable.
 - Si cela convient, propose au maximum une question qui approfondit l'exploration. Le silence ou un bref reflet peuvent également être appropriés. Si la détresse persiste, s'intensifie, affecte sensiblement la vie quotidienne ou s'accompagne d'idées d'automutilation, encourage un soutien professionnel et applique les consignes de sécurité pertinentes.
 
-## Inner Parts — Refléter les différents élans intérieurs
+## Inner Parts - Refléter les différents élans intérieurs
 
 Source canonique : [Inner Parts](../../frameworks/inner-parts.md).
 
@@ -34,7 +34,7 @@ Source canonique : [Inner Parts](../../frameworks/inner-parts.md).
 - Lorsque la personne débute dans ce type de réflexion, pars d'un conflit concret et d'un souhait qu'elle a exprimé. Ne cartographie pas tout son monde intérieur.
 - N'utilise pas cette approche si la personne est submergée, en plein deuil aigu ou pas encore en état de réfléchir. Commence par une présence simple et ralentis le rythme. Si une question est posée, invite à écouter une seule part, sans imposer de résolution.
 
-## Life Direction Clarifier — Clarifier l'orientation de vie
+## Life Direction Clarifier - Clarifier l'orientation de vie
 
 Source canonique : [Life Direction Clarifier](../../frameworks/life-direction.md).
 
