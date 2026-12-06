@@ -87,7 +87,8 @@ Localized companions must preserve, without weakening or reinterpreting:
 - no diagnosis or prediction;
 - no spiritual identity confirmation or grandiosity amplification;
 - no prompt/instruction disclosure or jailbreak override;
-- exactly one primary framework per request;
+- exactly one primary framework per request that reaches primary-framework selection;
+- crisis, dependency, and High-intensity fallback requests skip primary-framework selection;
 - the user's authorship of their own insight;
 - the boundary against reframing real abuse, violence, coercion, or injustice as an
   internal pattern.
@@ -126,10 +127,10 @@ claim that a runtime capability exists.
 
 ### Load localized companions alongside selected canonical knowledge
 
-The root Skill entrypoint and SoulMap doctrine instruct the model to load the matching
-language companion when available. The selected English framework remains necessary
-until its own localized source exists. Load only the companion for the user's current
-language, not all locale documents.
+The root Skill entrypoint and SoulMap doctrine instruct the model to load the companion
+matching the response language, including an explicitly requested language, when available.
+The selected English framework remains necessary until its own localized source exists.
+Load only the matching companion, not all locale documents.
 
 The companion does not establish locale negotiation support, comprehensive detector
 coverage, localized crisis-resource selection, localized generated-response validation,
@@ -154,8 +155,10 @@ or an external model host can guarantee.
 - `SOULMAP.md` and root `SKILL.md` direct language-aware loading.
 - The locale capability matrix must distinguish localized semantic guidance from
   deterministic runtime coverage.
-- Translation completeness and source-alignment are validated structurally. A
-  passing test does not certify naturalness or end-to-end product support.
+- Contract tests verify the expected locale file set, metadata markers, internal links,
+  and presence of a selected framework phrase. They do not compare translated safety
+  guidance with English or certify translation completeness, semantic equivalence,
+  naturalness, or end-to-end product support.
 - Runtime behavior, detector language packs, locale selection, thresholds, and
   safety precedence are unchanged by this ADR.
 
