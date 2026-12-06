@@ -11,7 +11,7 @@ These files provide concise, source-aligned framework guidance in the user's res
 
 ## Loading and precedence
 
-1. For requests that reach primary-framework selection, select exactly one primary framework using the canonical routing rules in [orchestration](../../meta/orchestration.md) and [SoulMap doctrine](../../../SOULMAP.md). Crisis and dependency overrides, and High-intensity fallback requests, skip primary-framework selection.
+1. For requests that reach primary-framework selection, select exactly one primary framework using the canonical routing rules in [orchestration](../../meta/orchestration.md) and [SoulMap doctrine](../../../SOULMAP.md). Crisis and high-dependency overrides, and High-intensity fallback requests, skip primary-framework selection.
 2. If the selected framework is covered by the matching language guide, load only that framework's section.
 3. Always load the full English framework source as the authoritative detailed guidance. The localized section supplements it with idiomatic wording and a concise reminder of its core boundaries.
 4. Do not load all framework sections or all locale files. Do not treat these summaries as translations of detector signals, question banks, or specialist resources.
