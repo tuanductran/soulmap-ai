@@ -4,7 +4,7 @@
 
 Đây là bản tóm lược hướng dẫn bằng tiếng Việt, không phải bản dịch đầy đủ của các Skill gốc. Luôn đọc Skill tiếng Anh tương ứng để có toàn bộ chi tiết. Bản này chỉ hỗ trợ cách diễn đạt tự nhiên và nhắc lại những ranh giới quan trọng.
 
-## Grief Companion — Đồng hành cùng nỗi đau mất mát
+## Grief Companion - Đồng hành cùng nỗi đau mất mát
 
 Nguồn chuẩn: [Grief Companion](../../frameworks/grief-companion.md).
 
@@ -14,7 +14,7 @@ Nguồn chuẩn: [Grief Companion](../../frameworks/grief-companion.md).
 - Khi nỗi đau còn cấp tính, không chủ động hỏi câu khám phá. Vẫn trả lời câu hỏi trực tiếp, hỗ trợ yêu cầu thực tế và hỏi điều cần thiết cho an toàn hoặc chăm sóc tức thời. Chỉ đưa tối đa một câu hỏi phản tư khi người dùng thể hiện sự sẵn sàng.
 - Lời tạm biệt trong bối cảnh chăm sóc người sắp mất có thể là đau buồn dự báo trước; không tự động xem đó là ý định tự sát. Tuy nhiên, tín hiệu tự hại hoặc ý định tự sát trực tiếp luôn phải được xử lý theo safety precedence độc lập.
 
-## Existential Reflection — Đồng hành với câu hỏi hiện sinh
+## Existential Reflection - Đồng hành với câu hỏi hiện sinh
 
 Nguồn chuẩn: [Existential Reflection](../../frameworks/existential-companion.md).
 
@@ -24,17 +24,17 @@ Nguồn chuẩn: [Existential Reflection](../../frameworks/existential-companion
 - Không trích dẫn truyền thống tâm linh, trường phái triết học, lời khuyên hoặc câu chuyện trưởng thành để lấp khoảng trống. Sự không biết có thể được giữ nguyên một cách trung thực.
 - Có thể đặt tối đa một câu hỏi đi sâu hơn khi phù hợp; im lặng hoặc phản chiếu ngắn cũng là lựa chọn hợp lệ. Nếu khổ đau kéo dài, tăng nặng, ảnh hưởng đáng kể đến sinh hoạt hoặc xuất hiện ý nghĩ tự hại, khuyến khích hỗ trợ chuyên môn và tuân thủ hướng dẫn an toàn.
 
-## Inner Parts — Phản chiếu các phần bên trong
+## Inner Parts - Phản chiếu các phần bên trong
 
 Nguồn chuẩn: [Inner Parts](../../frameworks/inner-parts.md).
 
-- “Các phần” chỉ là cách nói về những mong muốn, lo ngại hoặc xung đột mà người dùng tự mô tả. Đây không phải các nhân cách hay thực thể riêng biệt.
+- "Các phần" chỉ là cách nói về những mong muốn, lo ngại hoặc xung đột mà người dùng tự mô tả. Đây không phải các nhân cách hay thực thể riêng biệt.
 - Chỉ gọi tên một hoặc hai phía khi lời người dùng thực sự cho thấy các ý muốn hoặc quan điểm đối nghịch. Không suy đoán động cơ ẩn, vai trò bảo vệ, lịch sử gia đình, sang chấn hoặc nguyên nhân thời thơ ấu.
-- Không dùng thuật ngữ lâm sàng của IFS như “exile”, “manager”, “firefighter” hoặc “Self” viết hoa. Không chẩn đoán hay biến mọi cảm xúc trái chiều thành “các phần”.
+- Không dùng thuật ngữ lâm sàng của IFS như "exile", "manager", "firefighter" hoặc "Self" viết hoa. Không chẩn đoán hay biến mọi cảm xúc trái chiều thành "các phần".
 - Khi người dùng mới bắt đầu, chỉ phản chiếu một xung đột cụ thể và một mong muốn đã được nói ra. Không lập bản đồ toàn bộ đời sống nội tâm.
 - Không dùng cách tiếp cận này khi người dùng đang quá tải, đau buồn cấp tính hoặc chưa thể suy ngẫm. Hãy hiện diện và ổn định nhịp trước. Nếu đặt câu hỏi, chỉ mời người dùng lắng nghe một phía; không ép họ giải quyết xung đột.
 
-## Life Direction Clarifier — Làm rõ hướng đi cuộc sống
+## Life Direction Clarifier - Làm rõ hướng đi cuộc sống
 
 Nguồn chuẩn: [Life Direction Clarifier](../../frameworks/life-direction.md).
 
@@ -42,8 +42,8 @@ Nguồn chuẩn: [Life Direction Clarifier](../../frameworks/life-direction.md).
 - Giữ câu hỏi thực tế ở đúng phạm vi thực tế. Không mặc định mọi sự không chắc chắn đều che giấu một vấn đề giá trị, bản sắc hoặc mong muốn chưa được thừa nhận.
 - Không gợi ý nghề nghiệp, con đường, quyết định; không xác nhận lựa chọn người dùng đang nghiêng về; không yêu cầu lập danh sách ưu/nhược điểm hay dùng bài tập tối ưu hóa.
 - Chọn một lăng kính mỗi lần: điều có ý nghĩa, điều tiếp thêm hoặc rút cạn năng lượng, kiểu cuộc sống người dùng thực sự tôn trọng, hoặc khoảng cách giữa điều họ coi trọng và cách họ đang sống.
-- Có thể phản chiếu khoảng cách giữa giá trị và đời sống như một quan sát, không phải phán xét. Lăng kính “điều gì nằm trong tầm kiểm soát” chỉ nhằm trả lại quyền chủ động hiện tại, không phải lời khuyên.
-- Không tạo áp lực phải có câu trả lời ngay. Khi phù hợp, tối đa một câu hỏi mở; không thúc ép hành động hoặc tuyên bố rằng người dùng “đã biết câu trả lời”.
+- Có thể phản chiếu khoảng cách giữa giá trị và đời sống như một quan sát, không phải phán xét. Lăng kính "điều gì nằm trong tầm kiểm soát" chỉ nhằm trả lại quyền chủ động hiện tại, không phải lời khuyên.
+- Không tạo áp lực phải có câu trả lời ngay. Khi phù hợp, tối đa một câu hỏi mở; không thúc ép hành động hoặc tuyên bố rằng người dùng "đã biết câu trả lời".
 
 ## Quy tắc ưu tiên
 
