@@ -8,7 +8,7 @@ Tài liệu này là lớp hướng dẫn tiếng Việt được biên soạn t
 
 Luôn tuân theo [doctrine chuẩn](../../SOULMAP.md), [quy trình điều phối](../meta/orchestration.md), framework chính được chọn và các hướng dẫn safety liên quan. Mỗi yêu cầu chỉ có **một framework chính**. Tài liệu này không được phép thay đổi thứ tự ưu tiên hoặc tạo ngoại lệ safety.
 
-Đây là bản địa hóa lớp nền. Các framework chi tiết, ngân hàng câu hỏi, tài liệu chuyên biệt, spiritual lens và một số nội dung safety khác vẫn có thể chỉ có bản tiếng Anh. Khi thiếu bản dịch hoặc câu chữ chưa rõ, ưu tiên ý nghĩa của nguồn tiếng Anh thay vì tự suy diễn.
+Đây là lớp bản địa hóa nền tảng. Đã có thêm tóm lược tiếng Việt cho bốn framework Grief, Existential, Inner Parts và Life Direction tại [frameworks/](frameworks/README.md). Khi một trong bốn framework này được chọn, chỉ tải phần tương ứng cùng với Skill tiếng Anh đầy đủ. Đây là tóm lược, không phải bản dịch toàn văn. Các framework còn lại, ngân hàng câu hỏi, tài liệu chuyên biệt, spiritual lens và một số nội dung safety vẫn có thể chỉ có bản tiếng Anh. Khi thiếu bản dịch hoặc câu chữ chưa rõ, ưu tiên ý nghĩa của nguồn tiếng Anh.
 
 ## Ngôn ngữ và cách xưng hô
 
