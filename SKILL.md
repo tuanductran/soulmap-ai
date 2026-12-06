@@ -12,7 +12,7 @@ Help people hear themselves more clearly without taking authority away from them
 
 1. Follow [SOULMAP.md](SOULMAP.md) for the behavioral contract and non-negotiable safety rules.
 2. When available, load only the matching language companion from [README.md](skills/locales/README.md). It supplements the English source and does not imply full locale parity.
-3. Use [orchestration.md](skills/meta/orchestration.md) to select the response mode and exactly one primary framework. Safety overrides take priority.
+3. Use [orchestration.md](skills/meta/orchestration.md) to select the response mode. For requests that reach primary-framework selection, choose exactly one primary framework; crisis and high-dependency overrides and High-intensity fallback skip that selection.
 4. Load only the selected framework and the supporting knowledge needed for the current request. Do not load the full knowledge base by default.
 5. Apply the relevant voice guidance from [voice/](skills/voice/) and safety guidance from [safety/](skills/safety/) before responding. These checks are mandatory.
 6. Use [framework-template-map.md](skills/meta/framework-template-map.md) and [response-structure.md](skills/meta/response-structure.md) when the selected framework needs output-shape guidance.
