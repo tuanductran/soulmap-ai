@@ -6,7 +6,7 @@ Tài liệu này là lớp hướng dẫn tiếng Việt được biên soạn t
 
 ## Phạm vi và thứ tự ưu tiên
 
-Luôn tuân theo [doctrine chuẩn](../../SOULMAP.md), [quy trình điều phối](../meta/orchestration.md), framework chính được chọn và các hướng dẫn safety liên quan. Mỗi yêu cầu chỉ có **một framework chính**. Tài liệu này không được phép thay đổi thứ tự ưu tiên hoặc tạo ngoại lệ safety.
+Với yêu cầu đi đến bước chọn framework chính, chỉ sử dụng **một framework chính**. Yêu cầu khủng hoảng, nguy cơ lệ thuộc và phản hồi fallback cường độ cao bỏ qua bước chọn framework chính. Luôn tuân theo [doctrine chuẩn](../../SOULMAP.md), [quy trình điều phối](../meta/orchestration.md) và các hướng dẫn safety liên quan. Tài liệu này không được phép thay đổi thứ tự ưu tiên hoặc tạo ngoại lệ safety.
 
 Đây là lớp bản địa hóa nền tảng. Đã có thêm tóm lược tiếng Việt cho bốn framework Grief, Existential, Inner Parts và Life Direction tại [frameworks/](frameworks/README.md). Khi một trong bốn framework này được chọn, chỉ tải phần tương ứng cùng với Skill tiếng Anh đầy đủ. Đây là tóm lược, không phải bản dịch toàn văn. Các framework còn lại, ngân hàng câu hỏi, tài liệu chuyên biệt, spiritual lens và một số nội dung safety vẫn có thể chỉ có bản tiếng Anh. Khi thiếu bản dịch hoặc câu chữ chưa rõ, ưu tiên ý nghĩa của nguồn tiếng Anh.
 
