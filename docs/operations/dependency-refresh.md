@@ -18,8 +18,6 @@ Renovate explicitly sets `automerge: false`; Dependabot has no auto-merge settin
 
 The repository uses a narrow Hybrid Autonomous policy. The `.github/workflows/approved-dependency-auto-merge.yml` workflow does not approve PRs: it only enables GitHub auto-merge after the repository owner approves the current PR head. Eligibility is restricted to stable patch-only Dependabot `uv` development updates with exactly `pyproject.toml` and `uv.lock` changed. The workflow independently verifies the owner's approval on the current head and the named CI, Python 3.11-3.14, CodeQL, Markdown cache benchmark, Socket security, P-level governance and autofix checks before enabling auto-merge; GitHub's configured required reviews and status checks remain the final merge gate. Minor/major updates, security-sensitive changes, GitHub Actions/Docker updates, and all other PRs remain manual-review items.
 
-AI-assisted code and documentation review uses the repository's existing Codex PR-review integration rather than a second model-provider workflow. Request a review by commenting `@codex review` on a PR; use `@codex security review` for a security-focused pass. The integration is managed outside this repository's workflow files, so confirm its review status on each PR. Treat its findings as advisory: it does not replace maintainer review, required CI, or repository validation, and it must not be used to authorize automatic edits or merges. The current CodeRabbit PR integration reports that automatic reviews are disabled for this repository, so it is not treated as a required review gate.
-
 Do not re-enable an overlapping manager without first changing this ownership table and its contract test in the same reviewed PR. Do not add a third update bot.
 
 ## Trigger policy
