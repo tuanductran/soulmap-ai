@@ -3,31 +3,45 @@ name: Approved low-risk dependency auto-merge
 on:
   pull_request_review:
     types: [submitted]
+  workflow_run:
+    workflows:
+      - CI
+      - Python Compatibility
+      - CodeQL Python
+      - P-level safety governance
+      - autofix.ci
+    types: [completed]
 
 permissions:
   contents: read
   pull-requests: read
+  checks: read
 
 concurrency:
-  group: approved-dependency-merge-${{ github.event.pull_request.number }}
+  group: approved-dependency-merge-${{ github.event.pull_request.number || github.event.workflow_run.head_branch }}
   cancel-in-progress: true
 
 jobs:
   enable-auto-merge:
     if: >-
+      (github.event_name == 'pull_request_review' &&
       github.event.review.state == 'approved' &&
       github.actor == github.repository_owner &&
-      github.event.pull_request.base.ref == 'main'
+      github.event.pull_request.base.ref == 'main') ||
+      (github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/uv/'))
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: write
       pull-requests: write
+      checks: read
     steps:
-      - name: Enable auto-merge for owner-approved patch-only uv development updates
+      - name: Enable auto-merge only after owner approval and complete required CI
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           python - <<'PY'
           import json
@@ -36,36 +50,68 @@ jobs:
           import subprocess
           import sys
 
+          repository = os.environ["GITHUB_REPOSITORY"]
+          owner = repository.split("/", maxsplit=1)[0]
+
+          def gh_json(*args: str) -> object:
+              result = subprocess.run(
+                  ["gh", "api", *args],
+                  check=True,
+                  capture_output=True,
+                  text=True,
+              )
+              return json.loads(result.stdout)
+
+          def gh_paginated_json(*args: str) -> list[dict[str, object]]:
+              result = subprocess.run(
+                  ["gh", "api", "--paginate", "--slurp", *args],
+                  check=True,
+                  capture_output=True,
+                  text=True,
+              )
+              pages = json.loads(result.stdout)
+              return [item for page in pages for item in page]
+
           with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as event_file:
               event = json.load(event_file)
 
-          pull_request = event["pull_request"]
-          review = event["review"]
-          repository_owner = os.environ["GITHUB_REPOSITORY"].split("/", maxsplit=1)[0]
+          if os.environ["EVENT_NAME"] == "pull_request_review":
+              review_event = event["review"]
+              event_pr = event["pull_request"]
+              if review_event.get("state") != "approved":
+                  sys.exit("Skip: review is not an approval.")
+              if review_event.get("user", {}).get("login") != owner:
+                  sys.exit("Skip: approval is not from the repository owner.")
+              if review_event.get("commit_id") != event_pr["head"]["sha"]:
+                  sys.exit("Skip: approval does not apply to the event PR head.")
+              pr_number = event_pr["number"]
+          else:
+              workflow_run = event["workflow_run"]
+              if workflow_run.get("conclusion") != "success":
+                  sys.exit("Skip: upstream workflow did not succeed.")
+              associated_prs = workflow_run.get("pull_requests", [])
+              if len(associated_prs) != 1:
+                  sys.exit("Skip: expected exactly one associated pull request.")
+              pr_number = associated_prs[0]["number"]
 
-          if review.get("state") != "approved":
-              sys.exit("Skip: review is not an approval.")
-          if review.get("user", {}).get("login") != repository_owner:
-              sys.exit("Skip: approval is not from the repository owner.")
-          if review.get("commit_id") != pull_request["head"]["sha"]:
-              sys.exit("Skip: approval does not apply to the current PR head.")
+          pull_request = gh_json(f"repos/{repository}/pulls/{pr_number}")
+          if pull_request["state"] != "open" or pull_request["base"]["ref"] != "main":
+              sys.exit("Skip: PR is not open against main.")
           if pull_request["user"]["login"] != "dependabot[bot]":
               sys.exit("Skip: PR author is not Dependabot.")
-          if pull_request["base"]["ref"] != "main":
-              sys.exit("Skip: PR does not target main.")
+          if not pull_request["head"]["ref"].startswith("dependabot/uv/"):
+              sys.exit("Skip: PR is not owned by Dependabot's uv ecosystem.")
+
           labels = {label["name"].lower() for label in pull_request.get("labels", [])}
           body = pull_request.get("body") or ""
           if labels.intersection({"security", "vulnerability"}) or re.search(
               r"\b(?:CVE-\d{4}-\d+|GHSA-[A-Z0-9-]+)\b", body, re.IGNORECASE
           ) or "security update" in body.lower():
               sys.exit("Skip: security-related updates require manual review.")
-          if not pull_request["head"]["ref"].startswith("dependabot/uv/"):
-              sys.exit("Skip: PR is not owned by Dependabot's uv ecosystem.")
 
-          title = pull_request["title"]
           match = re.fullmatch(
               r"chore\(deps-dev\): bump .+ from (\d+)\.(\d+)\.(\d+) to (\d+)\.(\d+)\.(\d+)",
-              title,
+              pull_request["title"],
           )
           if match is None:
               sys.exit("Skip: title is not a standard stable-version deps-dev update.")
@@ -75,26 +121,70 @@ jobs:
           if old_version[:2] != new_version[:2] or new_version[2] <= old_version[2]:
               sys.exit("Skip: only forward patch updates qualify for auto-merge.")
 
-          files_result = subprocess.run(
-              [
-                  "gh", "api", "--paginate", "--jq", ".[].filename",
-                  f"repos/{os.environ['GITHUB_REPOSITORY']}/pulls/{os.environ['PR_NUMBER']}/files?per_page=100",
-              ],
-              check=True,
-              capture_output=True,
-              text=True,
+          head_sha = pull_request["head"]["sha"]
+          reviews = gh_paginated_json(
+              f"repos/{repository}/pulls/{pr_number}/reviews?per_page=100"
           )
-          changed_files = {line for line in files_result.stdout.splitlines() if line}
+          owner_reviews = [
+              review for review in reviews
+              if review.get("user", {}).get("login") == owner
+              and review.get("commit_id") == head_sha
+          ]
+          if not owner_reviews:
+              sys.exit("Skip: no owner approval exists for the current PR head.")
+          latest_owner_review = max(
+              owner_reviews,
+              key=lambda review: str(review.get("submitted_at") or ""),
+          )
+          if latest_owner_review.get("state") != "APPROVED":
+              sys.exit("Skip: the latest owner review for this head is not approval.")
+
+          files = gh_paginated_json(
+              f"repos/{repository}/pulls/{pr_number}/files?per_page=100"
+          )
+          changed_files = {str(item["filename"]) for item in files}
           if changed_files != {"pyproject.toml", "uv.lock"}:
               sys.exit(f"Skip: unexpected changed-file set: {sorted(changed_files)!r}")
 
+          check_response = gh_json(
+              f"repos/{repository}/commits/{head_sha}/check-runs?per_page=100"
+          )
+          check_runs = check_response.get("check_runs", [])
+          required_checks = {
+              "lint (ubuntu-latest)",
+              "lint (ubuntu-24.04)",
+              "lint (macos-latest)",
+              "lint (windows-latest)",
+              "knowledge-audit",
+              "build",
+              "test (3.11)",
+              "test (3.12)",
+              "test (3.13)",
+              "test (3.14)",
+              "CodeQL (Python) (python)",
+              "p-level-governance",
+              "autofix",
+          }
+          checks_by_name = {item["name"]: item for item in check_runs}
+          missing = sorted(required_checks - checks_by_name.keys())
+          incomplete = sorted(
+              name for name in required_checks & checks_by_name.keys()
+              if checks_by_name[name].get("status") != "completed"
+              or checks_by_name[name].get("conclusion") != "success"
+          )
+          if missing or incomplete:
+              sys.exit(
+                  f"Skip: required CI is not fully green; missing={missing!r}, "
+                  f"incomplete_or_failed={incomplete!r}."
+              )
+
           subprocess.run(
               [
-                  "gh", "pr", "merge", os.environ["PR_NUMBER"],
-                  "--repo", os.environ["GITHUB_REPOSITORY"],
+                  "gh", "pr", "merge", str(pr_number),
+                  "--repo", repository,
                   "--auto", "--squash",
               ],
               check=True,
           )
-          print("Auto-merge enabled. GitHub will wait for all required reviews and checks.")
+          print("Auto-merge enabled after current-head owner approval and all required CI checks passed.")
           PY
