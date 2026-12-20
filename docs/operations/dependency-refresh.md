@@ -16,6 +16,10 @@ Renovate intentionally does not enable the `pep621` or `pip_requirements` manage
 
 Renovate explicitly sets `automerge: false`; Dependabot has no auto-merge setting in its configuration. The repository-level GitHub auto-merge capability is enabled, but no workflow in this repository invokes it for dependency PRs. Renovate retains Dependency Dashboard approval, a three-day minimum release age, and bounded PR/commit rates. This division prevents two bots from independently proposing updates to the same dependency surface while retaining one owner for each supported ecosystem.
 
+The repository uses a narrow Hybrid Autonomous policy. The .github/workflows/approved-dependency-auto-merge.yml workflow does not approve PRs: it only enables GitHub auto-merge after the repository owner approves the current PR head. Eligibility is restricted to stable patch-only Dependabot uv development updates with exactly pyproject.toml and uv.lock changed. GitHub's configured required reviews and status checks remain the final merge gate. Minor/major updates, security-sensitive changes, GitHub Actions/Docker updates, and all other PRs remain manual-review items.
+
+The .github/workflows/ai-maintenance-review.yml workflow provides read-only AI review suggestions for code and documentation PRs. It never edits, commits, pushes, or opens PRs. It is inactive until the repository secret ANTHROPIC_API_KEY is configured; without that secret the review step is skipped. Its findings are advisory and do not replace maintainer review or repository validation.
+
 Do not re-enable an overlapping manager without first changing this ownership table and its contract test in the same reviewed PR. Do not add a third update bot.
 
 ## Trigger policy
