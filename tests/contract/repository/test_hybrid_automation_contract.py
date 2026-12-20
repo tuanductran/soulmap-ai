@@ -15,7 +15,11 @@ def test_auto_merge_requires_current_owner_approval_and_patch_only_uv_update() -
     assert "pull_request_review:" in content
     assert "workflow_run:" in content
     assert "owner_reviews" in content
+    assert '"CodeQL"' in content
     assert '"CodeQL (Python) (python)"' in content
+    assert '"Markdown cache correctness and benchmark"' in content
+    assert '"Socket Security: Pull Request Alerts"' in content
+    assert '"Socket Security: Project Report"' in content
     assert '"test (3.11)"' in content
     assert '"build"' in content
     assert "github.event.review.state == 'approved'" in content
