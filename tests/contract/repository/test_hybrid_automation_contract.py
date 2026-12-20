@@ -17,7 +17,6 @@ def test_auto_merge_requires_current_owner_approval_and_patch_only_uv_update() -
     assert "owner_reviews" in content
     assert '"CodeQL"' in content
     assert '"CodeQL (Python) (python)"' in content
-    assert '"Markdown cache correctness and benchmark"' in content
     assert '"Socket Security: Pull Request Alerts"' in content
     assert '"Socket Security: Project Report"' in content
     assert '"test (3.11)"' in content
@@ -27,7 +26,7 @@ def test_auto_merge_requires_current_owner_approval_and_patch_only_uv_update() -
     assert 'review_event.get("commit_id") != event_pr["head"]["sha"]' in content
     assert 'pull_request["user"]["login"] != "dependabot[bot]"' in content
     assert 'startswith("dependabot/uv/")' in content
-    assert r"chore\(deps-dev\): bump" in content
+    assert r"(?:chore|build)\(deps-dev\): bump" in content
     assert "old_version[:2] != new_version[:2]" in content
     assert '{"pyproject.toml", "uv.lock"}' in content
     assert '"--auto", "--squash"' in content
@@ -36,6 +35,9 @@ def test_auto_merge_requires_current_owner_approval_and_patch_only_uv_update() -
     assert "security_labels" in content
     assert "dependabot alert" in content
     assert "vulnerabilit(?:y|ies)" in content
+    assert "dependabot/alerts?state=open" in content
+    assert 'review_event.get("state") == "dismissed"' in content
+    assert "--disable-auto" in content
 
 
 def test_hybrid_automation_policy_matches_repository_contracts() -> None:
@@ -45,4 +47,4 @@ def test_hybrid_automation_policy_matches_repository_contracts() -> None:
     assert "owner approves the current PR head" in guide
     assert "owner explicitly approves" in agents
     assert "uv development dependency patch update" in agents
-    assert "GitHub Actions updates," in agents
+    assert "GitHub Actions updates (owned by Renovate)" in agents
