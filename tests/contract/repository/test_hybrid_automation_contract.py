@@ -13,6 +13,11 @@ def test_auto_merge_requires_current_owner_approval_and_patch_only_uv_update() -
     content = AUTO_MERGE.read_text(encoding="utf-8")
 
     assert "pull_request_review:" in content
+    assert "workflow_run:" in content
+    assert "owner_reviews" in content
+    assert '"CodeQL (Python) (python)"' in content
+    assert '"test (3.11)"' in content
+    assert '"build"' in content
     assert "github.event.review.state == 'approved'" in content
     assert "github.actor == github.repository_owner" in content
     assert 'review.get("commit_id") != pull_request["head"]["sha"]' in content
