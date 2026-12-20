@@ -45,8 +45,8 @@ def test_hybrid_automation_policy_matches_repository_contracts() -> None:
     guide = DEPENDENCY_GUIDE.read_text(encoding="utf-8")
     agents = AGENTS.read_text(encoding="utf-8")
 
-    assert "owner-approved patch-only" in guide
-    assert "AI code and documentation suggestions" in guide
+    assert "owner approves the current PR head" in guide
+    assert "read-only AI review suggestions" in guide
     assert "owner explicitly approves" in agents
-    assert "patch-only uv development dependency" in agents
+    assert "uv development dependency patch update" in agents
     assert "GitHub Actions updates remain review-required" in agents
