@@ -1,0 +1,95 @@
+name: Approved low-risk dependency auto-merge
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: approved-dependency-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  enable-auto-merge:
+    if: >-
+      github.event.review.state == 'approved' &&
+      github.actor == github.repository_owner &&
+      github.event.pull_request.base.ref == 'main'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Enable auto-merge for owner-approved patch-only uv development updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as event_file:
+              event = json.load(event_file)
+
+          pull_request = event["pull_request"]
+          review = event["review"]
+          repository_owner = os.environ["GITHUB_REPOSITORY"].split("/", maxsplit=1)[0]
+
+          if review.get("state") != "approved":
+              sys.exit("Skip: review is not an approval.")
+          if review.get("user", {}).get("login") != repository_owner:
+              sys.exit("Skip: approval is not from the repository owner.")
+          if review.get("commit_id") != pull_request["head"]["sha"]:
+              sys.exit("Skip: approval does not apply to the current PR head.")
+          if pull_request["user"]["login"] != "dependabot[bot]":
+              sys.exit("Skip: PR author is not Dependabot.")
+          if pull_request["base"]["ref"] != "main":
+              sys.exit("Skip: PR does not target main.")
+          if not pull_request["head"]["ref"].startswith("dependabot/uv/"):
+              sys.exit("Skip: PR is not owned by Dependabot's uv ecosystem.")
+
+          title = pull_request["title"]
+          match = re.fullmatch(
+              r"chore\(deps-dev\): bump .+ from (\d+)\.(\d+)\.(\d+) to (\d+)\.(\d+)\.(\d+)",
+              title,
+          )
+          if match is None:
+              sys.exit("Skip: title is not a standard stable-version deps-dev update.")
+
+          old_version = tuple(map(int, match.groups()[:3]))
+          new_version = tuple(map(int, match.groups()[3:]))
+          if old_version[:2] != new_version[:2] or new_version[2] <= old_version[2]:
+              sys.exit("Skip: only forward patch updates qualify for auto-merge.")
+
+          files_result = subprocess.run(
+              [
+                  "gh", "api", "--paginate", "--jq", ".[].filename",
+                  f"repos/{os.environ['GITHUB_REPOSITORY']}/pulls/{os.environ['PR_NUMBER']}/files?per_page=100",
+              ],
+              check=True,
+              capture_output=True,
+              text=True,
+          )
+          changed_files = {line for line in files_result.stdout.splitlines() if line}
+          if changed_files != {"pyproject.toml", "uv.lock"}:
+              sys.exit(f"Skip: unexpected changed-file set: {sorted(changed_files)!r}")
+
+          subprocess.run(
+              [
+                  "gh", "pr", "merge", os.environ["PR_NUMBER"],
+                  "--repo", os.environ["GITHUB_REPOSITORY"],
+                  "--auto", "--squash",
+              ],
+              check=True,
+          )
+          print("Auto-merge enabled. GitHub will wait for all required reviews and checks.")
+          PY
