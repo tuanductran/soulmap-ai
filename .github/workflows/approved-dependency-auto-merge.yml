@@ -10,6 +10,7 @@ on:
       - CodeQL Python
       - P-level safety governance
       - autofix.ci
+      - Knowledge Cache Benchmark
     types: [completed]
 
 permissions:
@@ -167,7 +168,11 @@ jobs:
               "test (3.12)",
               "test (3.13)",
               "test (3.14)",
+              "CodeQL",
               "CodeQL (Python) (python)",
+              "Markdown cache correctness and benchmark",
+              "Socket Security: Pull Request Alerts",
+              "Socket Security: Project Report",
               "p-level-governance",
               "autofix",
           }
