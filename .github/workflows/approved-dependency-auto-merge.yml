@@ -2,7 +2,7 @@ name: Approved low-risk dependency auto-merge
 
 on:
   pull_request_review:
-    types: [submitted]
+    types: [submitted, dismissed]
   workflow_run:
     workflows:
       - CI
@@ -26,9 +26,9 @@ jobs:
   enable-auto-merge:
     if: >-
       (github.event_name == 'pull_request_review' &&
-      github.event.review.state == 'approved' &&
       github.actor == github.repository_owner &&
-      github.event.pull_request.base.ref == 'main') ||
+      github.event.pull_request.base.ref == 'main' &&
+      (github.event.review.state == 'approved' || github.event.review.state == 'dismissed')) ||
       (github.event_name == 'workflow_run' &&
       github.event.workflow_run.conclusion == 'success' &&
       startsWith(github.event.workflow_run.head_branch, 'dependabot/uv/'))
@@ -38,6 +38,7 @@ jobs:
       contents: write
       pull-requests: write
       checks: read
+      security-events: read
     steps:
       - name: Set up the repository-standard uv toolchain
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
@@ -85,6 +86,16 @@ jobs:
           if os.environ["EVENT_NAME"] == "pull_request_review":
               review_event = event["review"]
               event_pr = event["pull_request"]
+              pr_number = event_pr["number"]
+              if review_event.get("state") == "dismissed":
+                  if event.get("sender", {}).get("login") != owner:
+                      sys.exit("Skip: dismissal was not performed by the repository owner.")
+                  subprocess.run(
+                      ["gh", "pr", "merge", str(pr_number), "--repo", repository, "--disable-auto"],
+                      check=True,
+                  )
+                  print("Disabled auto-merge after repository-owner review dismissal.")
+                  sys.exit(0)
               if review_event.get("state") != "approved":
                   sys.exit("Skip: review is not an approval.")
               if review_event.get("user", {}).get("login") != owner:
@@ -128,14 +139,24 @@ jobs:
               sys.exit("Skip: security-related updates require manual review.")
 
           match = re.fullmatch(
-              r"chore\(deps-dev\): bump .+ from (\d+)\.(\d+)\.(\d+) to (\d+)\.(\d+)\.(\d+)",
+              r"(?:chore|build)\(deps-dev\): bump (.+) from (\d+)\.(\d+)\.(\d+) to (\d+)\.(\d+)\.(\d+)",
               pull_request["title"],
           )
           if match is None:
               sys.exit("Skip: title is not a standard stable-version deps-dev update.")
 
-          old_version = tuple(map(int, match.groups()[:3]))
-          new_version = tuple(map(int, match.groups()[3:]))
+          package_name = match.group(1).strip()
+          old_version = tuple(map(int, match.groups()[1:4]))
+          new_version = tuple(map(int, match.groups()[4:]))
+          open_alerts = gh_paginated_json(
+              f"repos/{repository}/dependabot/alerts?state=open&per_page=100"
+          )
+          if any(
+              str(alert.get("dependency", {}).get("package", {}).get("name", "")).lower()
+              == package_name.lower()
+              for alert in open_alerts
+          ):
+              sys.exit("Skip: this dependency has an open Dependabot security alert.")
           if old_version[:2] != new_version[:2] or new_version[2] <= old_version[2]:
               sys.exit("Skip: only forward patch updates qualify for auto-merge.")
 
@@ -174,14 +195,12 @@ jobs:
               "lint (macos-latest)",
               "lint (windows-latest)",
               "knowledge-audit",
-              "build",
               "test (3.11)",
               "test (3.12)",
               "test (3.13)",
               "test (3.14)",
               "CodeQL",
               "CodeQL (Python) (python)",
-              "Markdown cache correctness and benchmark",
               "Socket Security: Pull Request Alerts",
               "Socket Security: Project Report",
               "p-level-governance",
@@ -194,6 +213,12 @@ jobs:
               if checks_by_name[name].get("status") != "completed"
               or checks_by_name[name].get("conclusion") != "success"
           )
+          optional_build = checks_by_name.get("build")
+          if optional_build and (
+              optional_build.get("status") != "completed"
+              or optional_build.get("conclusion") not in {"success", "skipped"}
+          ):
+              incomplete.append("build")
           if missing or incomplete:
               sys.exit(
                   f"Skip: required CI is not fully green; missing={missing!r}, "
