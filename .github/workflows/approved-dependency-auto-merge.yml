@@ -56,7 +56,7 @@ jobs:
           labels = {label["name"].lower() for label in pull_request.get("labels", [])}
           body = pull_request.get("body") or ""
           if labels.intersection({"security", "vulnerability"}) or re.search(
-              r"\\b(?:CVE-\\d{4}-\\d+|GHSA-[A-Z0-9-]+)\\b", body, re.IGNORECASE
+              r"\b(?:CVE-\d{4}-\d+|GHSA-[A-Z0-9-]+)\b", body, re.IGNORECASE
           ) or "security update" in body.lower():
               sys.exit("Skip: security-related updates require manual review.")
           if not pull_request["head"]["ref"].startswith("dependabot/uv/"):
