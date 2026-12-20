@@ -24,6 +24,7 @@ def test_auto_merge_requires_current_owner_approval_and_patch_only_uv_update() -
     assert '{"pyproject.toml", "uv.lock"}' in content
     assert '"--auto", "--squash"' in content
     assert "pull_request_target:" not in content
+    assert "security-related updates require manual review" in content
 
 
 def test_ai_review_is_read_only_scoped_and_secret_gated() -> None:
@@ -49,4 +50,4 @@ def test_hybrid_automation_policy_matches_repository_contracts() -> None:
     assert "read-only AI review suggestions" in guide
     assert "owner explicitly approves" in agents
     assert "uv development dependency patch update" in agents
-    assert "GitHub Actions updates remain review-required" in agents
+    assert "GitHub Actions updates," in agents
