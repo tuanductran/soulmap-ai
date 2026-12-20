@@ -41,6 +41,7 @@ jobs:
       - name: Set up the repository-standard uv toolchain
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
         with:
+          version: "0.13.10"
           enable-cache: false
 
       - name: Enable auto-merge only after owner approval and complete required CI
