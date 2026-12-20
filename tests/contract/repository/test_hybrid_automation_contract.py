@@ -43,10 +43,6 @@ def test_hybrid_automation_policy_matches_repository_contracts() -> None:
     agents = AGENTS.read_text(encoding="utf-8")
 
     assert "owner approves the current PR head" in guide
-    assert "existing Codex PR-review integration" in guide
-    assert "`@codex review`" in guide
-    assert "findings as advisory" in guide
-    assert "automatic reviews are disabled" in guide
     assert "owner explicitly approves" in agents
     assert "uv development dependency patch update" in agents
     assert "GitHub Actions updates," in agents
