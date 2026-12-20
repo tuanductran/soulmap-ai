@@ -92,7 +92,7 @@ active until Ctrl+C. Use `uv run soulmap dev --once` in one-shot or automation w
   `chore/...`, `docs/...`, `test/...`, `ci/...`.
 - Conventional Commits: `<type>(<scope>): <summary>`.
 - Push the branch and open a PR. Merge only after all required checks pass, review is complete with no unresolved threads, and the repository owner explicitly approves; then delete the branch.
-- Hybrid automation exception: after the repository owner approves the current PR head, the dependency auto-merge workflow may enable GitHub auto-merge only for a Dependabot uv development dependency patch update that changes exactly pyproject.toml and uv.lock. GitHub must still enforce every required review and status check. GitHub Actions updates, minor/major dependency updates, security-related updates, runtime or safety-adjacent changes, and AI-proposed code/documentation changes remain review-required and are never auto-merged by this workflow.
+- Hybrid automation exception: after the repository owner approves the current PR head, the dependency auto-merge workflow may enable GitHub auto-merge only for a Dependabot uv development dependency patch update that changes exactly pyproject.toml and uv.lock. GitHub must still enforce every required review and status check. GitHub Actions updates (owned by Renovate), minor/major dependency updates, security-related updates, and runtime or safety-adjacent changes remain review-required and are never auto-merged by this workflow.
 
 Full rules: [.claude/rules/git-and-release.md](.claude/rules/git-and-release.md).
 
