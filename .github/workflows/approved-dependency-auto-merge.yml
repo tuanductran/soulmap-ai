@@ -38,6 +38,11 @@ jobs:
       pull-requests: write
       checks: read
     steps:
+      - name: Set up the repository-standard uv toolchain
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+        with:
+          enable-cache: false
+
       - name: Enable auto-merge only after owner approval and complete required CI
         env:
           GH_TOKEN: ${{ github.token }}
