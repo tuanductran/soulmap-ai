@@ -111,9 +111,20 @@ jobs:
 
           labels = {label["name"].lower() for label in pull_request.get("labels", [])}
           body = pull_request.get("body") or ""
-          if labels.intersection({"security", "vulnerability"}) or re.search(
-              r"\b(?:CVE-\d{4}-\d+|GHSA-[A-Z0-9-]+)\b", body, re.IGNORECASE
-          ) or "security update" in body.lower():
+          security_labels = {
+              "security",
+              "security-update",
+              "security-updates",
+              "vulnerability",
+              "vulnerabilities",
+          }
+          security_markers = (
+              r"\b(?:CVE-\d{4}-\d+|GHSA-[A-Z0-9-]+|security|"
+              r"vulnerabilit(?:y|ies)|dependabot alert)\b"
+          )
+          if labels.intersection(security_labels) or re.search(
+              security_markers, body, re.IGNORECASE
+          ):
               sys.exit("Skip: security-related updates require manual review.")
 
           match = re.fullmatch(
