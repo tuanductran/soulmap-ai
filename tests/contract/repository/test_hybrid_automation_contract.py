@@ -20,7 +20,7 @@ def test_auto_merge_requires_current_owner_approval_and_patch_only_uv_update() -
     assert '"build"' in content
     assert "github.event.review.state == 'approved'" in content
     assert "github.actor == github.repository_owner" in content
-    assert 'review.get("commit_id") != pull_request["head"]["sha"]' in content
+    assert 'review_event.get("commit_id") != event_pr["head"]["sha"]' in content
     assert 'pull_request["user"]["login"] != "dependabot[bot]"' in content
     assert 'startswith("dependabot/uv/")' in content
     assert r"chore\(deps-dev\): bump" in content
