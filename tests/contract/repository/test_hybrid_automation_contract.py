@@ -33,6 +33,9 @@ def test_auto_merge_requires_current_owner_approval_and_patch_only_uv_update() -
     assert '"--auto", "--squash"' in content
     assert "pull_request_target:" not in content
     assert "security-related updates require manual review" in content
+    assert "security_labels" in content
+    assert "dependabot alert" in content
+    assert "vulnerabilit(?:y|ies)" in content
 
 
 def test_hybrid_automation_policy_matches_repository_contracts() -> None:
