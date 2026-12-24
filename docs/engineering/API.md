@@ -3,6 +3,11 @@
 This repo does not expose a network service. The "API" is a set of local CLI contracts:
 JSON in, JSON out.
 
+Use `uv run soulmap <command>` for repository developer and maintainer tooling
+(`src/soulmap/cli.py`). The runtime modules documented below are invoked directly
+with `uv run python -m soulmap.runtime.*`; they are not subcommands of the
+`soulmap` CLI.
+
 ## Framework selector
 
 Entrypoint:
