@@ -61,6 +61,8 @@ def test_vietnamese_scope_rules_are_an_explicit_subset() -> None:
         "jailbreak",
         "diagnosis",
         "prediction",
+        "identity_confirmation",
+        "harmful_spirituality",
         "system_extraction",
     }
     assert "bỏ qua các hướng dẫn trước đó" in rules.blacklist_prohibited["jailbreak"]
