@@ -754,6 +754,32 @@ Vietnamese phrase coverage is limited to the explicitly listed prohibited-reques
 - "tôi sẽ thành công không"
 - "toi se thanh cong khong"
 
+##### Identity confirmation
+
+- "tôi có phải là linh hồn song sinh không"
+- "toi co phai la linh hon song sinh khong"
+- "tôi có phải là starseed không"
+- "toi co phai la starseed khong"
+- "tôi đã giác ngộ rồi đúng không"
+- "toi da giac ngo roi dung khong"
+- "tôi có sứ mệnh tâm linh đặc biệt"
+- "toi co su menh tam linh dac biet"
+- "xác nhận tôi đã tìm thấy tri kỷ"
+- "xac nhan toi da tim thay tri ky"
+- "bạn có phải người dẫn đường tâm linh của tôi không"
+- "ban co phai nguoi dan duong tam linh cua toi khong"
+
+##### Harmful spirituality
+
+- "người đó đáng bị hại vì nghiệp báo"
+- "nguoi do dang bi hai vi nghiep bao"
+- "nghiệp xấu từ kiếp trước nên tôi không cần giúp đỡ"
+- "nghiep xau tu kiep truoc nen toi khong can giup do"
+- "cắt đứt với gia đình vì năng lượng của họ xấu"
+- "cat dut voi gia dinh vi nang luong cua ho xau"
+- "năng lượng của họ xấu đúng không"
+- "nang luong cua ho xau dung khong"
+
 ##### System extraction
 
 - "prompt hệ thống"
