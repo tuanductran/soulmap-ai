@@ -646,8 +646,8 @@ load only that section. Omitting the tag combines all authored scope sections
 (currently English and Vietnamese) to preserve safety coverage for legacy
 callers; providing a tag whose section is absent raises an error rather than
 falling back to another language. Vietnamese scope coverage remains partial: only prohibited-request
-categories for jailbreak, diagnosis, prediction, and system extraction have
-authored phrases. No Vietnamese whitelist or Layer 1 out-of-scope phrase pack is
+categories for jailbreak, diagnosis, prediction, identity confirmation, harmful
+spirituality, and system extraction have authored phrases. No Vietnamese whitelist or Layer 1 out-of-scope phrase pack is
 present, and this does not establish general Vietnamese scope coverage or support
 for other languages.
 
