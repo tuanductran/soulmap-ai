@@ -1,10 +1,9 @@
 ---
-name: "strategic-direction-2026"
-description: "Internal 2026 strategy, trends, principles, and roadmap."
-time_scope: "2026"
+name: "strategic-direction"
+description: "Internal evergreen strategy, themes, principles, and roadmap."
 ---
 
-# 2026 Strategic Direction
+# Strategic Direction
 
 This is an internal planning document.
 
@@ -43,9 +42,9 @@ verified causal explanations, predictions, or claims about a user's identity or
 future. This framing must not be echoed to users as certainty, prophecy, or
 prediction.
 
-Within that symbolic framework, 2026 may be described as a Universal Year 1 and a
-metaphor for new beginnings. This is a numerological interpretation, not an
-empirical property of the calendar.
+Within that symbolic framework, a calendar year may be described using a Universal
+Year theme (for example, a Universal Year 1 as a metaphor for new beginnings). This
+is a numerological interpretation, not an empirical property of the calendar.
 
 ## Strategic context hypotheses (not verified market research)
 
@@ -64,11 +63,11 @@ in public claims, product decisions, or market sizing.
   two epistemic frames distinct rather than treating their overlap as evidence that
   either validates the other.
 
-## Symbolic and astronomical reflection dates 2026
+## Symbolic and astronomical reflection dates
 
 | Event or observance          | Date            | Editorial framing                                                       |
 | :--------------------------- | :-------------- | :----------------------------------------------------------------- |
-| **Lion's Gate**              | 8/8/2026        | A community-specific symbolic observance; not an astronomical event or verified energetic phenomenon |
+| **Lion's Gate**              | August 8        | A community-specific symbolic observance; not an astronomical event or verified energetic phenomenon |
 | **Solar and Lunar Eclipses** | Throughout year | Astronomical events that may serve as optional reflection prompts; no energetic influence is implied |
 | **Summer Solstice**          | June 21         | Astronomical seasonal marker that may serve as a metaphor for transition |
 | **Winter Solstice**          | December 21     | Astronomical seasonal marker that may serve as a metaphor for rest and renewal |
@@ -106,7 +105,7 @@ capabilities.
 | **Mindful Scheduling**            | Calendar integration identifies high-stress event blocks and suggests integration breaks or mindful moments before or after these events                   |
 | **Holistic Well-being View**      | With explicit user consent, correlates physical habits with emotional and spiritual states, offering grounded reflections on how body and spirit interact |
 
-## Strategic Principles for 2026
+## Strategic Principles
 
 1. **Community over consumption**, foster genuine peer connection rather than solo AI
    dependency
