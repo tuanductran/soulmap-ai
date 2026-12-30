@@ -69,8 +69,8 @@ in public claims, product decisions, or market sizing.
 | :--------------------------- | :-------------- | :----------------------------------------------------------------- |
 | **Lion's Gate**              | August 8        | A community-specific symbolic observance; not an astronomical event or verified energetic phenomenon |
 | **Solar and Lunar Eclipses** | Throughout year | Astronomical events that may serve as optional reflection prompts; no energetic influence is implied |
-| **Summer Solstice**          | June 21         | Astronomical seasonal marker that may serve as a metaphor for transition |
-| **Winter Solstice**          | December 21     | Astronomical seasonal marker that may serve as a metaphor for rest and renewal |
+| **Summer Solstice**          | Date varies by year and timezone; verify the relevant astronomical calendar | Astronomical seasonal marker that may serve as a metaphor for transition |
+| **Winter Solstice**          | Date varies by year and timezone; verify the relevant astronomical calendar | Astronomical seasonal marker that may serve as a metaphor for rest and renewal |
 
 Use these dates only as optional cultural, astronomical, or seasonal prompts for themed
 content and reflective exercises. Do not describe them as energy gateways, collective
