@@ -113,7 +113,7 @@ capabilities.
    toward expansion, not anxiety
 3. **Spiritual leadership**, model epistemic humility, ethical clarity, and grounded
    wisdom in every interaction
-4. **Plant seeds, don't harvest**, this is a year for long-term trust-building, not
+4. **Plant seeds, don't harvest**, favor long-term trust-building over short-term
    performance metrics
 
 ## Brand calendar priorities
