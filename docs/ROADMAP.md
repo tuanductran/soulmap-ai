@@ -4,8 +4,9 @@
 > **Maintainer:** Tuan Duc Tran
 > **License:** MIT
 > **Status:** Actively maintained
-> **Baseline reviewed:** v0.16.0, published 2026-12-03.
-> **Baseline commit:** `16ff82f28e310aadd2d6cea1679219b6cb5b6d6d`.
+> **Latest published release:** v0.16.0, published 2026-12-03.
+> **Repository baseline reviewed:** `main` as of 2026-12-30.
+> **Baseline commit:** `34ec4b9106e38104c7daa7c9ca4ddc9fb3260b89`.
 
 This document is the **living roadmap** for SoulMap AI. It describes work that is still
 planned, conditional, or intentionally deferred. Completed phases and historical outcomes
