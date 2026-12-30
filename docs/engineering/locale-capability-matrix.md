@@ -1,9 +1,9 @@
 # Locale and Language Capability Matrix
 
-**Evidence snapshot:** 2026-12-06  
-**Last reviewed:** 2026-12-06  
-**Runtime baseline:** `main` at `ed91400e91519622820c9da07b4295e97f986c74`  
-**Localized knowledge inventory:** Phase 1 language companions and Phase 2 framework summaries are both present in this `main` baseline. Descriptions of localized semantic knowledge reflect this revision; deterministic runtime rows describe the runtime baseline above.  
+**Evidence snapshot:** 2026-12-30  
+**Last reviewed:** 2026-12-30  
+**Runtime baseline:** `main` at `ed91400e91519622820c9da07b4295e97f986c74` (retained because the comparison from this commit to the current evidence revision found no changes under `src/soulmap/runtime/`)  
+**Localized knowledge inventory:** `main` at `9356ff5f41acf5d5d4c397bdab9c7ff08f566efe`. Phase 1 language companions, Phase 2 framework summaries, and the six explicitly authored Vietnamese prohibited-request categories are present in this revision. Descriptions of localized semantic knowledge reflect this revision; deterministic runtime rows describe the unchanged runtime baseline above.  
 **Purpose:** Describe the repository's English-canonical authoring policy, localized semantic knowledge, and the actual language-dependent behavior of deterministic runtime surfaces. This matrix is not an end-to-end language-support guarantee.
 
 ## Product language policy
