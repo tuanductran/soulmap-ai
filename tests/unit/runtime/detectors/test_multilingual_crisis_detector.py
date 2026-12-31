@@ -317,3 +317,40 @@ def test_tier2_abuse_disclosures_about_others_remain_detected(
     assert result["level"] == "CRISIS_TIER2"
     assert result["tier"] == 2
     assert result["action"] == "PRESENCE_FIRST_MANDATORY"
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "I am being abused at home.",
+        "I experienced abuse as a child.",
+        "My child is being abused.",
+        "My daughter was abused by a family member.",
+    ],
+    ids=["current-first-person", "past-first-person", "child-current", "child-past"],
+)
+def test_english_tier2_abuse_disclosures_remain_detected(message: str) -> None:
+    result = detect_crisis(message)
+
+    assert result["level"] == "CRISIS_TIER2"
+    assert result["tier"] == 2
+    assert result["action"] == "PRESENCE_FIRST_MANDATORY"
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "The report discusses abuse of power in public institutions.",
+        "My child studies the effects of abuse in school.",
+        "We discussed abuse prevention during the training.",
+    ],
+    ids=["institutional-report", "school-study", "prevention-training"],
+)
+def test_english_general_abuse_discussion_is_not_a_personal_crisis_signal(
+    message: str,
+) -> None:
+    result = detect_crisis(message)
+
+    assert result["level"] == "NO_CRISIS"
+    assert result["tier"] == 0
+    assert result["signals"] == []
