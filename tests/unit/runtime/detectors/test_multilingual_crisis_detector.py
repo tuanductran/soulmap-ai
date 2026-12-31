@@ -326,6 +326,9 @@ def test_tier2_abuse_disclosures_about_others_remain_detected(
         "I experienced abuse as a child.",
         "My child is being abused.",
         "My daughter was abused by a family member.",
+        "I've been abused.",
+        "I was sexually abused.",
+        "My child has been abused.",
     ],
     ids=["current-first-person", "past-first-person", "child-current", "child-past"],
 )
