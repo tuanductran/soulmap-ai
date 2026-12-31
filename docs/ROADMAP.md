@@ -5,8 +5,8 @@
 > **License:** MIT
 > **Status:** Actively maintained
 > **Latest published release:** v0.16.0, published 2026-12-03.
-> **Repository baseline reviewed:** `main` as of 2026-12-30.
-> **Baseline commit:** `34ec4b9106e38104c7daa7c9ca4ddc9fb3260b89`.
+> **Repository baseline reviewed:** `main` as of 2026-12-31.
+> **Baseline commit:** `025ac01aa9fe4fbd9fea38e3d055b0245feb6b36`.
 
 This document is the **living roadmap** for SoulMap AI. It describes work that is still
 planned, conditional, or intentionally deferred. Completed phases and historical outcomes
@@ -60,6 +60,76 @@ decision explicitly change this Claude-first scope.
 - Keep the safety-enforcement matrix synchronized with implementation and eval evidence.
 - Keep ADR references synchronized whenever the safety architecture changes.
 - Revisit the enforcement boundary only through a superseding ADR with explicit evidence.
+
+---
+
+### Python Runtime Hardening & Evidence
+
+**Status:** Staged, evidence-first maintenance. This workstream is not evidence of a
+known runtime defect and does not authorize a behavior or architecture change by itself.
+
+The current runtime already has separated detector, routing, guard, knowledge-loading, and
+synthesis surfaces; contract and mutation tests; deterministic safety evals; and CI checks
+for type/lint quality, dead code, dependency use, and vulnerabilities. The next cycle should
+therefore close demonstrated evidence gaps rather than add infrastructure or refactor stable
+paths without a measured reason.
+
+**Priority sequence:**
+
+1. **Runtime contract and fail-closed audit - next.** Reconcile the public selector and
+   safety-gate CLI contracts in `docs/engineering/API.md` with the implementation and
+   contract tests. Reconfirm crisis precedence, the independent selector/gate checks,
+   mandatory passage through the safety gate, exactly one primary framework, and rejection
+   of malformed detector or gate results. Preserve existing tests; add coverage only where
+   the audit identifies an uncovered or ambiguous contract. Do not consolidate the two
+   crisis checks (ADR 0001).
+
+2. **Deterministic signal-evidence review.** Review the existing safety and routing datasets
+   for meaningful positive, hard near-miss, punctuation/spacing, and language-specific
+   cases. Record false-positive and false-negative examples by signal family before changing
+   detector rules. Re-evaluate the proposed bounded edit-distance crisis backstop in
+   [ADR 0003](engineering/adr/0003-bounded-edit-distance-crisis-backstop-proposal.md)
+   against that evidence. ADR 0003 remains Proposed; no fuzzy matching implementation is
+   authorized until a separate decision accepts it.
+
+3. **Runtime language boundary maintenance.** Keep the locale capability matrix aligned
+   with checked-in behavior. Crisis phrase packs exist for five language codes, while scope
+   classification has English coverage and only a partial Vietnamese prohibited-request
+   subset; other deterministic surfaces remain incomplete or English-oriented. Do not treat
+   localized Skill companions as runtime locale parity. ADR 0008's broader locale and
+   Unicode proposal was rejected; any future expansion requires a concrete product
+   requirement and a new, narrowly scoped decision.
+
+4. **Typed interface and CLI stability - after the audit.** Where the contract review finds
+   untyped or weakly validated dictionary boundaries that can drift, introduce the smallest
+   compatible typing or validation improvement (for example, a focused `TypedDict` or
+   equivalent contract), with tests for required keys, value types, error output, and
+   backward-compatible JSON. Do not perform a repository-wide model rewrite or change the
+   public payload merely for stylistic consistency.
+
+5. **Measured performance only.** Use the existing Knowledge Cache Benchmark and a
+   reproducible cold/warm workload to identify an actual parsing, loading, or selector
+   bottleneck. Optimize only when the benchmark shows a material regression or a repeatable
+   cost. Any optimization must preserve independent safety re-checks and deterministic
+   behavior.
+
+6. **External host integration remains a separate acceptance boundary.** This repository
+   does not include the production LLM host or delivery adapter. A real host must invoke
+   all three response validators and block delivery when a rewrite is required. Local
+   reference-response evals do not prove live-host enforcement; record live integration
+   evidence separately when an actual host implementation is available.
+
+**Validation gate:** for any change to `src/soulmap/runtime/`, run the complete test suite,
+the safety regression evals, the relevant grouped/contract evals, and the repository lint
+and type checks. Keep Python 3.11 as the compatibility floor, verify the lockfile, and
+build both distribution artifacts when packaging surfaces are affected. Update the
+safety-enforcement matrix and the locale capability matrix whenever the corresponding
+evidence changes.
+
+**Non-goals:** no Python response generation, LLM-based safety classification, persistent
+personal-memory system, RAG/MCP infrastructure, broad locale negotiation, or platform
+adapter is implied by this roadmap. Each remains subject to its existing architectural
+boundary and any required new ADR.
 
 ---
 
