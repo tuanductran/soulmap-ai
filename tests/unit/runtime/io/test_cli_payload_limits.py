@@ -182,7 +182,6 @@ def test_print_json_error_preserves_unicode_for_string_input(
     assert capsys.readouterr().out.strip() == '{"error": "đầu vào không hợp lệ"}'
 
 
-
 def test_require_message_list_normalizes_top_level_array_payload() -> None:
     assert require_message_list(
         [
