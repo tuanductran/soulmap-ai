@@ -84,7 +84,6 @@ class FrameworkSelection(TypedDict):
 
 
 
-
 def _grief_question_allowed(grief: dict[str, object]) -> bool:
     """Allow an optional grief inquiry only on grief-specific user readiness."""
     return bool(grief.get("readiness_detected"))
