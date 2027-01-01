@@ -50,6 +50,7 @@ notes, tests, and release records.
 | 34 | v0.16.0 Release & Claude-first Workflow Expansion | Published immutable v0.16.0 with the source watcher, Claude Code plugin metadata and integration guidance, canonical build governance, dependency/toolchain maintenance, and hardened release provenance. Evidence: PRs #1055-#1091, release PR #1091, immutable tag `v0.16.0`, and its published ZIP, `.skill`, Library manifest, verification, and provenance assets. |
 | 35 | English-first Policy & Strict Skills Boundary | Adopted English-first knowledge authoring, preserved user-language response guidance, and documented deterministic language limits. Narrowed selected Spanish/French crisis phrases with positive and near-miss regressions, added Python 3.11 compatibility coverage, and enforced visible Markdown-only, non-internal shipped Skills at build time. Evidence: PRs #1106 and #1108, with post-merge CI on the final main commit. |
 | 36 | Localized Skills & Vietnamese Prohibited-Request Coverage | Shipped source-aligned Phase 1 companions and Phase 2 framework summaries for vi, es, fr, and Simplified Chinese (zh); expanded the authored Vietnamese prohibited-request scope pack to six categories with explicit/omitted-locale, diacritic/no-diacritic, and near-miss regression coverage; synchronized known limitations, safety enforcement, and locale capability evidence. Coverage remains partial and does not claim full runtime locale parity. Evidence: PRs #1110, #1113, #1116, and #1132-#1136. |
+| 37 | Runtime Contract & Fail-Closed Safety-Gate Hardening | Reconciled the selector and safety-gate result contract; rejected malformed gate envelopes before returning a selection; validated status, reason, flags, and the complete primary selection shape while preserving optional secondary-layer metadata, independent crisis checks, and routing precedence; added malformed-result regression and AST contract coverage; synchronized API, safety matrix, and roadmap baseline. Evidence: PR #1145 (baseline synchronization), PR #1148, exact-head CI, Python compatibility, CodeQL, P-level governance, and Codex review. |
 
 ## Post-Merge Audit Verification
 
@@ -65,7 +66,7 @@ The audit artifacts are review evidence, not a deletion list. Reopen this workst
 
 ## Current Historical Baseline
 
-Phases 1-35 record the architecture and completed project milestones through the v0.16.0 release and the post-release governance updates merged on 2026-12-05. Phase 34 records the v0.16.0 release and its Claude-first distribution, developer workflow, and release-integrity work. Phase 35 records the English-first language policy and the stricter shipped-Skills boundary merged after that release. These phases are milestone summaries, not a substitute for the detailed ADRs, audits, tests, and release evidence. The canonical inventory verification is recorded above from CI run
+Phases 1-37 record the architecture and completed project milestones through the runtime contract and fail-closed safety-gate hardening merged on 2027-01-01. Phase 34 records the v0.16.0 release and its Claude-first distribution, developer workflow, and release-integrity work. Phase 35 records the English-first language policy and the stricter shipped-Skills boundary. Phase 36 records localized Skills companions and partial Vietnamese prohibited-request coverage. Phase 37 records the selector result-contract hardening and its regression evidence. These phases are milestone summaries, not a substitute for the detailed ADRs, audits, tests, and release evidence. The canonical inventory verification is recorded above from CI run
 [`38692440277`](https://github.com/tuanductran/soulmap-ai/actions/runs/38692440277),
 which ran on the documentation-only PR #679 branch against the merged runtime and audit
 implementation. No separate source-change work item remains from that audit; reopen this
@@ -73,8 +74,8 @@ workstream only if a later source, entrypoint, packaging, or knowledge change pr
 new actionable findings. The v0.14.0 and v0.15.0 releases strengthened review-only repository inventories,
 release provenance, Markdown parsing, and package-boundary validation. The v0.16.0
 release extended the Claude-first developer and distribution workflow. The subsequent
-English-first and Skills-boundary updates preserve the project's knowledge-first and
-deterministic-safety rules.
+English-first, Skills-boundary, and runtime-contract updates preserve the project's
+knowledge-first and deterministic-safety rules.
 The project deliberately
 does not treat the following as completed or implicitly committed work:
 
