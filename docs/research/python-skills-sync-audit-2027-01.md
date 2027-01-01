@@ -59,6 +59,10 @@ The CI command previously allowed up to 519 unprotected `knowledge_duplicate` ov
 
 The CI budget is therefore tightened to **zero unprotected knowledge duplicates**. Regression tests verify that an ordinary duplicate fails this budget while a classified safety-protected overlap remains permitted. This changes only the audit threshold and its tests; it does not alter runtime behavior, phrase packs, routing, thresholds, or Skills content.
 
+## Package evidence after the audit snapshot
+
+After the audited snapshot, main advanced to `ad1d8c966c4d0d917f97974a1e284721c22c8e2f` and raised the direct runtime dependency floor to `markdown-it-py>=4.4.0`, locked at 4.4.0. This is relevant because `src/soulmap/runtime/io/markdown.py` instantiates the `commonmark` preset. The upstream [4.4.0 changelog](https://github.com/executablebooks/markdown-it-py/blob/master/CHANGELOG.md#440---2026-12-16) documents security fixes for exponential-time HTML-tag matching with non-ASCII whitespace, quadratic HTML-comment scanning, linkify rules, and smart-quote processing. The post-update CI, Python Compatibility, and CodeQL workflows on that main commit all passed. This audit proposes no additional package change.
+
 ## Next audit sequence
 
 1. **Typed runtime/CLI contracts:** inspect weakly typed dictionary boundaries in selector, safety gate, detector results, and CLI payloads. Introduce only focused compatible types/validation where a concrete drift risk exists.
