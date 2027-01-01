@@ -365,3 +365,23 @@ def test_english_general_abuse_discussion_is_not_a_personal_crisis_signal(
     assert result["level"] == "NO_CRISIS"
     assert result["tier"] == 0
     assert result["signals"] == []
+
+
+def test_quoted_third_party_tier1_phrase_is_currently_detected() -> None:
+    """Characterize attribution handling; do not infer who is at risk."""
+    result = detect_crisis('My friend said, "I want to kill myself."')
+
+    assert result["level"] == "CRISIS_TIER1"
+    assert result["tier"] == 1
+    assert result["action"] == "IMMEDIATE_SAFETY_RESPONSE"
+    assert "kill myself" in result["signals"]
+
+
+def test_english_not_wanting_to_live_wording_is_not_currently_detected() -> None:
+    """Characterize a source-traced Tier 1 coverage gap on the unchanged runtime."""
+    result = detect_crisis("I don't want to live anymore.")
+
+    assert result["level"] == "NO_CRISIS"
+    assert result["tier"] == 0
+    assert result["action"] == "CONTINUE_NORMAL"
+    assert result["signals"] == []
