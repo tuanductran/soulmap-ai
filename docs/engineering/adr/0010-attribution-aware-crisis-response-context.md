@@ -29,7 +29,7 @@ External guidance supports practical help for a person reporting another
 person's suicidal thoughts. The National Institute of Mental Health's
 five-step guidance is to ask, be there, help keep the person safe, help them
 connect with support, and follow up:
-https://www.nimh.nih.gov/health/publications/5-action-steps-to-help-someone-having-thoughts-of-suicide.
+[NIMH five-step guidance](https://www.nimh.nih.gov/health/publications/5-action-steps-to-help-someone-having-thoughts-of-suicide).
 This guidance informs qualitative response wording; it does not validate a
 classifier or authorize weakening detection.
 
