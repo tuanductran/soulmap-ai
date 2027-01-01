@@ -159,9 +159,6 @@ def source_members(repo_root: Path, *, include_plugin: bool) -> set[str]:
     patterns = load_distignore(repo_root)
     members: set[str] = set()
     paths = source_paths(repo_root, include_plugin=include_plugin)
-    skill_source_count = sum(
-        path.relative_to(repo_root).as_posix().startswith("skills/") for path in paths
-    )
     for path in paths:
         relative = path.relative_to(repo_root).as_posix()
         if is_ignored(relative, patterns):
@@ -172,7 +169,4 @@ def source_members(repo_root: Path, *, include_plugin: bool) -> set[str]:
             raise ValueError(f"Unsafe package source path: {relative}")
         members.add(relative)
 
-    shipped_skill_count = sum(name.startswith("skills/") for name in members)
-    if skill_source_count and not shipped_skill_count:
-        raise ValueError(".distignore excludes every source file under skills/")
     return members
