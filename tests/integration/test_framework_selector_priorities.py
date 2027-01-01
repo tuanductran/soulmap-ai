@@ -556,6 +556,7 @@ def test_framework_selector_prioritizes_english_not_wanting_to_live_anymore() ->
             "unknown",
         ),
         ("My friend said, 'I don't want to live anymore.'", "third_party"),
+        ("My friend told me they want to kill themselves.", "third_party"),
     ],
     ids=[
         "third-party",
