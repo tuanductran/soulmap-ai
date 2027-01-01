@@ -100,7 +100,7 @@ paths without a measured reason.
    Unicode proposal was rejected; any future expansion requires a concrete product
    requirement and a new, narrowly scoped decision.
 
-3. **Maintain typed interface and CLI contracts.** Detector results and the framework
+3. **Maintain typed interface and CLI contracts.** Selected detector outputs and the framework
    selector now have explicit `TypedDict` contracts; selected CLI entrypoints have smoke
    coverage for malformed payloads and backward-compatible JSON forms. Continue only where
    evidence identifies another weak boundary. Prefer read-only `Mapping` inputs for
