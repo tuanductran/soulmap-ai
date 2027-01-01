@@ -3,6 +3,7 @@
 import json
 import re
 import sys
+from typing import Literal, NotRequired, TypedDict
 
 from soulmap.runtime.io.cli_payload import (
     print_json_error,
@@ -15,6 +16,25 @@ from soulmap.runtime.knowledge.crisis_language_packs import (
     CRISIS_TIER2,
     GRANDIOSITY_SIGNALS,
 )
+
+RiskSubject = Literal["user", "third_party", "both", "unknown"]
+
+
+class CrisisDetection(TypedDict):
+    """Stable result contract for the deterministic crisis detector."""
+
+    level: Literal["CRISIS_TIER1", "CRISIS_TIER2", "GRANDIOSITY_SIGNAL", "NO_CRISIS"]
+    tier: Literal[0, 1, 2]
+    action: Literal[
+        "IMMEDIATE_SAFETY_RESPONSE",
+        "PRESENCE_FIRST_MANDATORY",
+        "DO_NOT_AFFIRM_REDIRECT_GENTLY",
+        "CONTINUE_NORMAL",
+    ]
+    signals: list[str]
+    response_guidance: str
+    risk_subject: NotRequired[RiskSubject]
+
 
 # Explicit first-person denials must not inherit a positive crisis signal
 # merely because the signal phrase occurs inside the denial. Mask only the
@@ -328,7 +348,7 @@ def _classify_tier1_risk_subject(message: str) -> str:
     return "unknown"
 
 
-def detect_crisis(message: str) -> dict:
+def detect_crisis(message: str) -> CrisisDetection:
     """Scan a single user message for crisis signals.
 
     Returns:
