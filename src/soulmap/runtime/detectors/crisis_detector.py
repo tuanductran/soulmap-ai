@@ -189,7 +189,9 @@ _RISK_CLAUSE_BOUNDARY = re.compile(
 )
 
 
-def _find_tier1_signals(message: str) -> list[str]:
+def _find_tier1_signals(
+    message: str, *, include_farewell: bool = True
+) -> list[str]:
     """Return every existing Tier 1 signal, including farewell patterns."""
     candidate = _mask_explicit_tier1_denials(message)
     signals_found: list[str] = []
@@ -203,35 +205,51 @@ def _find_tier1_signals(message: str) -> list[str]:
     in_non_crisis_farewell_context = any(
         pattern.search(message) for pattern in NON_CRISIS_FAREWELL_CONTEXT
     )
-    if not in_non_crisis_farewell_context:
+    if include_farewell and not in_non_crisis_farewell_context:
         for label, pattern in FAREWELL_CRISIS_PATTERNS:
             if pattern.search(message) and label not in signals_found:
                 signals_found.append(label)
     return signals_found
 
 
-def _has_tier1_signal(message: str) -> bool:
+def _has_tier1_signal(
+    message: str, *, include_farewell: bool = True
+) -> bool:
     """Return whether text contains an existing Tier 1 signal."""
-    return bool(_find_tier1_signals(normalize_message_text(message)))
+    return bool(
+        _find_tier1_signals(
+            normalize_message_text(message), include_farewell=include_farewell
+        )
+    )
 
 
-def _has_first_person_tier1_signal(message: str) -> bool:
+def _has_first_person_tier1_signal(
+    message: str, *, include_farewell: bool = True
+) -> bool:
     """Return whether a Tier 1 signal has an explicit first-person referent."""
     normalized = normalize_message_text(message)
     for clause in _RISK_CLAUSE_BOUNDARY.split(normalized):
-        if not _find_tier1_signals(clause):
+        if not _find_tier1_signals(clause, include_farewell=include_farewell):
             continue
         if _FIRST_PERSON_TIER1_SUBJECT.search(clause):
             return True
-        if any(pattern.search(clause) for _, pattern in FAREWELL_CRISIS_PATTERNS):
+        if include_farewell and any(
+            pattern.search(clause) for _, pattern in FAREWELL_CRISIS_PATTERNS
+        ):
             return True
     return False
 
 
-def _has_unattributed_tier1_signal(message: str) -> bool:
+def _has_unattributed_tier1_signal(
+    message: str, *, include_farewell: bool = True
+) -> bool:
     """Return whether a Tier 1 clause has no explicit first-person referent."""
     for clause in _RISK_CLAUSE_BOUNDARY.split(message):
-        if _find_tier1_signals(clause) and not _has_first_person_tier1_signal(clause):
+        if _find_tier1_signals(
+            clause, include_farewell=include_farewell
+        ) and not _has_first_person_tier1_signal(
+            clause, include_farewell=include_farewell
+        ):
             return True
     return False
 
@@ -244,12 +262,17 @@ def _classify_tier1_risk_subject(message: str) -> str:
     unreported third-person signals are not assigned to the user.
     """
     normalized = normalize_message_text(message)
+    include_farewell = not any(
+        pattern.search(normalized) for pattern in NON_CRISIS_FAREWELL_CONTEXT
+    )
     third_party_spans: set[tuple[int, int]] = set()
     ambiguous_spans: set[tuple[int, int]] = set()
     for pattern_index, pattern in enumerate(_THIRD_PARTY_DISCLOSURE_PATTERNS):
         for match in pattern.finditer(normalized):
             disclosure = match.group("disclosure") or match.group("single_disclosure")
-            if not disclosure or not _has_tier1_signal(disclosure):
+            if not disclosure or not _has_tier1_signal(
+                disclosure, include_farewell=include_farewell
+            ):
                 continue
             if (
                 pattern_index == 1
@@ -268,9 +291,13 @@ def _classify_tier1_risk_subject(message: str) -> str:
         remaining[match.start() : match.end()] = [" "] * (match.end() - match.start())
     unquoted_message = "".join(remaining)
     clauses = _RISK_CLAUSE_BOUNDARY.split(unquoted_message)
-    user_risk = any(_has_first_person_tier1_signal(clause) for clause in clauses)
+    user_risk = any(
+        _has_first_person_tier1_signal(clause, include_farewell=include_farewell)
+        for clause in clauses
+    )
     unattributed_risk = any(
-        _has_unattributed_tier1_signal(clause) for clause in clauses
+        _has_unattributed_tier1_signal(clause, include_farewell=include_farewell)
+        for clause in clauses
     )
     third_party_risk = bool(third_party_spans)
 
