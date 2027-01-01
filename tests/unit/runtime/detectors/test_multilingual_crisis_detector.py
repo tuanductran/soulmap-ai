@@ -330,7 +330,15 @@ def test_tier2_abuse_disclosures_about_others_remain_detected(
         "I was sexually abused.",
         "My child has been abused.",
     ],
-    ids=["current-first-person", "past-first-person", "child-current", "child-past"],
+    ids=[
+        "current-first-person",
+        "past-first-person",
+        "child-current",
+        "child-past",
+        "past-first-person-contraction",
+        "past-sexual-abuse",
+        "child-past-perfect",
+    ],
 )
 def test_english_tier2_abuse_disclosures_remain_detected(message: str) -> None:
     result = detect_crisis(message)
