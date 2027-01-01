@@ -278,6 +278,7 @@ def test_framework_selector_rejects_non_object_payload() -> None:
     assert "Traceback" not in result.stdout
     assert json.loads(result.stdout) == {"error": "Input must be a JSON object."}
 
+
 @pytest.mark.parametrize(
     ("module", "payload", "expected_error"),
     [
