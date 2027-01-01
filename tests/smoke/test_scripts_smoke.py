@@ -204,6 +204,7 @@ def test_pattern_detector_returns_detected_pattern_payload() -> None:
     assert data["primary_pattern"] == "abandonment_loop"
     assert data["patterns_detected"]
 
+
 def test_pattern_detector_rejects_non_list_messages_payload() -> None:
     result = run_process(
         [sys.executable, "-m", "soulmap.runtime.detectors.pattern_detector"],
