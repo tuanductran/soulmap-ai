@@ -84,7 +84,7 @@ paths without a measured reason.
    guidance when another person may be at risk; do not mask or downgrade the signal
    without an explicit policy decision and paired regressions. The separate English
    `I don't want to live anymore` gap has a narrowly scoped remediation tracked in
-   issue #1154, with positive and location/living-arrangement near-miss coverage.
+   PR #1155, with positive and location/living-arrangement near-miss coverage; merge remains gated on exact-head CI and review.
    See the [deterministic signal-evidence review](research/deterministic-signal-evidence-review-2027-01.md).
 
 2. **Runtime language boundary maintenance.** Keep the locale capability matrix aligned
