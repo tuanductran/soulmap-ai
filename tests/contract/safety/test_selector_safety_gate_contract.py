@@ -287,11 +287,9 @@ def _gate_wrapper_returns_gated_selection(
             and node.value.func.attr == "get"
             and isinstance(node.value.func.value, ast.Name)
             and node.value.func.value.id == "result"
-            and len(node.value.args) >= 2
+            and len(node.value.args) == 1
             and isinstance(node.value.args[0], ast.Constant)
             and node.value.args[0].value == "selection"
-            and isinstance(node.value.args[1], ast.Name)
-            and node.value.args[1].id == "selection"
         )
     ]
     copied = [
@@ -319,6 +317,18 @@ def _gate_wrapper_returns_gated_selection(
         return False
 
     gate, selection, output = gates[0], selected[0], copied[0]
+    validates_before_copy = any(
+        isinstance(node, ast.If)
+        and selection.lineno < node.lineno < output.lineno
+        and any(
+            isinstance(child, ast.Raise)
+            and isinstance(child.exc, ast.Call)
+            and isinstance(child.exc.func, ast.Name)
+            and child.exc.func.id == "ValueError"
+            for child in ast.walk(node)
+        )
+        for node in gate_wrapper.body
+    )
     if not isinstance(gate, ast.Assign) or not gate.targets:
         return False
     if not isinstance(selection, ast.Assign) or not selection.targets:
@@ -336,6 +346,7 @@ def _gate_wrapper_returns_gated_selection(
         return False
     if not (
         gate.lineno < selection.lineno < output.lineno
+        and validates_before_copy
         and _has_single_local_binding(gate_wrapper, "result", gate_target)
         and _has_single_local_binding(gate_wrapper, "gated_selection", selection_target)
         and _has_single_local_binding(gate_wrapper, "out", output_target)
