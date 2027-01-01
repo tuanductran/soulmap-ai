@@ -20,7 +20,7 @@ The repository README describes a fast Python Markdown parser with renderers and
 
 `markdown-it-py` is now a direct project dependency, locked at 4.4.0 in `uv.lock`. The runtime imports `MarkdownIt` from `src/soulmap/runtime/io/markdown.py` and uses the CommonMark token stream for code-block boundaries and Markdown link/image references. It is a parser, not SoulMap's HTML response renderer. Repository-specific policy (unsafe schemes, root boundaries, anchors, accessibility, and canonical wording) remains in SoulMap code.
 
-Because the import is under `src/soulmap/runtime/`, the package belongs in `[project].dependencies`, not only in the development dependency group. The lockfile currently resolves 4.4.0; the declared minimum version is reviewed separately against upstream security fixes and the tested Python baseline.
+Because the import is under `src/soulmap/runtime/`, the package belongs in `[project].dependencies`, not only in the development dependency group. The project now requires `markdown-it-py>=4.4.0` and locks 4.4.0. This floor is deliberate: upstream 4.3.0 fixed quadratic-time inline parsing and unterminated HTML handling; 4.4.0 fixed additional exponential/quadratic parsing paths when HTML is enabled, including the default `MarkdownIt()` and `commonmark` preset used by SoulMap. The runtime parser receives repository Markdown, so allowing older releases would retain avoidable denial-of-service exposure for crafted input. The upstream changelog is the compatibility and security source of truth [8].
 
 ## Historical initial gap assessment
 
@@ -63,3 +63,4 @@ Docs: [jsonschema][7].
 [5]: https://github.com/eyeseast/python-frontmatter "python-frontmatter"
 [6]: https://pydantic.dev/docs/validation/latest/get-started/ "Pydantic validation documentation"
 [7]: https://python-jsonschema.readthedocs.io/en/stable/ "jsonschema documentation"
+[8]: https://github.com/executablebooks/markdown-it-py/blob/master/CHANGELOG.md "markdown-it-py changelog"

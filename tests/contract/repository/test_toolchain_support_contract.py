@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import tomllib
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -148,6 +149,39 @@ def test_direct_dev_packages_are_locked() -> None:
         assert re.search(
             rf'^name = "{re.escape(package_name)}"$', lock_text, re.MULTILINE
         )
+
+
+def test_markdown_parser_is_a_security_pinned_runtime_dependency() -> None:
+    project = tomllib.loads(PYPROJECT.read_text(encoding="utf-8"))
+    lock = tomllib.loads(LOCKFILE.read_text(encoding="utf-8"))
+
+    runtime_dependencies = project["project"]["dependencies"]
+    assert "markdown-it-py>=4.4.0" in runtime_dependencies
+    assert not any(
+        requirement.lower().startswith("markdown-it-py")
+        for requirement in project["dependency-groups"]["dev"]
+    )
+
+    markdown_package = next(
+        package for package in lock["package"] if package["name"] == "markdown-it-py"
+    )
+    locked_version = tuple(int(part) for part in markdown_package["version"].split("."))
+    assert locked_version >= (4, 4, 0)
+
+    root_package = next(
+        package for package in lock["package"] if package["name"] == "soulmap-ai"
+    )
+    markdown_requirement = next(
+        requirement
+        for requirement in root_package["metadata"]["requires-dist"]
+        if requirement["name"] == "markdown-it-py"
+    )
+    assert markdown_requirement["specifier"] == ">=4.4.0"
+
+    runtime_source = (REPO_ROOT / "src/soulmap/runtime/io/markdown.py").read_text(
+        encoding="utf-8"
+    )
+    assert "from markdown_it import MarkdownIt" in runtime_source
 
 
 def _workflow_action_versions(
