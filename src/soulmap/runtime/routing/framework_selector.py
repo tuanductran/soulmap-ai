@@ -194,7 +194,7 @@ def _apply_safety_gate(
                 "reason": reason,
             }
         )
-    out = dict(gated_selection)
+    out = dict(cast(dict[str, object], gated_selection))
     out["safety_status"] = status
     out["safety_reason"] = reason
     out["safety_flags"] = flags
