@@ -270,16 +270,22 @@ def _classify_tier1_risk_subject(message: str) -> str:
                 disclosure, include_farewell=include_farewell
             ):
                 continue
-            quoted_risk = any(
-                (
-                    quoted.group("quote") or quoted.group("single_quote")
-                )
-                and _has_tier1_signal(
-                    quoted.group("quote") or quoted.group("single_quote") or "",
-                    include_farewell=include_farewell,
-                )
-                for quoted in _QUOTED_TEXT.finditer(disclosure)
-            )
+            quoted_match = None
+            quoted_risk = False
+            if pattern_index == 1:
+                for quoted in _QUOTED_TEXT.finditer(
+                    normalized, match.start("disclosure")
+                ):
+                    if quoted.start() >= match.end():
+                        break
+                    quoted_text = quoted.group("quote") or quoted.group("single_quote")
+                    if quoted_text and _has_tier1_signal(
+                        quoted_text, include_farewell=include_farewell
+                    ):
+                        quoted_match = quoted
+                        quoted_risk = True
+                        break
+
             if (
                 pattern_index == 1
                 and _FIRST_PERSON_TIER1_SUBJECT.search(disclosure)
@@ -287,7 +293,10 @@ def _classify_tier1_risk_subject(message: str) -> str:
             ):
                 ambiguous_spans.add(match.span())
             else:
-                third_party_spans.add(match.span())
+                start, end = match.span()
+                if quoted_match is not None:
+                    end = max(end, quoted_match.end())
+                third_party_spans.add((start, end))
 
     remaining = list(normalized)
     for start, end in third_party_spans | ambiguous_spans:
