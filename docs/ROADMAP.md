@@ -6,7 +6,7 @@
 > **Status:** Actively maintained
 > **Latest published release:** v0.16.0, published 2026-12-03.
 > **Repository baseline reviewed:** `main` as of 2027-01-01.
-> **Baseline commit:** `e456a5fb4c2049e0dbc70b058e6ffe6a12e37a31`.
+> **Baseline commit:** `936d9afd39eb3f000ca603a08f4a089d50d8bd0f`.
 
 This document is the **living roadmap** for SoulMap AI. It describes work that is still
 planned, conditional, or intentionally deferred. Completed phases and historical outcomes
@@ -65,11 +65,11 @@ decision explicitly change this Claude-first scope.
 
 ### Python Runtime Hardening & Evidence
 
-**Status:** Staged, evidence-first maintenance. The initial runtime contract and
-fail-closed audit is complete and recorded as Phase 37 in
-[`docs/MILESTONES.md`](MILESTONES.md). The remaining sequence continues with deterministic
-signal evidence; this workstream does not authorize unrelated behavior or architecture
-changes by itself.
+**Status:** Staged, evidence-first maintenance. The runtime contract hardening and
+deterministic signal-evidence review are recorded as Phases 37-38 in
+[`docs/MILESTONES.md`](MILESTONES.md). The remaining sequence is limited to follow-up
+work justified by the evidence; this workstream does not authorize unrelated behavior or
+architecture changes by itself.
 
 The current runtime already has separated detector, routing, guard, knowledge-loading, and
 synthesis surfaces; contract and mutation tests; deterministic safety evals; and CI checks
@@ -79,14 +79,12 @@ paths without a measured reason.
 
 **Priority sequence:**
 
-1. **Deterministic signal-evidence review - next.** Review the existing safety and routing
-   datasets for meaningful positive, hard near-miss, punctuation/spacing, and
-   language-specific cases. Record false-positive and false-negative examples by signal
-   family before changing detector rules. Re-evaluate the proposed bounded edit-distance
-   crisis backstop in
-   [ADR 0003](engineering/adr/0003-bounded-edit-distance-crisis-backstop-proposal.md)
-   against that evidence. ADR 0003 remains Proposed; no fuzzy matching implementation is
-   authorized until a separate decision accepts it.
+1. **Confirm the two high-consequence crisis candidates.** Add executable baseline
+   verification for the quoted third-party Tier 1 case and the English
+   `I don't want to live anymore` wording documented in
+   [the deterministic signal-evidence review](research/deterministic-signal-evidence-review-2027-01.md).
+   Keep attribution-policy and phrase-coverage changes separate, with paired positive and
+   negative regressions. No runtime change is implied until the results are confirmed.
 
 2. **Runtime language boundary maintenance.** Keep the locale capability matrix aligned
    with checked-in behavior. Crisis phrase packs exist for five language codes, while scope
