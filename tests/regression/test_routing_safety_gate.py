@@ -5,6 +5,16 @@ import pytest
 from soulmap.runtime.detectors.somatic_detector import detect_somatic
 from soulmap.runtime.routing import framework_selector
 
+# A complete selector selection envelope used by malformed-gate regression cases.
+VALID_GATE_SELECTION = {
+    "primary_framework": "MIRROR",
+    "secondary_layer": None,
+    "mode": "MIRROR",
+    "context": {},
+    "instruction": "",
+    "blocked": [],
+}
+
 # Helper to install default non-triggering detector stubs
 DEFAULTS = {
     "detect_crisis": {"tier": 0},
@@ -199,7 +209,7 @@ def test_every_routing_path_calls_safety_gate(
             "status": "UNKNOWN",
             "reason": "invalid",
             "flags": [],
-            "selection": {"primary_framework": "MIRROR", "mode": "MIRROR"},
+            "selection": VALID_GATE_SELECTION,
         },
         {"status": "PASS", "reason": "no_override", "flags": []},
         {
@@ -212,31 +222,61 @@ def test_every_routing_path_calls_safety_gate(
             "status": "PASS",
             "reason": "",
             "flags": [],
-            "selection": {"primary_framework": "MIRROR", "mode": "MIRROR"},
+            "selection": VALID_GATE_SELECTION,
         },
         {
             "status": "PASS",
             "reason": "no_override",
             "flags": "crisis",
-            "selection": {"primary_framework": "MIRROR", "mode": "MIRROR"},
+            "selection": VALID_GATE_SELECTION,
         },
         {
             "status": "PASS",
             "reason": "no_override",
             "flags": [],
-            "selection": {"mode": "MIRROR"},
+            "selection": {"mode": "MIRROR", "context": {}, "instruction": "", "blocked": []},
         },
         {
             "status": "PASS",
             "reason": "no_override",
             "flags": [],
-            "selection": {"primary_framework": "MIRROR"},
+            "selection": {"primary_framework": "MIRROR", "context": {}, "instruction": "", "blocked": []},
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {"primary_framework": "MIRROR", "mode": "MIRROR", "instruction": "", "blocked": []},
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {"primary_framework": "MIRROR", "mode": "MIRROR", "context": [], "instruction": "", "blocked": []},
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {"primary_framework": "MIRROR", "mode": "MIRROR", "context": {}, "blocked": []},
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {"primary_framework": "MIRROR", "mode": "MIRROR", "context": {}, "instruction": "", "blocked": [1]},
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {"primary_framework": "MIRROR", "mode": "MIRROR", "context": {}, "instruction": "", "blocked": [], "secondary_layer": 1},
         },
         {
             "status": "PASS",
             "reason": "no_override",
             "flags": [1],
-            "selection": {"primary_framework": "MIRROR", "mode": "MIRROR"},
+            "selection": VALID_GATE_SELECTION,
         },
     ],
     ids=[
@@ -249,6 +289,11 @@ def test_every_routing_path_calls_safety_gate(
         "non-list-flags",
         "missing-primary-framework",
         "missing-mode",
+        "missing-context",
+        "invalid-context-type",
+        "missing-instruction",
+        "non-string-blocked-entry",
+        "invalid-secondary-layer",
         "non-string-flag",
     ],
 )
