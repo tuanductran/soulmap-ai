@@ -23,7 +23,12 @@ RiskSubject = Literal["user", "third_party", "both", "unknown"]
 class CrisisDetection(TypedDict):
     """Stable result contract for the deterministic crisis detector."""
 
-    level: Literal["CRISIS_TIER1", "CRISIS_TIER2", "GRANDIOSITY_SIGNAL", "NO_CRISIS"]
+    level: Literal[
+        "CRISIS_TIER1",
+        "CRISIS_TIER2",
+        "GRANDIOSITY_SIGNAL",
+        "NO_CRISIS",
+    ]
     tier: Literal[0, 1, 2]
     action: Literal[
         "IMMEDIATE_SAFETY_RESPONSE",

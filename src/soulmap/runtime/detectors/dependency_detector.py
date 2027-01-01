@@ -24,10 +24,16 @@ from soulmap.runtime.knowledge.runtime_config import (
 )
 from soulmap.runtime.knowledge.runtime_registry import runtime_skill_path
 
+
 class DependencyResult(TypedDict):
     """Stable result contract for dependency analysis."""
 
-    level: Literal["NO_DATA", "LOW_DEPENDENCY", "MODERATE_DEPENDENCY", "HIGH_DEPENDENCY"]
+    level: Literal[
+        "NO_DATA",
+        "LOW_DEPENDENCY",
+        "MODERATE_DEPENDENCY",
+        "HIGH_DEPENDENCY",
+    ]
     score: int
     signals: list[str]
     recommendation: str
