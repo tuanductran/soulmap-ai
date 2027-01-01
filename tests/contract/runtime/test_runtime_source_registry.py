@@ -167,12 +167,18 @@ def test_runtime_markdown_loader_sections_match_their_skill_sources() -> None:
         tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
         aliases: dict[str, set[str]] = {}
         for node in ast.walk(tree):
-            if not isinstance(node, ast.Assign):
+            if isinstance(node, ast.Assign):
+                value = node.value
+                targets = node.targets
+            elif isinstance(node, ast.AnnAssign) and node.value is not None:
+                value = node.value
+                targets = [node.target]
+            else:
                 continue
-            source = _runtime_source_id(node.value, {})
+            source = _runtime_source_id(value, {})
             if source is None:
                 continue
-            for target in node.targets:
+            for target in targets:
                 if isinstance(target, ast.Name):
                     aliases.setdefault(target.id, set()).add(source)
 
