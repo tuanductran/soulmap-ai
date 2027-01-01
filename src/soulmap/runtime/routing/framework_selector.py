@@ -6,7 +6,7 @@ import logging
 import os
 import sys
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from typing import Literal, NotRequired, TypedDict, cast
 
 from soulmap.runtime.detectors.ancestral_detector import detect_ancestral
@@ -81,6 +81,7 @@ class FrameworkSelection(TypedDict):
     routing_action: NotRequired[str]
     template: NotRequired[dict[str, str]]
     debug: NotRequired[list[dict[str, object]]]
+    scope: NotRequired[Mapping[str, object]]
 
 
 def _grief_question_allowed(grief: dict[str, object]) -> bool:
@@ -455,7 +456,7 @@ async def select_framework_async(
                 message, history, memory, selection, debug_events, language=language
             )
             result["scope"] = scope
-            return _maybe_attach_debug(result, debug_events)
+            return cast(FrameworkSelection, _maybe_attach_debug(result, debug_events))
 
     breakthrough = await _run_detector_async(
         "insight_detector",
