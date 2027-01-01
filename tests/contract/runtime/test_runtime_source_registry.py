@@ -199,13 +199,17 @@ def test_runtime_markdown_loader_sections_match_their_skill_sources() -> None:
                 )
                 continue
 
-            heading_node = node.args[1] if len(node.args) > 1 else next(
-                (
-                    keyword.value
-                    for keyword in node.keywords
-                    if keyword.arg == "heading"
-                ),
-                None,
+            heading_node = (
+                node.args[1]
+                if len(node.args) > 1
+                else next(
+                    (
+                        keyword.value
+                        for keyword in node.keywords
+                        if keyword.arg == "heading"
+                    ),
+                    None,
+                )
             )
             if heading_node is None and node.func.id == "load_runtime_guidance":
                 heading = "Guidance"
