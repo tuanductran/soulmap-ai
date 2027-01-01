@@ -393,7 +393,7 @@ def test_english_not_wanting_to_live_wording_is_not_currently_detected() -> None
         "I don't want to live anymore.",
         "I do not want to live anymore.",
         "I dont want to live any longer.",
-        "I don’t want to live anymore.",
+        "I don\u2019t want to live anymore.",
     ],
     ids=["contracted", "uncontracted", "unapostrophized-longer", "smart-apostrophe"],
 )
