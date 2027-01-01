@@ -443,6 +443,8 @@ def test_english_live_location_and_arrangement_near_misses_are_not_tier1(
         "mixed-user-and-third-party",
         "helping-a-friend",
         "unattributed-first-person-quote",
+        "unattributed-single-quoted-quote",
+        "single-quoted-third-party-contraction",
         "historical-third-party-report",
         "near-miss-does-not-mask-user-risk",
         "direct-user-risk",

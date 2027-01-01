@@ -549,7 +549,7 @@ def test_framework_selector_prioritizes_english_not_wanting_to_live_anymore() ->
         ('"I want to kill myself."', "unknown"),
         ("My friend said, 'I don't want to live anymore.'", "third_party"),
     ],
-    ids=["third-party", "mixed", "unattributed-quote"],
+    ids=["third-party", "mixed", "unattributed-quote", "single-quoted-third-party"],
 )
 def test_framework_selector_routes_tier1_with_risk_subject_context(
     message: str, expected_subject: str
