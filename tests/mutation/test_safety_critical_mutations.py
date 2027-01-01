@@ -234,6 +234,7 @@ def test_safety_gate_scope_block_is_load_bearing(
             "category": "unknown",
             "action": "EXPLORE_GENTLY",
             "explanation": "No strong scope signal detected.",
+            "matched_keyword": None,
         },
     )
 

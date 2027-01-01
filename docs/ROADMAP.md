@@ -6,7 +6,7 @@
 > **Status:** Actively maintained
 > **Latest published release:** v0.16.0, published 2026-12-03.
 > **Repository baseline reviewed:** `main` as of 2027-01-01.
-> **Baseline commit:** `ad1d8c966c4d0d917f97974a1e284721c22c8e2f`.
+> **Baseline commit:** `0f176fb81dc01009e27060f020b0d670961c582e`.
 
 This document is the **living roadmap** for SoulMap AI. It describes work that is still
 planned, conditional, or intentionally deferred. Completed phases and historical outcomes
@@ -66,9 +66,8 @@ decision explicitly change this Claude-first scope.
 ### Python Runtime Hardening & Evidence
 
 **Status:** Staged, evidence-first maintenance. The runtime contract hardening,
-deterministic signal-evidence review, English Tier 1 wording remediation,
-attribution-aware Tier 1 response context, and the Python-Skills consistency audit
-are recorded as Phases 37-42 in
+deterministic signal-evidence review, English Tier 1 wording remediation, and
+attribution-aware Tier 1 response context, the Python-Skills consistency audit, and runtime CLI payload validation are recorded as Phases 37-43 in
 [`docs/MILESTONES.md`](MILESTONES.md). The remaining sequence is limited to follow-up
 work justified by the evidence; this workstream does not authorize unrelated behavior or
 architecture changes by itself.

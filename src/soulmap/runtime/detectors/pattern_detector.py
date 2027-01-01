@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import json
 import sys
-from typing import cast
 
-from soulmap.runtime.io.cli_payload import print_json_error, read_stdin_json_value
+from soulmap.runtime.io.cli_payload import (
+    print_json_error,
+    read_stdin_json_value,
+    require_message_list,
+)
 from soulmap.runtime.io.text_normalization import mask_third_party_attribution
 from soulmap.runtime.knowledge.keyword_lists import (
     load_runtime_guidance,
@@ -116,9 +119,9 @@ if __name__ == "__main__":
     try:
         data = read_stdin_json_value(strip=True)
         if isinstance(data, list):
-            messages = cast(list, data)
+            messages = require_message_list(data, "messages")
         else:
-            messages = cast(list, data.get("messages", []))
+            messages = require_message_list(data.get("messages", []), "messages")
         result = detect_patterns(messages)
         print(json.dumps(result, ensure_ascii=False, indent=2))
 

@@ -305,6 +305,20 @@ def test_safety_gate_does_not_pass_when_dependency_detector_raises(
             "category": "made_up_category",
             "action": "RESPOND_FULLY",
             "explanation": "x",
+            "matched_keyword": None,
+        },
+        {
+            "tier": "AMBIGUOUS",
+            "category": "unknown",
+            "action": "EXPLORE_GENTLY",
+            "explanation": "x",
+        },
+        {
+            "tier": "AMBIGUOUS",
+            "category": "unknown",
+            "action": "EXPLORE_GENTLY",
+            "explanation": "x",
+            "matched_keyword": 42,
         },
     ],
     ids=[
@@ -314,6 +328,8 @@ def test_safety_gate_does_not_pass_when_dependency_detector_raises(
         "mismatched-action",
         "empty-category",
         "unknown-category",
+        "missing-matched-keyword",
+        "invalid-matched-keyword",
     ],
 )
 def test_safety_gate_rejects_malformed_scope_results(

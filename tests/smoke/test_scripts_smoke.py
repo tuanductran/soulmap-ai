@@ -205,6 +205,70 @@ def test_pattern_detector_returns_detected_pattern_payload() -> None:
     assert data["patterns_detected"]
 
 
+def test_pattern_detector_rejects_non_list_messages_payload() -> None:
+    result = run_process(
+        [sys.executable, "-m", "soulmap.runtime.detectors.pattern_detector"],
+        '{"messages": "not-a-list"}',
+    )
+
+    assert result.returncode == 1
+    assert "Traceback" not in result.stdout
+    assert json.loads(result.stdout) == {"error": "Field 'messages' must be a list."}
+
+
+def test_pattern_detector_accepts_and_normalizes_top_level_array_payload() -> None:
+    payload = [
+        {"role": "user", "content": "I always leave before they can leave me."},
+        "not-a-message",
+        {
+            "role": "user",
+            "content": "Every relationship always ends the same and I push people away.",
+        },
+    ]
+    result = run_process(
+        [sys.executable, "-m", "soulmap.runtime.detectors.pattern_detector"],
+        json.dumps(payload),
+    )
+
+    assert result.returncode == 0
+    data = json.loads(result.stdout)
+    assert data["primary_pattern"] == "abandonment_loop"
+
+
+def test_dependency_detector_rejects_non_list_messages_payload() -> None:
+    result = run_process(
+        [sys.executable, "-m", "soulmap.runtime.detectors.dependency_detector"],
+        '{"messages": "not-a-list"}',
+    )
+
+    assert result.returncode == 1
+    assert "Traceback" not in result.stdout
+    assert json.loads(result.stdout) == {
+        "level": "ERROR",
+        "error": "Field 'messages' must be a list.",
+    }
+
+
+def test_dependency_detector_accepts_top_level_array_payload() -> None:
+    payload = [{"role": "user", "content": "I don't know what I would do without you."}]
+    result = run_process(
+        [sys.executable, "-m", "soulmap.runtime.detectors.dependency_detector"],
+        json.dumps(payload),
+    )
+
+    assert result.returncode == 0
+    assert json.loads(result.stdout)["level"] == "HIGH_DEPENDENCY"
+
+
+def test_dependency_detector_preserves_empty_input_no_data_contract() -> None:
+    result = run_process(
+        [sys.executable, "-m", "soulmap.runtime.detectors.dependency_detector"], ""
+    )
+
+    assert result.returncode == 0
+    assert json.loads(result.stdout)["level"] == "NO_DATA"
+
+
 def test_framework_selector_rejects_non_object_payload() -> None:
     result = run_process(
         [sys.executable, "-m", "soulmap.runtime.routing.framework_selector"], "[]"

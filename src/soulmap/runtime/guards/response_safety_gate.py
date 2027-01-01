@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import json
+from typing import cast
 
 from soulmap.runtime.detectors.crisis_detector import detect_crisis
-from soulmap.runtime.detectors.dependency_detector import analyze_dependency
+from soulmap.runtime.detectors.dependency_detector import (
+    DependencyResult,
+    analyze_dependency,
+)
 from soulmap.runtime.io.cli_payload import (
     print_json_error,
     read_stdin_json,
@@ -13,7 +17,10 @@ from soulmap.runtime.io.cli_payload import (
 )
 from soulmap.runtime.knowledge.orchestration_source import load_orchestration_rules
 from soulmap.runtime.knowledge.scope_source import load_scope_rules
-from soulmap.runtime.routing.scope_classifier import classify_message
+from soulmap.runtime.routing.scope_classifier import (
+    ScopeClassification,
+    classify_message,
+)
 
 _DEPENDENCY_LEVELS = {
     "NO_DATA",
@@ -30,7 +37,7 @@ _SCOPE_ACTIONS = {
 }
 
 
-def _require_dependency_result(result: object) -> dict:
+def _require_dependency_result(result: object) -> DependencyResult:
     """Reject malformed dependency output rather than treating it as no signal."""
     if not isinstance(result, dict):
         raise ValueError("Dependency detector returned an invalid result.")
@@ -48,10 +55,12 @@ def _require_dependency_result(result: object) -> dict:
         or not isinstance(recommendation, str)
     ):
         raise ValueError("Dependency detector returned an invalid result.")
-    return result
+    return cast(DependencyResult, result)
 
 
-def _require_scope_result(result: object, *, language: str | None) -> dict:
+def _require_scope_result(
+    result: object, *, language: str | None
+) -> ScopeClassification:
     """Validate scope tier/action pairing before applying a routing decision.
 
     Args:
@@ -64,6 +73,7 @@ def _require_scope_result(result: object, *, language: str | None) -> dict:
     category = result.get("category")
     action = result.get("action")
     explanation = result.get("explanation")
+    matched_keyword = result.get("matched_keyword")
     rules = load_scope_rules(language)
     scope_categories = {
         "BLACKLIST_PROHIBITED": frozenset(rules.blacklist_prohibited),
@@ -80,9 +90,11 @@ def _require_scope_result(result: object, *, language: str | None) -> dict:
         or category not in scope_categories[tier]
         or not isinstance(explanation, str)
         or not explanation.strip()
+        or "matched_keyword" not in result
+        or (matched_keyword is not None and not isinstance(matched_keyword, str))
     ):
         raise ValueError("Scope classifier returned an invalid result.")
-    return result
+    return cast(ScopeClassification, result)
 
 
 def apply_safety_gate(
