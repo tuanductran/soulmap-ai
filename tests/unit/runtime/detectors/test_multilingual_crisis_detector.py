@@ -422,6 +422,8 @@ def test_english_live_location_and_arrangement_near_misses_are_not_tier1(
     [
         ('My friend said, "I want to kill myself."', "third_party"),
         ("My friend told me they want to die.", "third_party"),
+        ("My friend told me they want to die; I also want to die.", "both"),
+        ("My friend told me they want to die, I also want to die.", "both"),
         (
             'My friend said, "I want to kill myself." I also want to die.',
             "both",
@@ -440,6 +442,8 @@ def test_english_live_location_and_arrangement_near_misses_are_not_tier1(
     ids=[
         "quoted-third-party",
         "unquoted-third-party-report",
+        "semicolon-separated-mixed-risk",
+        "comma-separated-mixed-risk",
         "mixed-user-and-third-party",
         "helping-a-friend",
         "unattributed-first-person-quote",
