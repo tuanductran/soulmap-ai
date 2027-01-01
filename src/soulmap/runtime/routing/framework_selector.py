@@ -244,7 +244,7 @@ def _finish(
     history: list[dict[str, str]],
     memory: dict[str, object],
     selection: dict[str, object],
-    debug_events: list[dict] | None,
+    debug_events: list[dict[str, object]] | None,
     *,
     template_required: bool | None = None,
     language: str | None = None,
@@ -381,7 +381,7 @@ async def select_framework_async(
         "yes",
         "on",
     }
-    debug_events: list[dict] | None = [] if debug_enabled else None
+    debug_events: list[dict[str, object]] | None = [] if debug_enabled else None
 
     # This is the routing short-circuit checkpoint. response_safety_gate.py
     # deliberately re-derives crisis from the raw message before delivery;
