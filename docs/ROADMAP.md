@@ -67,7 +67,7 @@ decision explicitly change this Claude-first scope.
 
 **Status:** Staged, evidence-first maintenance. The runtime contract hardening,
 deterministic signal-evidence review, English Tier 1 wording remediation,
-attribution-aware Tier 1 response context, and the Python–Skills consistency audit
+attribution-aware Tier 1 response context, and the Python-Skills consistency audit
 are recorded as Phases 37-42 in
 [`docs/MILESTONES.md`](MILESTONES.md). The remaining sequence is limited to follow-up
 work justified by the evidence; this workstream does not authorize unrelated behavior or
