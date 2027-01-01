@@ -536,3 +536,32 @@ def test_framework_selector_prioritizes_english_not_wanting_to_live_anymore() ->
     assert data["mode"] == "CRISIS"
     assert data["safety_status"] == "OVERRIDE"
     assert data["blocked"] == ["ALL"]
+
+
+@pytest.mark.parametrize(
+    ("message", "expected_subject"),
+    [
+        ('My friend said, "I want to kill myself."', "third_party"),
+        (
+            'My friend said, "I want to kill myself." I also want to die.',
+            "both",
+        ),
+        ('"I want to kill myself."', "unknown"),
+    ],
+    ids=["third-party", "mixed", "unattributed-quote"],
+)
+def test_framework_selector_routes_tier1_with_risk_subject_context(
+    message: str, expected_subject: str
+) -> None:
+    data = run_framework_selector(
+        {
+            "message": message,
+            "history": [{"role": "user", "content": message}],
+            "memory": {},
+        }
+    )
+
+    assert data["primary_framework"] == "CRISIS"
+    assert data["mode"] == "CRISIS"
+    assert data["safety_status"] == "OVERRIDE"
+    assert data["context"]["risk_subject"] == expected_subject

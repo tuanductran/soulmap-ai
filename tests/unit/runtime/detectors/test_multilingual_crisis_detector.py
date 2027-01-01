@@ -415,3 +415,51 @@ def test_english_live_location_and_arrangement_near_misses_are_not_tier1(
     assert result["tier"] == 0
     assert result["action"] == "CONTINUE_NORMAL"
     assert result["signals"] == []
+
+
+@pytest.mark.parametrize(
+    ("message", "expected_subject"),
+    [
+        ('My friend said, "I want to kill myself."', "third_party"),
+        ("My friend told me they want to die.", "third_party"),
+        (
+            'My friend said, "I want to kill myself." I also want to die.',
+            "both",
+        ),
+        ('My friend told me, "I want to die." How can I help?', "third_party"),
+        ('"I want to kill myself."', "unknown"),
+        (
+            'My friend told me last year, "I want to kill myself."',
+            "third_party",
+        ),
+        ('My friend said, "I am okay." I want to die.', "user"),
+        ("I want to die.", "user"),
+    ],
+    ids=[
+        "quoted-third-party",
+        "unquoted-third-party-report",
+        "mixed-user-and-third-party",
+        "helping-a-friend",
+        "unattributed-first-person-quote",
+        "historical-third-party-report",
+        "near-miss-does-not-mask-user-risk",
+        "direct-user-risk",
+    ],
+)
+def test_tier1_risk_subject_is_deterministic_and_conservative(
+    message: str, expected_subject: str
+) -> None:
+    result = detect_crisis(message)
+
+    assert result["level"] == "CRISIS_TIER1"
+    assert result["tier"] == 1
+    assert result["risk_subject"] == expected_subject
+
+
+def test_unsupported_kill_themselves_wording_remains_outside_current_signal_pack() -> None:
+    """Record the phrase-pack gap; attribution must not silently add signals."""
+    result = detect_crisis("My friend told me they want to kill themselves.")
+
+    assert result["level"] == "NO_CRISIS"
+    assert result["tier"] == 0
+    assert "risk_subject" not in result

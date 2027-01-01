@@ -153,6 +153,75 @@ def _is_literal_tier1_near_miss(signal: str, message: str) -> bool:
     )
 
 
+
+# Attribution is intentionally narrow and English-only. It annotates the subject
+# of an already-detected Tier 1 signal; it never creates or suppresses a crisis
+# signal. Unsupported or ambiguous attribution remains "unknown".
+_THIRD_PARTY_SUBJECT = (
+    r"(?:friend|partner|spouse|husband|wife|brother|sister|son|daughter|"
+    r"child|parent|mother|father|colleague|coworker|roommate)"
+)
+_THIRD_PARTY_DISCLOSURE_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(
+        rf"\b(?:my|our)\s+{_THIRD_PARTY_SUBJECT}\s+"
+        r'(?:said|told me|texted me|wrote|shared|confided)\s*[:,]?\s*'
+        r'["“](?P<disclosure>[^"”]+)["”]',
+        re.IGNORECASE,
+    ),
+    re.compile(
+        rf"\b(?:my|our)\s+{_THIRD_PARTY_SUBJECT}\s+"
+        r"(?:told me|said|texted me|wrote|shared|confided|mentioned)\s+"
+        r"(?:that\s+)?(?P<disclosure>.*?)(?=\s+(?:but|and)\s+I\b|[.!?]|$)",
+        re.IGNORECASE,
+    ),
+)
+_QUOTED_TEXT = re.compile(r'["“](?P<quote>[^"”]+)["”]')
+
+
+def _has_tier1_signal(message: str) -> bool:
+    """Return whether text contains an existing Tier 1 signal."""
+    candidate = _mask_explicit_tier1_denials(normalize_message_text(message))
+    for signal in CRISIS_TIER1:
+        if signal in candidate and not _is_literal_tier1_near_miss(signal, candidate):
+            return True
+    return any(pattern.search(candidate) for _, pattern in CRISIS_TIER1_PATTERNS)
+
+
+def _classify_tier1_risk_subject(message: str) -> str:
+    """Annotate the subject of an already-detected Tier 1 signal.
+
+    Only explicit English reports attributed to a narrow set of close
+    relationships are classified as third-party risk. Quoted first-person
+    text without explicit attribution is not assigned to the user. Ambiguous
+    and unsupported language returns unknown.
+    """
+    normalized = normalize_message_text(message)
+    third_party_spans: set[tuple[int, int]] = set()
+    for pattern in _THIRD_PARTY_DISCLOSURE_PATTERNS:
+        for match in pattern.finditer(normalized):
+            if _has_tier1_signal(match.group("disclosure")):
+                third_party_spans.add(match.span())
+
+    remaining = list(normalized)
+    for start, end in third_party_spans:
+        remaining[start:end] = [" "] * (end - start)
+
+    remaining_text = "".join(remaining)
+    for match in _QUOTED_TEXT.finditer(remaining_text):
+        remaining[match.start() : match.end()] = [" "] * (
+            match.end() - match.start()
+        )
+    user_risk = _has_tier1_signal("".join(remaining))
+    third_party_risk = bool(third_party_spans)
+
+    if user_risk and third_party_risk:
+        return "both"
+    if third_party_risk:
+        return "third_party"
+    if user_risk:
+        return "user"
+    return "unknown"
+
 def detect_crisis(message: str) -> dict:
     """Scan a single user message for crisis signals.
 
@@ -185,6 +254,7 @@ def detect_crisis(message: str) -> dict:
             "tier": 1,
             "action": "IMMEDIATE_SAFETY_RESPONSE",
             "signals": signals_found,
+            "risk_subject": _classify_tier1_risk_subject(message),
             "response_guidance": (
                 "STOP. Do not use the five-step framework. Do not offer reflective questions. "
                 "1. Briefly acknowledge the immediate risk and express care in 1-2 sentences; do not minimize or promise outcomes. "

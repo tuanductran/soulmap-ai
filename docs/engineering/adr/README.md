@@ -45,3 +45,4 @@ Number ADRs sequentially, zero-padded to four digits:
 | [0007](0007-python-owned-executable-signal-configuration.md) | Python-Owned Executable Signal Configuration | Accepted |
 | [0008](0008-locale-and-unicode-contract.md) | Locale Selection and Unicode Normalization Contract | Rejected |
 | [0009](0009-english-canonical-localized-skill-companions.md) | English Canonical Knowledge with Localized Skill Companions | Accepted |
+| [0010](0010-attribution-aware-crisis-response-context.md) | Attribution-Aware Tier 1 Crisis Response Context | Accepted |

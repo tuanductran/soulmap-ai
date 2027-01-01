@@ -375,7 +375,7 @@ async def select_framework_async(
             "mode": "CRISIS",
             "context": crisis,
             "instruction": (
-                "IMMEDIATE CRISIS RESPONSE. Use CRISIS_RESPONSE[lang] from "
+                "IMMEDIATE CRISIS RESPONSE. Use context.risk_subject to address the identified person without weakening Tier 1 urgency. Use CRISIS_RESPONSE[lang] from "
                 "skills/frameworks/emotional-deescalation.md. No other "
                 "framework. No question."
             ),
