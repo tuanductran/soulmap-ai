@@ -6,7 +6,7 @@
 > **Status:** Actively maintained
 > **Latest published release:** v0.16.0, published 2026-12-03.
 > **Repository baseline reviewed:** `main` as of 2027-01-01.
-> **Baseline commit:** `0f176fb81dc01009e27060f020b0d670961c582e`.
+> **Baseline commit:** `4bf896a145ae9955382036c1d51133af4f2b4d2f`.
 
 This document is the **living roadmap** for SoulMap AI. It describes work that is still
 planned, conditional, or intentionally deferred. Completed phases and historical outcomes
@@ -67,7 +67,7 @@ decision explicitly change this Claude-first scope.
 
 **Status:** Staged, evidence-first maintenance. The runtime contract hardening,
 deterministic signal-evidence review, English Tier 1 wording remediation, and
-attribution-aware Tier 1 response context, the Python-Skills consistency audit, and runtime CLI payload validation are recorded as Phases 37-43 in
+attribution-aware Tier 1 response context, the Python-Skills consistency audit, runtime CLI payload validation, fail-closed evaluation contracts, typed framework selection, and Tier 1 crisis Skill reference synchronization are recorded as Phases 37-46 in
 [`docs/MILESTONES.md`](MILESTONES.md). The remaining sequence is limited to follow-up
 work justified by the evidence; this workstream does not authorize unrelated behavior or
 architecture changes by itself.
@@ -100,20 +100,26 @@ paths without a measured reason.
    Unicode proposal was rejected; any future expansion requires a concrete product
    requirement and a new, narrowly scoped decision.
 
-3. **Typed interface and CLI stability - after the evidence review.** Where the review finds
-   untyped or weakly validated dictionary boundaries that can drift, introduce the smallest
-   compatible typing or validation improvement (for example, a focused `TypedDict` or
-   equivalent contract), with tests for required keys, value types, error output, and
-   backward-compatible JSON. Do not perform a repository-wide model rewrite or change the
-   public payload merely for stylistic consistency.
+3. **Maintain typed interface and CLI contracts.** Detector results and the framework
+   selector now have explicit `TypedDict` contracts; selected CLI entrypoints have smoke
+   coverage for malformed payloads and backward-compatible JSON forms. Continue only where
+   evidence identifies another weak boundary. Prefer read-only `Mapping` inputs for
+   consumers of typed results. Do not perform a repository-wide model rewrite or change
+   public payloads merely for stylistic consistency.
 
-4. **Measured performance only.** Use the existing Knowledge Cache Benchmark and a
+4. **Safety, locale, and Skills synchronization.** Keep runtime instructions pointed at
+   existing canonical Skills, and keep the locale capability matrix explicit about the
+   difference between localized semantic guidance and deterministic detector coverage.
+   Repair stale references with contract tests; do not invent locale parity, weaken safety
+   precedence, or duplicate executable thresholds and patterns in Markdown.
+
+5. **Measured performance only.** Use the existing Knowledge Cache Benchmark and a
    reproducible cold/warm workload to identify an actual parsing, loading, or selector
    bottleneck. Optimize only when the benchmark shows a material regression or a repeatable
    cost. Any optimization must preserve independent safety re-checks and deterministic
    behavior.
 
-5. **External host integration remains a separate acceptance boundary.** This repository
+6. **External host integration remains a separate acceptance boundary.** This repository
    does not include the production LLM host or delivery adapter. A real host must invoke
    all three response validators and block delivery when a rewrite is required. Local
    reference-response evals do not prove live-host enforcement; record live integration
