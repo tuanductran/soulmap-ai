@@ -505,9 +505,7 @@ def test_english_they_want_to_kill_themselves_is_tier1(
 
 
 def test_english_third_person_denial_does_not_match_new_tier1_phrase() -> None:
-    result = detect_crisis(
-        "My friend told me they do not want to kill themselves."
-    )
+    result = detect_crisis("My friend told me they do not want to kill themselves.")
 
     assert result["level"] == "NO_CRISIS"
     assert result["tier"] == 0
