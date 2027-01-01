@@ -4,9 +4,14 @@ from __future__ import annotations
 
 import json
 import sys
-from typing import Literal, TypedDict, cast
+from typing import Literal, TypedDict
 
-from soulmap.runtime.io.cli_payload import print_json_error, read_stdin_json_value
+from soulmap.runtime.io.cli_payload import (
+    print_json_error,
+    read_stdin_json_value,
+    require_dict_field,
+    require_message_list,
+)
 from soulmap.runtime.io.text_normalization import mask_third_party_attribution
 from soulmap.runtime.knowledge.stage_classifier import (
     StageClassifierRules,
@@ -176,12 +181,11 @@ if __name__ == "__main__":
     try:
         data = read_stdin_json_value(strip=True)
         if isinstance(data, list):
-            messages = cast(list[ConversationMessage], data)
+            messages = require_message_list(data, "messages")
             memory = {}
         else:
-            messages = cast(list[ConversationMessage], data.get("messages", []))
-            value = data.get("memory", {})
-            memory = value if isinstance(value, dict) else {}
+            messages = require_message_list(data.get("messages", []), "messages")
+            memory = require_dict_field(data, "memory")
         print(json.dumps(detect_stage(messages, memory), ensure_ascii=False, indent=2))
     except ValueError as error:
         print_json_error(error)
