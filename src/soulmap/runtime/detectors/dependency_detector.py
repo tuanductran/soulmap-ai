@@ -10,6 +10,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Literal, TypedDict
 
+from soulmap.runtime.io.cli_payload import parse_json_value, require_message_list
 from soulmap.runtime.io.text_normalization import normalize_message_text
 from soulmap.runtime.knowledge.keyword_lists import (
     load_key_value_table,
@@ -443,13 +444,14 @@ if __name__ == "__main__":
             )
             sys.exit(0)
 
-        data = json.loads(raw)
-        messages = data if isinstance(data, list) else data.get("messages", [])
+        data = parse_json_value(raw)
+        message_payload = data if isinstance(data, list) else data.get("messages", [])
+        messages = require_message_list(message_payload, "messages")
         result = analyze_dependency(messages)
         print(json.dumps(result, ensure_ascii=False, indent=2))
 
-    except json.JSONDecodeError as e:
-        print(json.dumps({"level": "ERROR", "error": f"JSON parse error: {e!s}"}))
+    except ValueError as e:
+        print(json.dumps({"level": "ERROR", "error": str(e)}))
         sys.exit(1)
     except Exception as e:
         print(json.dumps({"level": "ERROR", "error": str(e)}))
