@@ -39,17 +39,25 @@ For an already-detected Tier 1 message, the detector adds risk_subject
 with exactly one of four values:
 
 - user: an explicit first-person Tier 1 signal outside quoted or attributed
-  third-party text.
+  third-party text. Farewell signals are included when the existing detector
+  recognizes them.
 - third_party: an existing Tier 1 signal occurs inside a narrowly
   recognized, explicitly attributed English report about another person.
+  Quoted first-person disclosures are attributed to the quoted speaker;
+  unquoted reports are attributed only when their disclosure uses a clear
+  third-person referent.
 - both: both an attributed third-party signal and a separate user signal
   are present.
 - unknown: attribution is absent, ambiguous, unsupported, or cannot be
-  safely resolved. A first-person quotation without explicit attribution is
-  not automatically assigned to the user or a third party.
+  safely resolved. This includes unquoted indirect first-person reports and
+  third-person signals without an explicit reporting construction. A
+  first-person quotation without explicit attribution is not automatically
+  assigned to the user or a third party.
 
 The annotator is intentionally limited to explicit English reporting
-constructions and a bounded set of relationship terms. Other languages,
+constructions and a bounded set of relationship terms. User classification
+requires an explicit first-person referent in the same risk clause; generic
+Tier 1 phrases and third-person referents are not enough to label the user. Other languages,
 unrecognized relationship terms, and ambiguous cases return unknown.
 This is a conservative annotation boundary, not a claim of language parity.
 

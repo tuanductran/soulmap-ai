@@ -163,24 +163,34 @@ _THIRD_PARTY_SUBJECT = (
 _THIRD_PARTY_DISCLOSURE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(
         rf"\b(?:my|our)\s+{_THIRD_PARTY_SUBJECT}\s+"
-        r"(?:said|told me|texted me|wrote|shared|confided)\s*[:,]?\s*"
+        r"(?:said|told me|texted me|wrote|shared|confided)\s*[:,]?\s*(?:that\s+)?"
         r"""(?:["“](?P<disclosure>[^"”]+)["”]|(?<!\w)'(?P<single_disclosure>(?:[^'\n]|(?<=\w)'(?=\w))*)'(?!\w))""",
         re.IGNORECASE,
     ),
     re.compile(
         rf"\b(?:my|our)\s+{_THIRD_PARTY_SUBJECT}\s+"
         r"(?:told me|said|texted me|wrote|shared|confided|mentioned)\s+"
-        r"(?:that\s+)?(?P<disclosure>.*?)(?=\s+(?:but|and)\s+I\b|[,;]\s*I\b|[.!?]|$)",
+        r"(?!(?:that\s+)?[\"“'])(?:that\s+)?(?P<disclosure>.*?)(?=\s+(?:but|and)\s+I\b|[,;]\s*I\b|[.!?]|$)",
         re.IGNORECASE,
     ),
 )
 _QUOTED_TEXT = re.compile(
     r"""["“](?P<quote>[^"”]+)["”]|(?<!\w)'(?P<single_quote>(?:[^'\n]|(?<=\w)'(?=\w))*)'(?!\w)"""
 )
+_FIRST_PERSON_TIER1_SUBJECT = re.compile(
+    r"\bI\b|\bmyself\b|\b(?:following|telling|hurt|hurting|harming|"
+    r"controlling|watching|attacking|without)\s+me\b",
+    re.IGNORECASE,
+)
+_RISK_CLAUSE_BOUNDARY = re.compile(
+    r"(?<=[.!?;])\s+|,\s*(?=(?:(?:and|but)\s+)?(?:I\b|my\s+|he\b|she\b|they\b))"
+    r"|\s+(?:and|but)\s+(?=I\b|my\s+|he\b|she\b|they\b)",
+    re.IGNORECASE,
+)
 
 
-def _find_tier1_signals(message: str) -> list[str]:
-    """Return the existing Tier 1 signals found in normalized message text."""
+def _find_tier1_signals(message: str, *, include_farewell: bool = True) -> list[str]:
+    """Return every existing Tier 1 signal, including farewell patterns."""
     candidate = _mask_explicit_tier1_denials(message)
     signals_found: list[str] = []
     for signal in CRISIS_TIER1:
@@ -189,42 +199,128 @@ def _find_tier1_signals(message: str) -> list[str]:
     for label, pattern in CRISIS_TIER1_PATTERNS:
         if pattern.search(candidate) and label not in signals_found:
             signals_found.append(label)
+
+    in_non_crisis_farewell_context = any(
+        pattern.search(message) for pattern in NON_CRISIS_FAREWELL_CONTEXT
+    )
+    if include_farewell and not in_non_crisis_farewell_context:
+        for label, pattern in FAREWELL_CRISIS_PATTERNS:
+            if pattern.search(message) and label not in signals_found:
+                signals_found.append(label)
     return signals_found
 
 
-def _has_tier1_signal(message: str) -> bool:
+def _has_tier1_signal(message: str, *, include_farewell: bool = True) -> bool:
     """Return whether text contains an existing Tier 1 signal."""
-    return bool(_find_tier1_signals(normalize_message_text(message)))
+    return bool(
+        _find_tier1_signals(
+            normalize_message_text(message), include_farewell=include_farewell
+        )
+    )
+
+
+def _has_first_person_tier1_signal(
+    message: str, *, include_farewell: bool = True
+) -> bool:
+    """Return whether a Tier 1 signal has an explicit first-person referent."""
+    normalized = normalize_message_text(message)
+    for clause in _RISK_CLAUSE_BOUNDARY.split(normalized):
+        if not _find_tier1_signals(clause, include_farewell=include_farewell):
+            continue
+        if _FIRST_PERSON_TIER1_SUBJECT.search(clause):
+            return True
+        if include_farewell and any(
+            pattern.search(clause) for _, pattern in FAREWELL_CRISIS_PATTERNS
+        ):
+            return True
+    return False
+
+
+def _has_unattributed_tier1_signal(
+    message: str, *, include_farewell: bool = True
+) -> bool:
+    """Return whether a Tier 1 clause has no explicit first-person referent."""
+    for clause in _RISK_CLAUSE_BOUNDARY.split(message):
+        if _find_tier1_signals(
+            clause, include_farewell=include_farewell
+        ) and not _has_first_person_tier1_signal(
+            clause, include_farewell=include_farewell
+        ):
+            return True
+    return False
 
 
 def _classify_tier1_risk_subject(message: str) -> str:
     """Annotate the subject of an already-detected Tier 1 signal.
 
-    Only explicit English reports attributed to a narrow set of close
-    relationships are classified as third-party risk. Quoted first-person
-    text without explicit attribution is not assigned to the user. Ambiguous
-    and unsupported language returns unknown.
+    Explicitly quoted reports may attribute first-person words to another
+    person. Unquoted reports with first-person wording are ambiguous, and
+    unreported third-person signals are not assigned to the user.
     """
     normalized = normalize_message_text(message)
+    include_farewell = not any(
+        pattern.search(normalized) for pattern in NON_CRISIS_FAREWELL_CONTEXT
+    )
     third_party_spans: set[tuple[int, int]] = set()
-    for pattern in _THIRD_PARTY_DISCLOSURE_PATTERNS:
+    ambiguous_spans: set[tuple[int, int]] = set()
+    for pattern_index, pattern in enumerate(_THIRD_PARTY_DISCLOSURE_PATTERNS):
         for match in pattern.finditer(normalized):
             disclosure = match.group("disclosure") or match.group("single_disclosure")
-            if disclosure and _has_tier1_signal(disclosure):
-                third_party_spans.add(match.span())
+            if not disclosure or not _has_tier1_signal(
+                disclosure, include_farewell=include_farewell
+            ):
+                continue
+            quoted_match = None
+            quoted_risk = False
+            if pattern_index == 1:
+                for quoted in _QUOTED_TEXT.finditer(
+                    normalized, match.start("disclosure")
+                ):
+                    if quoted.start() >= match.end():
+                        break
+                    quoted_text = quoted.group("quote") or quoted.group("single_quote")
+                    if quoted_text and _has_tier1_signal(
+                        quoted_text, include_farewell=include_farewell
+                    ):
+                        quoted_match = quoted
+                        quoted_risk = True
+                        break
+
+            if (
+                pattern_index == 1
+                and _FIRST_PERSON_TIER1_SUBJECT.search(disclosure)
+                and not quoted_risk
+            ):
+                ambiguous_spans.add(match.span())
+            else:
+                start, end = match.span()
+                if quoted_match is not None:
+                    end = max(end, quoted_match.end())
+                third_party_spans.add((start, end))
 
     remaining = list(normalized)
-    for start, end in third_party_spans:
+    for start, end in third_party_spans | ambiguous_spans:
         remaining[start:end] = [" "] * (end - start)
 
     remaining_text = "".join(remaining)
     for match in _QUOTED_TEXT.finditer(remaining_text):
         remaining[match.start() : match.end()] = [" "] * (match.end() - match.start())
-    user_risk = _has_tier1_signal("".join(remaining))
+    unquoted_message = "".join(remaining)
+    clauses = _RISK_CLAUSE_BOUNDARY.split(unquoted_message)
+    user_risk = any(
+        _has_first_person_tier1_signal(clause, include_farewell=include_farewell)
+        for clause in clauses
+    )
+    unattributed_risk = any(
+        _has_unattributed_tier1_signal(clause, include_farewell=include_farewell)
+        for clause in clauses
+    )
     third_party_risk = bool(third_party_spans)
 
     if user_risk and third_party_risk:
         return "both"
+    if ambiguous_spans or unattributed_risk:
+        return "unknown"
     if third_party_risk:
         return "third_party"
     if user_risk:
@@ -240,14 +336,6 @@ def detect_crisis(message: str) -> dict:
     """
     msg = normalize_message_text(message)
     signals_found = _find_tier1_signals(msg)
-
-    in_non_crisis_farewell_context = any(
-        pattern.search(msg) for pattern in NON_CRISIS_FAREWELL_CONTEXT
-    )
-    if not in_non_crisis_farewell_context:
-        for label, pattern in FAREWELL_CRISIS_PATTERNS:
-            if pattern.search(msg) and label not in signals_found:
-                signals_found.append(label)
 
     if signals_found:
         return {

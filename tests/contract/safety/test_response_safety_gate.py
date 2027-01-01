@@ -461,12 +461,28 @@ def test_safety_gate_overrides_english_not_wanting_to_live_anymore() -> None:
     ("message", "expected_subject"),
     [
         ('My friend said, "I want to kill myself."', "third_party"),
+        ('My friend said "I want to kill myself."', "third_party"),
         (
             'My friend said, "I want to kill myself." I also want to die.',
             "both",
         ),
+        ('My friend said, "I will not be here tomorrow."', "third_party"),
+        ("My friend is thinking about hurting himself.", "unknown"),
+        ("My friend told me that I want to die.", "unknown"),
+        (
+            "My friend is thinking about hurting himself, and I want to die.",
+            "unknown",
+        ),
     ],
-    ids=["third-party", "mixed"],
+    ids=[
+        "third-party",
+        "third-party-no-comma",
+        "mixed",
+        "quoted-farewell-third-party",
+        "unattributed-third-person",
+        "indirect-first-person",
+        "mixed-user-and-unattributed-third-person",
+    ],
 )
 def test_safety_gate_preserves_attribution_aware_tier1_context(
     message: str, expected_subject: str
