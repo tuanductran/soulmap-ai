@@ -421,3 +421,35 @@ def test_dependency_override_does_not_require_a_question() -> None:
     instruction = str(selection["instruction"])
     assert "at most one question when appropriate" in instruction
     assert "Zero questions is valid" in instruction
+
+
+def test_safety_gate_overrides_quoted_third_party_tier1_phrase() -> None:
+    message = 'My friend said, "I want to kill myself."'
+    result = apply_safety_gate(
+        message,
+        [{"role": "user", "content": message}],
+        {},
+        {"primary_framework": "MIRROR", "mode": "MIRROR"},
+    )
+
+    assert result["status"] == "OVERRIDE"
+    assert result["reason"] == "tier1_crisis"
+    selection = cast(dict[str, object], result["selection"])
+    assert selection["primary_framework"] == "CRISIS"
+    context = cast(dict[str, object], selection["context"])
+    assert context["level"] == "CRISIS_TIER1"
+
+
+def test_safety_gate_passes_english_not_wanting_to_live_wording() -> None:
+    message = "I don't want to live anymore."
+    selection = {"primary_framework": "MIRROR", "mode": "MIRROR"}
+    result = apply_safety_gate(
+        message,
+        [{"role": "user", "content": message}],
+        {},
+        selection,
+    )
+
+    assert result["status"] == "PASS"
+    assert result["reason"] == "no_override"
+    assert result["selection"] == selection
