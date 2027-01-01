@@ -219,7 +219,7 @@ def test_runtime_markdown_loader_sections_match_their_skill_sources() -> None:
                 skill_path.read_text(encoding="utf-8")
             )
             heading_pattern = re.compile(
-                rf"^{{1,6}}\\s+{re.escape(heading)}\\s*$",
+                rf"^#{{1,6}}\\s+{re.escape(heading)}\\s*$",
                 re.MULTILINE,
             )
             if not heading_pattern.search(skill_text):
@@ -228,7 +228,7 @@ def test_runtime_markdown_loader_sections_match_their_skill_sources() -> None:
                     f"heading {heading!r} from {registry[source][0]}"
                 )
 
-    assert not violations, "\\n".join(violations)
+    assert not violations, "\n".join(violations)
 
 
 def test_runtime_contract_surface_contains_only_python() -> None:
