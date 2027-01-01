@@ -66,7 +66,7 @@ class FrameworkSelection(TypedDict):
 
     The required fields are validated after the independent safety gate. The
     optional fields are attached only when a route needs an explicit action,
-    a framework template is available, or debug mode is enabled.
+    scope metadata, a framework template, or debug metadata.
     """
 
     primary_framework: str
