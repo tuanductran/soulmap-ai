@@ -105,7 +105,9 @@ Notes:
 - `safety_status`, `safety_reason`, and `safety_flags` expose the result of the
   independent safety gate after framework selection. The selector accepts only
   `PASS`, `OVERRIDE`, or `BLOCK`, requires a non-empty reason, a list of string flags, and
-  a selection containing a non-empty `primary_framework` and `mode`. A malformed
+  a selection containing a non-empty `primary_framework` and `mode`, an object
+  `context`, a string `instruction`, and a list of string `blocked` entries.
+  `secondary_layer` may be omitted or null, otherwise it must be a string. A malformed
   gate result produces a JSON error instead of returning the ungated selection.
 - `instruction` points to which knowledge file to use and the constraints to follow.
 - If `SOULMAP_DEBUG=1` (or `true/yes/on`), the selector may include a `debug` array with
