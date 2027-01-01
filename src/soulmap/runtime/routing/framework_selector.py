@@ -169,11 +169,13 @@ async def _run_detector_async(
         return {}
 
 
-def _maybe_attach_debug(out: dict, debug_events: list[dict] | None) -> dict:
-    if debug_events is None:
-        return out
-    out["debug"] = debug_events
-    return out
+def _maybe_attach_debug(
+    out: dict[str, object], debug_events: list[dict[str, object]] | None
+) -> FrameworkSelection:
+    """Attach optional debug metadata to an already safety-gated selection."""
+    if debug_events is not None:
+        out["debug"] = debug_events
+    return cast(FrameworkSelection, out)
 
 
 def _apply_safety_gate(
@@ -181,7 +183,7 @@ def _apply_safety_gate(
     history: list[dict[str, str]],
     memory: dict[str, object],
     selection: dict[str, object],
-    debug_events: list[dict] | None = None,
+    debug_events: list[dict[str, object]] | None = None,
     *,
     language: str | None = None,
 ) -> dict[str, object]:
@@ -265,7 +267,7 @@ def _finish(
                 mode,
                 template_context,
             )
-    return cast(FrameworkSelection, _maybe_attach_debug(result, debug_events))
+    return _maybe_attach_debug(result, debug_events)
 
 
 def _condition_matches(result: dict[str, object], condition: str | None) -> bool:
@@ -456,7 +458,7 @@ async def select_framework_async(
                 message, history, memory, selection, debug_events, language=language
             )
             result["scope"] = scope
-            return cast(FrameworkSelection, _maybe_attach_debug(result, debug_events))
+            return _maybe_attach_debug(result, debug_events)
 
     breakthrough = await _run_detector_async(
         "insight_detector",
