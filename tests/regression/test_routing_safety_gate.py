@@ -167,7 +167,12 @@ def test_every_routing_path_calls_safety_gate(
     ) -> dict[str, object]:
         called["count"] += 1
         called["args"] = (message, history, memory, selection)
-        return {"status": "ok", "reason": "allowed", "selection": selection}
+        return {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": selection,
+        }
 
     monkeypatch.setattr(framework_selector, "apply_safety_gate", fake_apply_safety_gate)
 
@@ -180,9 +185,86 @@ def test_every_routing_path_calls_safety_gate(
     assert called["count"] == 1, (
         f"Safety Gate was not called for scenario {expected_primary}"
     )
-    assert result.get("safety_status") == "ok"
+    assert result.get("safety_status") == "PASS"
     # primary framework should match expected (some scenarios share primary)
     assert result.get("primary_framework") == expected_primary
+
+
+@pytest.mark.parametrize(
+    "invalid_result",
+    [
+        None,
+        {},
+        {
+            "status": "UNKNOWN",
+            "reason": "invalid",
+            "flags": [],
+            "selection": {"primary_framework": "MIRROR", "mode": "MIRROR"},
+        },
+        {"status": "PASS", "reason": "no_override", "flags": []},
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": [],
+        },
+        {
+            "status": "PASS",
+            "reason": "",
+            "flags": [],
+            "selection": {"primary_framework": "MIRROR", "mode": "MIRROR"},
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": "crisis",
+            "selection": {"primary_framework": "MIRROR", "mode": "MIRROR"},
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {"mode": "MIRROR"},
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {"primary_framework": "MIRROR"},
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [1],
+            "selection": {"primary_framework": "MIRROR", "mode": "MIRROR"},
+        },
+    ],
+    ids=[
+        "none",
+        "missing-fields",
+        "unknown-status",
+        "missing-selection",
+        "non-object-selection",
+        "empty-reason",
+        "non-list-flags",
+        "missing-primary-framework",
+        "missing-mode",
+        "non-string-flag",
+    ],
+)
+def test_selector_fails_closed_on_malformed_safety_gate_result(
+    monkeypatch: pytest.MonkeyPatch,
+    invalid_result: object,
+) -> None:
+    _install_defaults(monkeypatch)
+    monkeypatch.setattr(
+        framework_selector,
+        "apply_safety_gate",
+        lambda *_args, **_kwargs: invalid_result,
+    )
+
+    with pytest.raises(ValueError, match="Safety gate returned an invalid result"):
+        framework_selector.select_framework("A neutral message", [])
 
 
 def test_safety_gate_overrides_tier1_crisis_when_selector_misses_it(
