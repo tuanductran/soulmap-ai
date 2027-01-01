@@ -1,6 +1,6 @@
 # Deterministic Signal Evidence Review
 
-**Evidence baseline:** `main` at `936d9afd39eb3f000ca603a08f4a089d50d8bd0f`  
+**Evidence baseline:** `main` at `53ce1f4d524db6aa0ca294d6586314d303b7d00a`  
 **Reviewed:** 2027-01-01  
 **Scope:** Existing deterministic safety and routing signal sources, their tests and eval fixtures.  
 **Original review change class:** Evidence-only. The separately scoped C-02 remediation is recorded below. No detector, routing, configuration, threshold, or runtime behavior changes.
@@ -105,6 +105,30 @@ PR #1153 adds direct detector and independent safety-gate characterization tests
 | C-02 English wording | `NO_CRISIS`, tier 0, `CONTINUE_NORMAL`, no signals | `PASS`, reason `no_override`, original selection unchanged |
 
 These are characterization outcomes, not safety-policy recommendations. C-01 still requires an explicit policy decision about identifying the person at risk while retaining appropriate guidance for a potentially endangered third party. C-02 establishes a concrete English Tier 1 coverage gap. No detector behavior is changed by these tests.
+
+## C-01 external response-policy evidence (2027-01)
+
+This review checked current public guidance from two official crisis-support services on 2027-01-01. These sources inform how a helper can be supported when reporting concern about another person. They do **not** validate an automated detector, establish the current risk status of a person, or define a globally applicable crisis-resource list.
+
+- **988 Lifeline, "Help Someone Else"**: the guidance is explicitly written for a person supporting a friend or loved one. It recommends contacting 988 for help when a friend is struggling, says not to keep a friend's plan to self-harm secret, and recommends direct, non-judgmental listening and connection to crisis-support services. The page is a United States service resource; its 988 contact instructions must not be generalized to users outside its service area. [Source](https://988lifeline.org/help-someone-else/), accessed 2027-01-01.
+- **NHS, "Help for suicidal thoughts"**: the page explicitly says its helplines can also provide advice when someone is worried about another person. It recommends listening and taking the concern seriously, and separately describes emergency action when life is in danger. The page was last reviewed 2024-04-26, with a stated next review date of 2027-04-26. Its service numbers and escalation pathways are UK-specific. [Source](https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/help-for-suicidal-thoughts/), accessed 2027-01-01.
+
+### Evidence-supported implications
+
+1. A person reporting a credible suicide-risk disclosure about someone else is still asking for crisis-relevant help. Third-party attribution alone is not evidence that the concern is safe to ignore. This supports retaining safety escalation rather than masking or downgrading the Tier 1 signal.
+2. The response should address the reporter as a helper and direct safety guidance toward the potentially endangered person. It must not describe the reporter as suicidal or imply that the reporter is personally in immediate danger solely because they quoted or reported another person's words.
+3. When a message contains both third-party risk and the user's own first-person risk, neither subject may be hidden by attribution handling.
+4. When the subject or timing is unknown, the response must not invent a safe outcome or claim certainty about who is at risk. It should preserve cautious access to appropriate urgent support without asserting facts absent from the message.
+
+### What this evidence does not decide
+
+The sources do not specify deterministic parsing rules for quotations, paraphrases, mixed clauses, unattributed first-person quotes, or historical reports. They do not establish a reliable risk-subject classifier and do not authorize an LLM or probabilistic inference. Those boundaries still require an explicit SoulMap policy decision and the paired detector, selector, and independent-gate regressions listed in Issue #1156.
+
+### Source-traced implementation gap
+
+The current Tier 1 detector result contains `level`, `tier`, `action`, `signals`, and `response_guidance`; it has no explicit risk-subject field. Its example wording includes "what you are carrying right now" and "if you may be in immediate danger," while the selector and safety gate forward the detector result in `context`. This creates a response-subject ambiguity for third-party reports. It is not evidence that the detector should stop routing those reports to CRISIS.
+
+**Proposal for maintainer decision only:** preserve Tier 1 routing for credible third-party signals, add a deterministic and explicitly bounded distinction between user / third party / both / unknown only after policy acceptance, and make the generated crisis guidance subject-aware. For an unknown subject, avoid asserting who is suicidal. For mixed risk, preserve guidance for both. This remains a proposal; no runtime behavior, detector output contract, ADR, or enforcement matrix is changed by this research update.
 
 ## C-02 deterministic remediation follow-up
 
