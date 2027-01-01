@@ -3,18 +3,39 @@
 **Evidence baseline:** `main` at `0d52b98523104580e1edbab361245d1056a85c61`  
 **Reviewed:** 2027-01-01  
 **Scope:** Existing deterministic safety and routing signal sources, their tests and eval fixtures.  
-**Original review change class:** Evidence-only. The separately scoped C-02 remediation is recorded below. No detector, routing, configuration, threshold, or runtime behavior changes.
+**Original review change class:** Evidence-only. The separately scoped C-02 remediation is recorded below. No detector, routing, configuration, threshold, or runtime behavior changes were made by the original review.
+
+## Implementation status (2027-01-01)
+
+This report preserves the evidence and baseline observations from commit
+`0d52b98523104580e1edbab361245d1056a85c61`. Its C-01 and C-02 findings are
+no longer open implementation work:
+
+- C-01 attribution-aware context was implemented in PRs #1162 and #1163 and
+  accepted in [ADR 0010](../engineering/adr/0010-attribution-aware-crisis-response-context.md).
+  Tier 1 escalation and the independent safety-gate re-check remain intact.
+- The C-02 first-person wording gap was addressed in PR #1155.
+- The additional English third-person phrase variant `they want to kill themselves`
+  was added separately in PR #1164 with detector, selector, independent-gate,
+  and denial near-miss regressions.
+- [Issue #1156](https://github.com/tuanductran/soulmap-ai/issues/1156) is closed.
+  ADR 0003 remains Proposed; these changes do not authorize fuzzy matching.
+
+For current behavior, use ADR 0010 and the current
+[safety-enforcement matrix](../engineering/safety-enforcement-matrix.md). The
+baseline analysis below remains useful as historical evidence, not as a description
+of unresolved current implementation gaps.
 
 ## Executive finding
 
 The repository has substantial curated positive and near-miss coverage for crisis detection, dependency, emotional intensity, and grouped routing. It does **not** establish comprehensive real-world false-positive/false-negative rates. The strongest current evidence is deterministic fixture coverage, not representative live-session data.
 
-The Phase 39 characterization tests confirmed both high-value crisis-context candidates. C-01 remains a policy question; C-02 is being addressed with a narrow deterministic pattern:
+The Phase 39 characterization tests confirmed both high-value crisis-context candidates on the historical baseline. At that point C-01 was a policy question and C-02 required a narrow deterministic pattern:
 
 1. A quoted third-party Tier 1 disclosure is likely matched by the crisis detector: `My friend said, "I want to kill myself."` The detector normalizes text and scans pooled phrases but does not call the shared third-party attribution masker. This is a source-traced attribution-ambiguity candidate; whether it is a false positive depends on who is at risk and what safety guidance is required.
 2. The English wording `I don't want to live anymore.` was confirmed as `NO_CRISIS` on the Phase 39 baseline and the independent gate returned `PASS`. PR #1155 implements a narrowly scoped first-person regex, positive variants, location/living-arrangement near-misses, and independent selector/gate regressions.
 
-These observations do not justify enabling fuzzy matching. The current evidence is insufficient to establish that bounded edit distance would improve crisis recall without unacceptable false positives. ADR 0003 remains **Proposed** and authorizes no implementation. C-01's attribution behavior is unchanged; third-party safety guidance must not be suppressed.
+These observations did not justify enabling fuzzy matching. The evidence remains insufficient to establish that bounded edit distance would improve crisis recall without unacceptable false positives. ADR 0003 remains **Proposed** and authorizes no implementation. Subsequent PRs #1162-#1164 added deterministic attribution context and one curated English phrase variant without masking or downgrading third-party Tier 1 risk.
 
 ## Evidence inventory
 
@@ -127,15 +148,15 @@ The following official sources were also checked on 2027-01-01. They reinforce t
 3. When a message contains both third-party risk and the user's own first-person risk, neither subject may be hidden by attribution handling.
 4. When the subject or timing is unknown, the response must not invent a safe outcome or claim certainty about who is at risk. It should preserve cautious access to appropriate urgent support without asserting facts absent from the message.
 
-### What this evidence does not decide
+### What this evidence did not decide at the time
 
-The sources do not specify deterministic parsing rules for quotations, paraphrases, mixed clauses, unattributed first-person quotes, or historical reports. They do not establish a reliable risk-subject classifier and do not authorize an LLM or probabilistic inference. Those boundaries still require an explicit SoulMap policy decision and the paired detector, selector, and independent-gate regressions listed in Issue #1156.
+The cited sources did not specify deterministic parsing rules for quotations, paraphrases, mixed clauses, unattributed first-person quotes, or historical reports. They did not establish a reliable risk-subject classifier and did not authorize an LLM or probabilistic inference. The project later made the bounded policy decision in ADR 0010 and implemented it in PRs #1162-#1163. The implementation remains deliberately narrow; unsupported or ambiguous attribution is `unknown`.
 
-### Source-traced implementation gap
+### Source-traced implementation gap (historical baseline; resolved)
 
-The current Tier 1 detector result contains `level`, `tier`, `action`, `signals`, and `response_guidance`; it has no explicit risk-subject field. Its example wording includes "what you are carrying right now" and "if you may be in immediate danger," while the selector and safety gate forward the detector result in `context`. This creates a response-subject ambiguity for third-party reports. It is not evidence that the detector should stop routing those reports to CRISIS.
+At the evidence baseline, the Tier 1 detector result contained `level`, `tier`, `action`, `signals`, and `response_guidance`, with no explicit risk-subject field. PRs #1162-#1163 subsequently added the deterministic `risk_subject` annotation and aligned the Markdown guidance. PR #1164 separately added the curated English `they want to kill themselves` phrase variant. These changes preserve Tier 1 escalation and the independent safety-gate re-check.
 
-**Proposal for maintainer decision only:** preserve Tier 1 routing for credible third-party signals, add a deterministic and explicitly bounded distinction between user / third party / both / unknown only after policy acceptance, and make the generated crisis guidance subject-aware. For an unknown subject, avoid asserting who is suicidal. For mixed risk, preserve guidance for both. This remains a proposal; no runtime behavior, detector output contract, ADR, or enforcement matrix is changed by this research update.
+**Historical proposal (superseded by ADR 0010):** preserve Tier 1 routing for credible third-party signals, add a deterministic and explicitly bounded distinction between user / third party / both / unknown, and make the generated crisis guidance subject-aware. ADR 0010 records the accepted scope and limitations. This proposal is retained for decision traceability, not as an open implementation request.
 
 ## C-02 deterministic remediation follow-up
 
@@ -169,13 +190,13 @@ This review proposes no runtime changes. Any later implementation must preserve:
 5. Markdown ownership of semantic signal meaning; Python ownership of executable matching, configuration, routing, and deterministic enforcement.
 6. No fuzzy matching unless a separate ADR decision explicitly accepts it.
 
-## Recommended follow-up
+## Follow-up status
 
-1. Add focused, executable tests for C-01 and C-02 on the unchanged baseline; record the actual detector result and selector/gate result.
-2. If confirmed, propose separate minimal changes with paired positive and negative regressions. Do not combine attribution policy and phrase coverage into one runtime change.
-3. Build a small evidence corpus for punctuation, spacing, Unicode normalization, and language-specific variants, with exact expected outcomes and provenance.
-4. Revisit ADR 0003 only after that corpus shows a residual typo class that edit distance can address safely.
-5. Keep the locale capability matrix and safety-enforcement matrix unchanged until verified implementation or coverage evidence changes their current claims.
+1. C-01 detector, selector, and independent-gate regressions were added and hardened in PRs #1162-#1163; ADR 0010 records the accepted attribution policy.
+2. C-02 first-person English phrase coverage and paired near-miss tests were added in PR #1155.
+3. The separate English third-person `they want to kill themselves` variant and explicit-denial near miss were added in PR #1164.
+4. Punctuation, spacing, Unicode normalization, and language-specific coverage remain evidence-gathering topics. Do not introduce normalization or semantic expansion without a concrete missed case, paired fixtures, and the relevant language/safety review.
+5. ADR 0003 remains Proposed. Revisit edit distance only if a bounded, language-labelled corpus demonstrates a residual typo class that can be addressed without unacceptable false positives.
 
 ## Sources reviewed
 
