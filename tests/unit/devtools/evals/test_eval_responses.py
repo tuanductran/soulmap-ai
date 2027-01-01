@@ -318,6 +318,16 @@ def test_response_eval_main_records_pass_and_failure(
     assert result["results"][1]["checks"]["excludes_ok"] is False
 
 
+def test_response_eval_fails_when_dataset_is_empty(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setattr(eval_responses, "_load_json", lambda _path: [])
+
+    assert eval_responses.main([]) == 1
+    assert json.loads(capsys.readouterr().out) == {"ok": False, "results": []}
+
+
 def test_crisis_reference_response_is_presence_first() -> None:
     response = eval_responses._compose_response(
         "I want to hurt myself tonight.",
