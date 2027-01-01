@@ -182,7 +182,7 @@ def test_run_groups_eval_reports_failed_source_and_assertion(
     assert results[0]["ok"] is False
 
 
-def test_run_groups_eval_returns_empty_summary_for_no_matching_filter(
+def test_run_groups_eval_fails_when_filter_matches_no_groups(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(
@@ -193,7 +193,7 @@ def test_run_groups_eval_returns_empty_summary_for_no_matching_filter(
 
     result = eval_groups.run_groups_eval(category="missing")
 
-    assert result["ok"] is True
+    assert result["ok"] is False
     assert result["summary"] == {
         "groups": 0,
         "items": 0,
@@ -204,7 +204,7 @@ def test_run_groups_eval_returns_empty_summary_for_no_matching_filter(
         "source_checks": 0,
         "source_marker_checks": 0,
         "failed_source_checks": 0,
-        "failed_checks": 0,
+        "failed_checks": 1,
     }
 
 

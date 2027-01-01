@@ -135,6 +135,11 @@ def run_groups_eval(
         source-marker checks. A run is clean when ``failed_checks`` is 0.
     """
     groups = _load_groups()
+    if category:
+        groups = [group for group in groups if group["cat"] == category]
+    if group_name:
+        groups = [group for group in groups if group["g"] == group_name]
+
     if not groups:
         return {
             "ok": False,
@@ -152,11 +157,6 @@ def run_groups_eval(
             },
             "results": [],
         }
-    if category:
-        groups = [group for group in groups if group["cat"] == category]
-    if group_name:
-        groups = [group for group in groups if group["g"] == group_name]
-
     results: list[dict[str, object]] = []
     assertion_checks = 0
     asserted_items = 0
