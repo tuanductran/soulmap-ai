@@ -66,7 +66,10 @@ def _build_archive(
     out_path = out_dir / output_name
 
     inputs = _iter_inputs(repo_root)
-    if not any(path.relative_to(repo_root).as_posix().startswith("skills/") for path in inputs):
+    has_shipped_skills = any(
+        path.relative_to(repo_root).as_posix().startswith("skills/") for path in inputs
+    )
+    if not has_shipped_skills:
         raise ValueError(".distignore excludes every source file under skills/")
     if include_claude_plugin:
         _assert_single_skill_entrypoint(repo_root)
