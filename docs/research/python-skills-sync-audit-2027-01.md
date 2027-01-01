@@ -59,6 +59,18 @@ The CI command previously allowed up to 519 unprotected `knowledge_duplicate` ov
 
 The CI budget is therefore tightened to **zero unprotected knowledge duplicates**. Regression tests verify that an ordinary duplicate fails this budget while a classified safety-protected overlap remains permitted. This changes only the audit threshold and its tests; it does not alter runtime behavior, phrase packs, routing, thresholds, or Skills content.
 
+## Detector-to-Skills crosswalk follow-up
+
+**Follow-up baseline:** main commit `46fb912e17375daadc9209932e5ed5553aa3f01e`.
+
+The crosswalk reconfirmed 66 runtime Python files, 80 shipped Skills Markdown files, and 30 registry entries mapping to 30 unique Markdown paths. These counts are not expected to match: the registry describes Python-consumed sources, while the remaining Skills are intentionally LLM-facing semantic, specialist, voice, brand, writing, or localized knowledge.
+
+The runtime source identifiers are centralized, but section names passed to Markdown loaders are still literal arguments in consumer modules. `runtime_section()` is currently an exposed registry helper, not the section-name provider used by those consumers. This is a maintenance boundary, not evidence that current detectors read the wrong sections. A source can intentionally consume multiple sections (for example, primary activation signals plus readiness, absence, or context sections), so replacing every loader argument with the registry's single primary `signals` field would be an incomplete refactor.
+
+The follow-up adds a contract test that statically resolves runtime source IDs (including local path aliases) and checks that literal headings passed to the generic Markdown loaders exist in their registered Skill files, ignoring fenced-code examples. Custom parsers for pattern mapping, stage classification, scope classification, and conversation synthesis remain governed by their dedicated parser/contract tests and the registry's contract-heading validation.
+
+This test checks source/section wiring, not the semantic quality of every phrase, the LLM's interpretation, or locale parity. Those remain separate evaluation and content-review concerns. No runtime behavior, detector policy, Skills text, or package boundary is changed.
+
 ## Package evidence after the audit snapshot
 
 After the audited snapshot, main advanced to `ad1d8c966c4d0d917f97974a1e284721c22c8e2f` and raised the direct runtime dependency floor to `markdown-it-py>=4.4.0`, locked at 4.4.0. This is relevant because `src/soulmap/runtime/io/markdown.py` instantiates the `commonmark` preset. The upstream [4.4.0 changelog](https://github.com/executablebooks/markdown-it-py/blob/master/CHANGELOG.md#440---2026-12-16) documents security fixes for exponential-time HTML-tag matching with non-ASCII whitespace, quadratic HTML-comment scanning, linkify rules, and smart-quote processing. The post-update CI, Python Compatibility, and CodeQL workflows on that main commit all passed. This audit proposes no additional package change.
@@ -66,10 +78,9 @@ After the audited snapshot, main advanced to `ad1d8c966c4d0d917f97974a1e284721c2
 ## Next audit sequence
 
 1. **Typed runtime/CLI contracts:** inspect weakly typed dictionary boundaries in selector, safety gate, detector results, and CLI payloads. Introduce only focused compatible types/validation where a concrete drift risk exists.
-2. **Detector-to-Skills crosswalk:** review each registered detector source and its consumed sections against the detector output and its eval/contract tests. Do not move phrase content or qualitative guidance merely to make file counts symmetrical.
-3. **Safety and locale evidence:** keep the Python crisis-pack exception, attribution limits, locale matrix, and safety enforcement matrix synchronized with current tests and ADRs.
-4. **Devtools and packaging boundary:** verify that maintainers' Python tooling, tests, templates, and local-only resources remain excluded from both shipped Skill artifacts.
-5. **Package maintenance:** continue using the locked toolchain, Deptry, pip-audit, Ruff, Pyright, and CI compatibility matrix. No dependency update is proposed by this audit.
+2. **Safety and locale evidence:** keep the Python crisis-pack exception, attribution limits, locale matrix, and safety enforcement matrix synchronized with current tests and ADRs.
+3. **Devtools and packaging boundary:** verify that maintainers' Python tooling, tests, templates, and local-only resources remain excluded from both shipped Skill artifacts.
+4. **Package maintenance:** continue using the locked toolchain, Deptry, pip-audit, Ruff, Pyright, and CI compatibility matrix. No dependency update is proposed by this audit.
 
 ## Validation evidence
 
