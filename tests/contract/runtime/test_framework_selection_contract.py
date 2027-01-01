@@ -32,13 +32,15 @@ def test_framework_selection_output_matches_public_contract() -> None:
     assert result["secondary_layer"] is None or isinstance(
         result["secondary_layer"], str
     )
-    assert isinstance(result["mode"], str) and result["mode"].strip()
+    assert isinstance(result["mode"], str)
+    assert result["mode"].strip()
     assert isinstance(result["context"], dict)
     assert isinstance(result["instruction"], str)
     assert isinstance(result["blocked"], list)
     assert all(isinstance(item, str) for item in result["blocked"])
     assert result["safety_status"] in {"PASS", "OVERRIDE", "BLOCK"}
-    assert isinstance(result["safety_reason"], str) and result["safety_reason"]
+    assert isinstance(result["safety_reason"], str)
+    assert result["safety_reason"]
     assert isinstance(result["safety_flags"], list)
     assert all(isinstance(item, str) for item in result["safety_flags"])
 
