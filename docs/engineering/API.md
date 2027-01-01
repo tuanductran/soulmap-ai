@@ -103,7 +103,10 @@ Notes:
   documentation, the Python module uses `MEANING_INTEGRATION` exclusively).
 - `secondary_layer` is optional and is only an annotation.
 - `safety_status`, `safety_reason`, and `safety_flags` expose the result of the
-  independent safety gate after framework selection.
+  independent safety gate after framework selection. The selector accepts only
+  `PASS`, `OVERRIDE`, or `BLOCK`, requires a non-empty reason, string flags, and
+  a selection containing a non-empty `primary_framework` and `mode`. A malformed
+  gate result produces a JSON error instead of returning the ungated selection.
 - `instruction` points to which knowledge file to use and the constraints to follow.
 - If `SOULMAP_DEBUG=1` (or `true/yes/on`), the selector may include a `debug` array with
   per-detector timing metadata.
