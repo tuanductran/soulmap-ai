@@ -38,7 +38,6 @@ tone, and question boundaries. Keep each framework's guidance distinct.
 
 Attribution recognition is deliberately bounded to explicit English reporting constructions. Unsupported languages, unfamiliar relationship terms, and ambiguous quotations remain unknown; this is not evidence that risk is absent.
 
-
 **Example arc:**
 
 > "I'm glad you told me. Please contact [verified region-appropriate crisis resource] now;
