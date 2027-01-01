@@ -222,6 +222,7 @@ def test_dev_rejects_unsafe_archive_member_paths(tmp_path: Path) -> None:
 
 def test_build_zip_replaces_an_existing_archive(tmp_path: Path) -> None:
     _write(tmp_path, "LICENSE")
+    _write(tmp_path, "skills/example.md")
     first_archive = build_tool.build_zip(tmp_path)
     first_archive.write_text("not a zip", encoding="utf-8")
 
@@ -229,7 +230,7 @@ def test_build_zip_replaces_an_existing_archive(tmp_path: Path) -> None:
 
     assert rebuilt_archive == first_archive
     assert zipfile.is_zipfile(rebuilt_archive)
-    assert _archive_names(rebuilt_archive) == {"LICENSE"}
+    assert _archive_names(rebuilt_archive) == {"LICENSE", "skills/example.md"}
 
 
 def test_dev_rejects_archive_content_that_differs_from_source(tmp_path: Path) -> None:
