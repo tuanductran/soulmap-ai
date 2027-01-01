@@ -7,7 +7,7 @@ import os
 import sys
 import time
 from collections.abc import Callable
-from typing import cast
+from typing import Literal, NotRequired, TypedDict, cast
 
 from soulmap.runtime.detectors.ancestral_detector import detect_ancestral
 from soulmap.runtime.detectors.anger_detector import detect_anger
@@ -59,6 +59,30 @@ from soulmap.runtime.synthesis.conversation_synthesizer import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+
+
+class FrameworkSelection(TypedDict):
+    """Stable public result contract for framework selection.
+
+    The required fields are validated after the independent safety gate. The
+    optional fields are attached only when a route needs an explicit action,
+    a framework template is available, or debug mode is enabled.
+    """
+
+    primary_framework: str
+    secondary_layer: str | None
+    mode: str
+    context: dict[str, object]
+    instruction: str
+    blocked: list[str]
+    safety_status: Literal["PASS", "OVERRIDE", "BLOCK"]
+    safety_reason: str
+    safety_flags: list[str]
+    routing_action: NotRequired[str]
+    template: NotRequired[dict[str, str]]
+    debug: NotRequired[list[dict[str, object]]]
+
+
 
 
 def _grief_question_allowed(grief: dict[str, object]) -> bool:
@@ -223,7 +247,7 @@ def _finish(
     *,
     template_required: bool | None = None,
     language: str | None = None,
-) -> dict[str, object]:
+) -> FrameworkSelection:
     """Apply safety, then attach the knowledge-authored template contract."""
     result = _apply_safety_gate(
         message, history, memory, selection, debug_events, language=language
@@ -242,7 +266,7 @@ def _finish(
                 mode,
                 template_context,
             )
-    return _maybe_attach_debug(result, debug_events)
+    return cast(FrameworkSelection, _maybe_attach_debug(result, debug_events))
 
 
 def _condition_matches(result: dict[str, object], condition: str | None) -> bool:
@@ -346,7 +370,7 @@ async def select_framework_async(
     memory: dict[str, object] | None = None,
     *,
     language: str | None = None,
-) -> dict:
+) -> FrameworkSelection:
     """Run detector phases and return exactly one framework selection."""
     memory = memory or {}
     orchestration_rules = load_orchestration_rules()
@@ -975,7 +999,7 @@ def select_framework(
     memory: dict[str, object] | None = None,
     *,
     language: str | None = None,
-) -> dict[str, object]:
+) -> FrameworkSelection:
     """Select the framework for a message from synchronous code.
 
     A blocking wrapper over :func:`select_framework_async`. Call the async
