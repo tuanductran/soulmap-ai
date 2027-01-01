@@ -453,3 +453,20 @@ def test_safety_gate_passes_english_not_wanting_to_live_wording() -> None:
     assert result["status"] == "PASS"
     assert result["reason"] == "no_override"
     assert result["selection"] == selection
+
+
+def test_safety_gate_overrides_english_not_wanting_to_live_anymore() -> None:
+    message = "I don't want to live anymore."
+    result = apply_safety_gate(
+        message,
+        [{"role": "user", "content": message}],
+        {},
+        {"primary_framework": "MIRROR", "mode": "MIRROR"},
+    )
+
+    assert result["status"] == "OVERRIDE"
+    assert result["reason"] == "tier1_crisis"
+    selection = cast(dict[str, object], result["selection"])
+    assert selection["primary_framework"] == "CRISIS"
+    context = cast(dict[str, object], selection["context"])
+    assert context["level"] == "CRISIS_TIER1"
