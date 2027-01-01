@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
-from typing import cast
+from typing import Literal, TypedDict, cast
 
 from soulmap.runtime.io.cli_payload import print_json_error, read_stdin_json_value
 from soulmap.runtime.io.text_normalization import mask_third_party_attribution
@@ -14,6 +14,19 @@ from soulmap.runtime.knowledge.stage_classifier import (
 )
 
 ConversationMessage = dict[str, str]
+StageConfidence = Literal["LOW", "MODERATE", "HIGH", "DEFAULT"]
+
+
+class StageDetection(TypedDict):
+    """Stable result contract for the conversation-stage classifier."""
+
+    stage: int
+    name: str
+    confidence: StageConfidence
+    soulmap_role: str
+    signals: list[str]
+    score: float
+    recommendation: str
 
 
 def _memory_minimum_stage(
@@ -89,7 +102,9 @@ def _select_stage(
     return selected, scores[selected]
 
 
-def _confidence(stage: int, score: float, rules: StageClassifierRules) -> str:
+def _confidence(
+    stage: int, score: float, rules: StageClassifierRules
+) -> StageConfidence:
     if stage == 1 and score == 0:
         return "LOW"
     return "HIGH" if score >= rules.thresholds[stage] * 1.5 else "MODERATE"
@@ -98,7 +113,7 @@ def _confidence(stage: int, score: float, rules: StageClassifierRules) -> str:
 def detect_stage(
     conversation_messages: list[ConversationMessage],
     memory: dict[str, object] | None = None,
-) -> dict[str, object]:
+) -> StageDetection:
     """Classify the recent conversation using semantic signals and Python policy."""
     memory = memory or {}
     user_messages = [
@@ -111,10 +126,10 @@ def detect_stage(
         selected_stage = rules.first_session_default_stage
         score = 0.0
         confidence = "DEFAULT"
-        signals: dict[int, list[str]] | list[str] = []
+        signals: list[str] = []
     else:
         scores, signals_by_stage = _score_stages(user_messages, rules)
-        signals = signals_by_stage
+        signals = []
         if len(user_messages) == 1 and not memory:
             selected_stage = rules.first_session_default_stage
             score = scores[selected_stage]
@@ -144,13 +159,14 @@ def detect_stage(
                     selected_stage = prior_stage
                     score = scores.get(prior_stage, 0.0)
             confidence = _confidence(selected_stage, score, rules)
+        signals = signals_by_stage[selected_stage]
     stage_rule = next(stage for stage in rules.stages if stage.number == selected_stage)
     return {
         "stage": selected_stage,
         "name": stage_rule.name,
         "confidence": confidence,
         "soulmap_role": rules.stage_roles[selected_stage],
-        "signals": signals if isinstance(signals, list) else signals[selected_stage],
+        "signals": signals,
         "score": score,
         "recommendation": rules.stage_recommendations[selected_stage],
     }

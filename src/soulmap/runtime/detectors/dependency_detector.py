@@ -8,6 +8,7 @@ import sys
 from bisect import bisect_left, bisect_right
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import Literal, TypedDict
 
 from soulmap.runtime.io.text_normalization import normalize_message_text
 from soulmap.runtime.knowledge.keyword_lists import (
@@ -22,6 +23,21 @@ from soulmap.runtime.knowledge.runtime_config import (
     DEPENDENCY_SCORING,
 )
 from soulmap.runtime.knowledge.runtime_registry import runtime_skill_path
+
+
+class DependencyResult(TypedDict):
+    """Stable result contract for dependency analysis."""
+
+    level: Literal[
+        "NO_DATA",
+        "LOW_DEPENDENCY",
+        "MODERATE_DEPENDENCY",
+        "HIGH_DEPENDENCY",
+    ]
+    score: int
+    signals: list[str]
+    recommendation: str
+
 
 _SOURCE = runtime_skill_path("dependency-detection")
 
@@ -297,8 +313,10 @@ def _unexcluded_decision_seeking_matches(
 
 
 def analyze_dependency(
-    conversation_messages: list, *, current_message: str | None = None
-) -> dict:
+    conversation_messages: Sequence[dict[str, str]],
+    *,
+    current_message: str | None = None,
+) -> DependencyResult:
     """Analyze conversation history to detect AI dependency signals.
 
     Args:

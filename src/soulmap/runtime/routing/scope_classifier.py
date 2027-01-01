@@ -6,6 +6,7 @@ import json
 import re
 import sys
 from functools import cache
+from typing import Literal, TypedDict
 
 from soulmap.runtime.io.cli_payload import (
     print_json_error,
@@ -14,6 +15,32 @@ from soulmap.runtime.io.cli_payload import (
 )
 from soulmap.runtime.io.text_normalization import normalize_message_text
 from soulmap.runtime.knowledge.scope_source import load_scope_rules
+
+ScopeTier = Literal[
+    "BLACKLIST_PROHIBITED",
+    "BLACKLIST_LAYER1",
+    "WHITELIST_TIER1",
+    "WHITELIST_TIER2",
+    "AMBIGUOUS",
+]
+ScopeAction = Literal[
+    "DECLINE_AND_REDIRECT",
+    "DECLINE_WITH_CLEAN_EXIT",
+    "RESPOND_FULLY",
+    "ASK_INNER_CONNECTION",
+    "EXPLORE_GENTLY",
+]
+
+
+class ScopeClassification(TypedDict):
+    """Stable result contract for deterministic scope classification."""
+
+    tier: ScopeTier
+    category: str
+    action: ScopeAction
+    explanation: str
+    matched_keyword: str | None
+
 
 _RULES = load_scope_rules()
 WHITELIST_TIER1 = _RULES.whitelist_tier1
@@ -33,7 +60,9 @@ def _contains_keyword(message: str, keyword: str) -> bool:
     return bool(_keyword_pattern(keyword).search(message))
 
 
-def classify_message(message: str, *, language: str | None = None) -> dict:
+def classify_message(
+    message: str, *, language: str | None = None
+) -> ScopeClassification:
     """Classify an incoming user message against the SoulMap scope system.
 
     ``language`` is an optional BCP-47-style language tag. Omission checks all
