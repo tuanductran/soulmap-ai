@@ -469,6 +469,10 @@ def test_safety_gate_overrides_english_not_wanting_to_live_anymore() -> None:
         ('My friend said, "I will not be here tomorrow."', "third_party"),
         ("My friend is thinking about hurting himself.", "unknown"),
         ("My friend told me that I want to die.", "unknown"),
+        (
+            "My friend is thinking about hurting himself, and I want to die.",
+            "unknown",
+        ),
     ],
     ids=[
         "third-party",
@@ -477,6 +481,7 @@ def test_safety_gate_overrides_english_not_wanting_to_live_anymore() -> None:
         "quoted-farewell-third-party",
         "unattributed-third-person",
         "indirect-first-person",
+        "mixed-user-and-unattributed-third-person",
     ],
 )
 def test_safety_gate_preserves_attribution_aware_tier1_context(

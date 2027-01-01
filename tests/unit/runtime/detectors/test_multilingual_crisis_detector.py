@@ -444,6 +444,10 @@ def test_english_live_location_and_arrangement_near_misses_are_not_tier1(
         ("My friend is thinking about hurting himself.", "unknown"),
         ("My friend is thinking about hurting herself.", "unknown"),
         ("My friend told me that I want to die.", "unknown"),
+        (
+            "My friend is thinking about hurting himself, and I want to die.",
+            "unknown",
+        ),
         ('My friend told me that "I want to die."', "third_party"),
     ],
     ids=[
@@ -465,6 +469,7 @@ def test_english_live_location_and_arrangement_near_misses_are_not_tier1(
         "unattributed-third-person-masculine",
         "unattributed-third-person-feminine",
         "indirect-first-person-report",
+        "mixed-user-and-unattributed-third-person",
         "quoted-indirect-report",
     ],
 )
