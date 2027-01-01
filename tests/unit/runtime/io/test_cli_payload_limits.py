@@ -12,6 +12,7 @@ from soulmap.runtime.io.cli_payload import (
     read_stdin_json_value,
     require_dict_field,
     require_list_field,
+    require_message_list,
     require_message_history_fields,
     require_message_history_memory_fields,
     require_message_history_memory_selection_fields,
@@ -179,3 +180,23 @@ def test_print_json_error_preserves_unicode_for_string_input(
     print_json_error("đầu vào không hợp lệ", ensure_ascii=False)
 
     assert capsys.readouterr().out.strip() == '{"error": "đầu vào không hợp lệ"}'
+
+
+
+def test_require_message_list_normalizes_top_level_array_payload() -> None:
+    assert require_message_list(
+        [
+            {"role": "user", "content": "hello"},
+            "not-a-message",
+            {"role": "assistant", "content": 42},
+        ],
+        "messages",
+    ) == [
+        {"role": "user", "content": "hello"},
+        {"role": "assistant", "content": ""},
+    ]
+
+
+def test_require_message_list_rejects_non_list_payload() -> None:
+    with pytest.raises(ValueError, match="Field 'messages' must be a list"):
+        require_message_list("not-a-list", "messages")
