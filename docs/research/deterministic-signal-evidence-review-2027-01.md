@@ -11,7 +11,7 @@ The repository has substantial curated positive and near-miss coverage for crisi
 
 Two high-value crisis-context candidates merit executable confirmation before any detector change:
 
-1. A quoted third-party Tier 1 disclosure can be matched as if it were the current user's disclosure: `My friend said, "I want to kill myself."` The crisis detector normalizes text and scans pooled phrases but does not call the shared third-party attribution masker. This is a source-traced over-trigger candidate, not a measured production false-positive rate.
+1. A quoted third-party Tier 1 disclosure is likely matched by the crisis detector: `My friend said, "I want to kill myself."` The detector normalizes text and scans pooled phrases but does not call the shared third-party attribution masker. This is a source-traced attribution-ambiguity candidate; whether it is a false positive depends on who is at risk and what safety guidance is required.
 2. The English wording `I don't want to live anymore.` appears not to match the current English literal phrases or Tier 1 regex patterns. This is a source-traced potential Tier 1 false negative; it must be run against the exact baseline and added as a regression case before any corrective change is proposed.
 
 These observations do not justify enabling fuzzy matching. The current evidence is insufficient to establish that bounded edit distance would improve crisis recall without unacceptable false positives. ADR 0003 remains **Proposed** and authorizes no implementation.
@@ -91,7 +91,7 @@ The labels below distinguish source-traced behavior from executed regression evi
 
 ### Consequence separation
 
-- **High consequence:** C-02 is a possible Tier 1 miss and should be confirmed first. C-01 is a context/attribution over-trigger candidate; the safe response policy must be considered before any masking behavior is changed.
+- **High consequence:** C-02 is a possible Tier 1 miss and should be confirmed first. C-01 is a context/attribution ambiguity candidate; the safe response policy must be considered before any masking behavior is changed.
 - **Medium / policy-dependent:** C-05 may cause over-blocking of educational or quoted discussion. Do not weaken prohibited-request precedence without explicit policy evidence.
 - **Coverage / compatibility:** C-03, C-04, and C-06 require representative language-specific cases; they do not justify blanket normalization or fuzzy matching.
 
