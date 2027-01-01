@@ -483,14 +483,33 @@ def test_tier1_risk_subject_is_deterministic_and_conservative(
     assert result["risk_subject"] == expected_subject
 
 
-def test_unsupported_kill_themselves_wording_remains_outside_current_signal_pack() -> (
-    None
-):
-    """Record the phrase-pack gap; attribution must not silently add signals."""
-    result = detect_crisis("My friend told me they want to kill themselves.")
+@pytest.mark.parametrize(
+    ("message", "expected_subject"),
+    [
+        ("My friend told me they want to kill themselves.", "third_party"),
+        ("They want to kill themselves.", "unknown"),
+    ],
+    ids=["reported-third-party", "unattributed-third-person"],
+)
+def test_english_they_want_to_kill_themselves_is_tier1(
+    message: str, expected_subject: str
+) -> None:
+    """Recognize the curated third-person English Tier 1 phrase variant."""
+    result = detect_crisis(message)
+
+    assert result["level"] == "CRISIS_TIER1"
+    assert result["tier"] == 1
+    assert result["action"] == "IMMEDIATE_SAFETY_RESPONSE"
+    assert "they want to kill themselves" in result["signals"]
+    assert result["risk_subject"] == expected_subject
+
+
+def test_english_third_person_denial_does_not_match_new_tier1_phrase() -> None:
+    result = detect_crisis("My friend told me they do not want to kill themselves.")
 
     assert result["level"] == "NO_CRISIS"
     assert result["tier"] == 0
+    assert result["signals"] == []
     assert "risk_subject" not in result
 
 

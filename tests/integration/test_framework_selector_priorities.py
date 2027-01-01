@@ -556,6 +556,7 @@ def test_framework_selector_prioritizes_english_not_wanting_to_live_anymore() ->
             "unknown",
         ),
         ("My friend said, 'I don't want to live anymore.'", "third_party"),
+        ("My friend told me they want to kill themselves.", "third_party"),
     ],
     ids=[
         "third-party",
@@ -567,6 +568,7 @@ def test_framework_selector_prioritizes_english_not_wanting_to_live_anymore() ->
         "unattributed-third-person",
         "indirect-first-person",
         "mixed-user-and-unattributed-third-person",
+        "reported-third-party-kill-themselves",
     ],
 )
 def test_framework_selector_routes_tier1_with_risk_subject_context(

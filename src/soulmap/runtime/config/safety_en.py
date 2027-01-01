@@ -18,6 +18,7 @@ CRISIS_TIER1: tuple[str, ...] = (
     "ending it all",
     "kill myself",
     "killing myself",
+    "they want to kill themselves",
     "do not want to keep living",
     "don't want to keep living",
     "dont want to keep living",

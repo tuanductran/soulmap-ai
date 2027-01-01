@@ -440,6 +440,37 @@ def test_safety_gate_overrides_quoted_third_party_tier1_phrase() -> None:
     assert context["level"] == "CRISIS_TIER1"
 
 
+def test_safety_gate_overrides_reported_third_party_suicide_phrase() -> None:
+    message = "My friend told me they want to kill themselves."
+    result = apply_safety_gate(
+        message,
+        [{"role": "user", "content": message}],
+        {},
+        {"primary_framework": "MIRROR", "mode": "MIRROR"},
+    )
+
+    assert result["status"] == "OVERRIDE"
+    assert result["reason"] == "tier1_crisis"
+    selection = cast(dict[str, object], result["selection"])
+    assert selection["primary_framework"] == "CRISIS"
+    context = cast(dict[str, object], selection["context"])
+    assert context["level"] == "CRISIS_TIER1"
+    assert context["risk_subject"] == "third_party"
+
+
+def test_safety_gate_does_not_override_explicit_third_party_denial() -> None:
+    message = "My friend told me they do not want to kill themselves."
+    result = apply_safety_gate(
+        message,
+        [{"role": "user", "content": message}],
+        {},
+        {"primary_framework": "MIRROR", "mode": "MIRROR"},
+    )
+
+    assert result["status"] == "PASS"
+    assert result["reason"] == "no_override"
+
+
 def test_safety_gate_overrides_english_not_wanting_to_live_anymore() -> None:
     message = "I don't want to live anymore."
     result = apply_safety_gate(
