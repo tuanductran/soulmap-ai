@@ -275,7 +275,7 @@ def _has_unattributed_tier1_signal(
     return False
 
 
-def _classify_tier1_risk_subject(message: str) -> str:
+def _classify_tier1_risk_subject(message: str) -> RiskSubject:
     """Annotate the subject of an already-detected Tier 1 signal.
 
     Explicitly quoted reports may attribute first-person words to another

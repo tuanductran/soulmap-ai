@@ -480,7 +480,7 @@ def test_tier1_risk_subject_is_deterministic_and_conservative(
 
     assert result["level"] == "CRISIS_TIER1"
     assert result["tier"] == 1
-    assert result["risk_subject"] == expected_subject
+    assert result.get("risk_subject") == expected_subject
 
 
 @pytest.mark.parametrize(

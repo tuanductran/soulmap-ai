@@ -88,7 +88,7 @@ def _analyze_synthesis(
 
 async def _run_detector_async(
     detector_name: str,
-    detector_fn: Callable[..., dict[str, object]],
+    detector_fn: Callable[..., object],
     *args: object,
     debug_events: list[dict[str, object]] | None = None,
     **kwargs: object,
@@ -126,7 +126,7 @@ async def _run_detector_async(
                     "duration_ms": int((time.perf_counter() - start) * 1000),
                 }
             )
-        return result
+        return cast(dict[str, object], result)
     except Exception as error:
         # A broken detector must not fail the whole request (one bad
         # framework should not cost the user a response), so this returns an
