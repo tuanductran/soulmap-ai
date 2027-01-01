@@ -109,6 +109,7 @@ Notes:
   `context`, a string `instruction`, and a list of string `blocked` entries.
   `secondary_layer` may be omitted or null, otherwise it must be a string. A malformed
   gate result produces a JSON error instead of returning the ungated selection.
+- For an already-detected Tier 1 crisis, `context` includes `risk_subject` with exactly one value: `user`, `third_party`, `both`, or `unknown`. This is a bounded English attribution annotation, not a confidence score; `unknown` does not mean no one is at risk, and the annotation never weakens Tier 1 escalation. Do not assume this field is present for Tier 2 or non-crisis selections. See [ADR 0010](adr/0010-attribution-aware-crisis-response-context.md) and the [Crisis response guidance](../../skills/meta/framework-template-map.md#crisis).
 - `instruction` points to which knowledge file to use and the constraints to follow.
 - If `SOULMAP_DEBUG=1` (or `true/yes/on`), the selector may include a `debug` array with
   per-detector timing metadata.
