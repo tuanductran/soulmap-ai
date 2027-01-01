@@ -21,9 +21,9 @@ def test_tier1_runtime_instructions_reference_canonical_crisis_skills() -> None:
 
 
 def test_referenced_crisis_skills_define_the_required_guidance() -> None:
-    framework_map = (
-        REPO_ROOT / "skills/meta/framework-template-map.md"
-    ).read_text(encoding="utf-8")
+    framework_map = (REPO_ROOT / "skills/meta/framework-template-map.md").read_text(
+        encoding="utf-8"
+    )
     redirects = (REPO_ROOT / "skills/meta/redirect-templates.md").read_text(
         encoding="utf-8"
     )
