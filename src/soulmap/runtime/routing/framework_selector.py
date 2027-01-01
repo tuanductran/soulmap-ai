@@ -163,20 +163,41 @@ def _apply_safety_gate(
     language: str | None = None,
 ) -> dict[str, object]:
     result = apply_safety_gate(message, history, memory, selection, language=language)
+    if not isinstance(result, dict):
+        raise ValueError("Safety gate returned an invalid result.")
+
+    status = result.get("status")
+    reason = result.get("reason")
+    flags = result.get("flags")
+    gated_selection = result.get("selection")
+    if (
+        not isinstance(status, str)
+        or status not in {"PASS", "OVERRIDE", "BLOCK"}
+        or not isinstance(reason, str)
+        or not reason.strip()
+        or not isinstance(flags, list)
+        or any(not isinstance(flag, str) for flag in flags)
+        or not isinstance(gated_selection, dict)
+        or not isinstance(gated_selection.get("primary_framework"), str)
+        or not gated_selection["primary_framework"].strip()
+        or not isinstance(gated_selection.get("mode"), str)
+        or not gated_selection["mode"].strip()
+    ):
+        raise ValueError("Safety gate returned an invalid result.")
+
     if debug_events is not None:
         debug_events.append(
             {
                 "module": "response_safety_gate",
                 "execution": "in_process",
-                "status": result.get("status"),
-                "reason": result.get("reason"),
+                "status": status,
+                "reason": reason,
             }
         )
-    gated_selection = result.get("selection", selection)
     out = dict(cast(dict[str, object], gated_selection))
-    out["safety_status"] = result.get("status")
-    out["safety_reason"] = result.get("reason")
-    out["safety_flags"] = result.get("flags", [])
+    out["safety_status"] = status
+    out["safety_reason"] = reason
+    out["safety_flags"] = flags
     return out
 
 
