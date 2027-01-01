@@ -71,6 +71,13 @@ CRISIS_TIER1_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
         ),
     ),
     (
+        "do not want to live anymore",
+        re.compile(
+            r"\bi\s+(?:do not|don't|dont)\s+want\s+to\s+live\s+"
+            r"(?:anymore|any\s+longer)\b"
+        ),
+    ),
+    (
         "do not want to be alive",
         re.compile(r"\bi\s+(?:do not|don't|dont)\s+want\s+to\s+be\s+alive\b"),
     ),

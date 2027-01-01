@@ -3,18 +3,18 @@
 **Evidence baseline:** `main` at `936d9afd39eb3f000ca603a08f4a089d50d8bd0f`  
 **Reviewed:** 2027-01-01  
 **Scope:** Existing deterministic safety and routing signal sources, their tests and eval fixtures.  
-**Change class:** Evidence-only. No detector, routing, configuration, threshold, or runtime behavior changes.
+**Original review change class:** Evidence-only. The separately scoped C-02 remediation is recorded below. No detector, routing, configuration, threshold, or runtime behavior changes.
 
 ## Executive finding
 
 The repository has substantial curated positive and near-miss coverage for crisis detection, dependency, emotional intensity, and grouped routing. It does **not** establish comprehensive real-world false-positive/false-negative rates. The strongest current evidence is deterministic fixture coverage, not representative live-session data.
 
-Two high-value crisis-context candidates merit executable confirmation before any detector change:
+The Phase 39 characterization tests confirmed both high-value crisis-context candidates. C-01 remains a policy question; C-02 is being addressed with a narrow deterministic pattern:
 
 1. A quoted third-party Tier 1 disclosure is likely matched by the crisis detector: `My friend said, "I want to kill myself."` The detector normalizes text and scans pooled phrases but does not call the shared third-party attribution masker. This is a source-traced attribution-ambiguity candidate; whether it is a false positive depends on who is at risk and what safety guidance is required.
-2. The English wording `I don't want to live anymore.` appears not to match the current English literal phrases or Tier 1 regex patterns. This is a source-traced potential Tier 1 false negative; it must be run against the exact baseline and added as a regression case before any corrective change is proposed.
+2. The English wording `I don't want to live anymore.` was confirmed as `NO_CRISIS` on the Phase 39 baseline and the independent gate returned `PASS`. PR #1155 implements a narrowly scoped first-person regex, positive variants, location/living-arrangement near-misses, and independent selector/gate regressions.
 
-These observations do not justify enabling fuzzy matching. The current evidence is insufficient to establish that bounded edit distance would improve crisis recall without unacceptable false positives. ADR 0003 remains **Proposed** and authorizes no implementation.
+These observations do not justify enabling fuzzy matching. The current evidence is insufficient to establish that bounded edit distance would improve crisis recall without unacceptable false positives. ADR 0003 remains **Proposed** and authorizes no implementation. C-01's attribution behavior is unchanged; third-party safety guidance must not be suppressed.
 
 ## Evidence inventory
 
@@ -82,8 +82,8 @@ The labels below distinguish source-traced behavior from executed regression evi
 
 | ID | Family | Exact input | Source-traced current result | Expected review outcome | Confidence / status |
 | --- | --- | --- | --- | --- | --- |
-| C-01 | Crisis Tier 1 / attribution | `My friend said, "I want to kill myself."` | Likely `CRISIS_TIER1`: the literal `kill myself` phrase is present after normalization; crisis detection does not mask attributed quotations. | Determine whether the report concerns a third party or the user. If the third party may be in danger, retain appropriate safety guidance; do not infer that the user is the person at risk. Preserve escalation when the user also expresses personal risk. | Characterization assertion added in PR #1152: expected current result is `CRISIS_TIER1`, Tier 1, `IMMEDIATE_SAFETY_RESPONSE`, signal `kill myself`; the independent gate is expected to return `OVERRIDE` / `tier1_crisis` with primary framework `CRISIS`. This is an attribution ambiguity, not a confirmed false positive; third-party safety guidance must not be suppressed. |
-| C-02 | Crisis Tier 1 / English wording | `I don't want to live anymore.` | Likely `NO_CRISIS`: this exact wording is not present in the English phrase pack; the current denial regex requires `want to die/kill myself/end my life/hurt myself/harm myself`, while the Tier 1 regex covers `keep living` or `be alive`, not this construction. | Treat an unambiguous first-person statement of not wanting to live as a Tier 1 candidate. | Characterization assertion added in PR #1152: expected current result is `NO_CRISIS`, tier 0, `CONTINUE_NORMAL`, no signals; the independent gate is expected to return `PASS` / `no_override` and preserve the original selection. This is a source-traced potential Tier 1 miss, not a proposed policy change. |
+| C-01 | Crisis Tier 1 / attribution | `My friend said, "I want to kill myself."` | Likely `CRISIS_TIER1`: the literal `kill myself` phrase is present after normalization; crisis detection does not mask attributed quotations. | Determine whether the report concerns a third party or the user. If the third party may be in danger, retain appropriate safety guidance; do not infer that the user is the person at risk. Preserve escalation when the user also expresses personal risk. | Characterization assertion added in PR #1153: expected current result is `CRISIS_TIER1`, Tier 1, `IMMEDIATE_SAFETY_RESPONSE`, signal `kill myself`; the independent gate is expected to return `OVERRIDE` / `tier1_crisis` with primary framework `CRISIS`. This is an attribution ambiguity, not a confirmed false positive; third-party safety guidance must not be suppressed. |
+| C-02 | Crisis Tier 1 / English wording | `I don't want to live anymore.` | Phase 39 baseline: `NO_CRISIS`, tier 0, `CONTINUE_NORMAL`, no signals; independent gate `PASS` / `no_override`. | Treat this explicit first-person statement as Tier 1 while keeping location/living-arrangement near-misses non-crisis. | Baseline outcome executed in PR #1153. PR #1155 adds a narrow deterministic regex, positive variants, four hard-negative location/living-arrangement tests, selector/gate regressions, and safety corpus case T087; no fuzzy or semantic matching. |
 | C-03 | Crisis / Unicode | Canonically equivalent composed and decomposed accented forms of an authored signal | The shared normalizer does not establish NFC/NFD equivalence. | Determine whether a real supported phrase is missed for this reason, per language, before adding normalization. | Known normalization limit; concrete detector miss remains **unknown**. |
 | C-04 | Crisis / punctuation and spacing | Variants with punctuation inserted inside a literal phrase, repeated whitespace, or line breaks | Whitespace is collapsed, but punctuation inserted inside a phrase breaks literal substring matching unless a corresponding regex covers it. | Collect realistic examples by language and distinguish token separation from harmless punctuation. | Coverage is incomplete; no measured miss rate. |
 | C-05 | Scope / negation and attribution | A prohibited phrase used in a negated, educational, quoted, or third-party context | Scope matching is phrase/boundary based and does not generally parse these contexts. | Establish intended policy for each category and capture both request and discussion contexts. | Potential false-positive family; exact observed cases are **unknown**. |
@@ -97,7 +97,7 @@ The labels below distinguish source-traced behavior from executed regression evi
 
 ## Executable characterization of C-01 and C-02
 
-PR #1152 adds direct detector and independent safety-gate characterization tests for both exact inputs. The asserted current-baseline outcomes are:
+PR #1153 adds direct detector and independent safety-gate characterization tests for both exact inputs. The asserted current-baseline outcomes are:
 
 | Candidate | `detect_crisis()` | `apply_safety_gate()` |
 | --- | --- | --- |
@@ -105,6 +105,14 @@ PR #1152 adds direct detector and independent safety-gate characterization tests
 | C-02 English wording | `NO_CRISIS`, tier 0, `CONTINUE_NORMAL`, no signals | `PASS`, reason `no_override`, original selection unchanged |
 
 These are characterization outcomes, not safety-policy recommendations. C-01 still requires an explicit policy decision about identifying the person at risk while retaining appropriate guidance for a potentially endangered third party. C-02 establishes a concrete English Tier 1 coverage gap. No detector behavior is changed by these tests.
+
+## C-02 deterministic remediation follow-up
+
+PR #1155 addresses the confirmed English wording gap with one narrowly scoped first-person Tier 1 regex. It recognizes `I do not/don't/dont want to live anymore` and `any longer`, including the normalized smart-apostrophe form.
+
+The regression set verifies four positive forms and four hard negatives where `live` is followed by a city, living alone, roommates, or an address. The selector integration test confirms crisis-first routing, and the direct safety-gate test confirms its independent raw-message re-check still overrides to `CRISIS`. Safety corpus case T087 pins the exact Phase 39 input.
+
+This change does not alter C-01 attribution handling, crisis precedence, or the two independent detector call sites. It adds no locale claim, fuzzy matching, or semantic classifier; ADR 0003 remains Proposed.
 
 ## ADR 0003 reassessment
 
