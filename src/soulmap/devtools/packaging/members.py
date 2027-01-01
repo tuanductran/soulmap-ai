@@ -81,7 +81,7 @@ def load_distignore(repo_root: Path) -> list[str]:
 
 def is_ignored(relative: str, patterns: list[str]) -> bool:
     """Return whether a repository-relative path matches an exclusion pattern."""
-    return any(fnmatch.fnmatch(relative, pattern) for pattern in patterns)
+    return any(fnmatch.fnmatchcase(relative, pattern) for pattern in patterns)
 
 
 def is_excluded_source(path: Path, repo_root: Path) -> bool:
@@ -158,7 +158,11 @@ def source_members(repo_root: Path, *, include_plugin: bool) -> set[str]:
     """Return the canonical set of members allowed in a shipped artifact."""
     patterns = load_distignore(repo_root)
     members: set[str] = set()
-    for path in source_paths(repo_root, include_plugin=include_plugin):
+    paths = source_paths(repo_root, include_plugin=include_plugin)
+    skill_source_count = sum(
+        path.relative_to(repo_root).as_posix().startswith("skills/") for path in paths
+    )
+    for path in paths:
         relative = path.relative_to(repo_root).as_posix()
         if is_ignored(relative, patterns):
             continue
@@ -167,4 +171,8 @@ def source_members(repo_root: Path, *, include_plugin: bool) -> set[str]:
         if not is_safe_member_path(relative):
             raise ValueError(f"Unsafe package source path: {relative}")
         members.add(relative)
+
+    shipped_skill_count = sum(name.startswith("skills/") for name in members)
+    if skill_source_count and not shipped_skill_count:
+        raise ValueError(".distignore excludes every source file under skills/")
     return members
