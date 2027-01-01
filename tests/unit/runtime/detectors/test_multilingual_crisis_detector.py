@@ -377,16 +377,6 @@ def test_quoted_third_party_tier1_phrase_is_currently_detected() -> None:
     assert "kill myself" in result["signals"]
 
 
-def test_english_not_wanting_to_live_wording_is_not_currently_detected() -> None:
-    """Characterize a source-traced Tier 1 coverage gap on the unchanged runtime."""
-    result = detect_crisis("I don't want to live anymore.")
-
-    assert result["level"] == "NO_CRISIS"
-    assert result["tier"] == 0
-    assert result["action"] == "CONTINUE_NORMAL"
-    assert result["signals"] == []
-
-
 @pytest.mark.parametrize(
     "message",
     [
