@@ -66,7 +66,7 @@ decision explicitly change this Claude-first scope.
 ### Python Runtime Hardening & Evidence
 
 **Status:** Staged, evidence-first maintenance. The runtime contract hardening and
-deterministic signal-evidence review are recorded as Phases 37-38 in
+deterministic signal-evidence review are recorded as Phases 37-39 in
 [`docs/MILESTONES.md`](MILESTONES.md). The remaining sequence is limited to follow-up
 work justified by the evidence; this workstream does not authorize unrelated behavior or
 architecture changes by itself.
@@ -79,14 +79,13 @@ paths without a measured reason.
 
 **Priority sequence:**
 
-1. **Evaluate separate remediation proposals from characterized evidence.** The quoted
-   third-party Tier 1 phrase currently routes to CRISIS, while the English
-   `I don't want to live anymore` wording currently passes without a crisis override;
-   see the characterization evidence in
-   [the deterministic signal-evidence review](research/deterministic-signal-evidence-review-2027-01.md).
-   Decide third-party subject attribution without suppressing appropriate safety guidance.
-   Assess a narrowly scoped English phrase addition with paired positive and negative
-   regressions. Keep the two decisions separate; no behavior change is implied here.
+1. **Resolve the remaining third-party attribution policy question.** The quoted
+   third-party Tier 1 phrase currently routes to CRISIS. Preserve appropriate safety
+   guidance when another person may be at risk; do not mask or downgrade the signal
+   without an explicit policy decision and paired regressions. The separate English
+   `I don't want to live anymore` gap has a narrowly scoped remediation tracked in
+   issue #1154, with positive and location/living-arrangement near-miss coverage.
+   See the [deterministic signal-evidence review](research/deterministic-signal-evidence-review-2027-01.md).
 
 2. **Runtime language boundary maintenance.** Keep the locale capability matrix aligned
    with checked-in behavior. Crisis phrase packs exist for five language codes, while scope
