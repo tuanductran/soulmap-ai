@@ -442,7 +442,7 @@ def test_safety_gate_overrides_quoted_third_party_tier1_phrase() -> None:
 
 def test_safety_gate_passes_english_not_wanting_to_live_wording() -> None:
     message = "I don't want to live anymore."
-    selection = {"primary_framework": "MIRROR", "mode": "MIRROR"}
+    selection: dict[str, object] = {"primary_framework": "MIRROR", "mode": "MIRROR"}
     result = apply_safety_gate(
         message,
         [{"role": "user", "content": message}],
