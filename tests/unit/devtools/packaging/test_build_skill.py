@@ -41,7 +41,7 @@ def test_distignore_loader_handles_missing_comments_and_patterns(
         "# internal files\n\nskills/private.md\n*.tmp\n.claude-plugin/README.md\n",
     )
 
-    assert build_tool._load_distignore(tmp_path) == [
+    assert load_distignore(tmp_path) == [
         "skills/private.md",
         "*.tmp",
         ".claude-plugin/README.md",
