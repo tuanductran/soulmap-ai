@@ -1,4 +1,4 @@
-# Python–Skills synchronization audit (2027-01-01)
+# Python-Skills synchronization audit (2027-01-01)
 
 **Repository:** `tuanductran/soulmap-ai`  
 **Audited main commit:** `672b0ac8144012ec9ac14e9cae365b4dcbe82703`  
