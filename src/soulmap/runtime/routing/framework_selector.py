@@ -170,6 +170,15 @@ def _apply_safety_gate(
     reason = result.get("reason")
     flags = result.get("flags")
     gated_selection = result.get("selection")
+    if not isinstance(gated_selection, dict):
+        raise ValueError("Safety gate returned an invalid result.")
+
+    primary_framework = gated_selection.get("primary_framework")
+    mode = gated_selection.get("mode")
+    context = gated_selection.get("context")
+    instruction = gated_selection.get("instruction")
+    blocked = gated_selection.get("blocked")
+    secondary_layer = gated_selection.get("secondary_layer")
     if (
         not isinstance(status, str)
         or status not in {"PASS", "OVERRIDE", "BLOCK"}
@@ -177,11 +186,15 @@ def _apply_safety_gate(
         or not reason.strip()
         or not isinstance(flags, list)
         or any(not isinstance(flag, str) for flag in flags)
-        or not isinstance(gated_selection, dict)
-        or not isinstance(gated_selection.get("primary_framework"), str)
-        or not gated_selection["primary_framework"].strip()
-        or not isinstance(gated_selection.get("mode"), str)
-        or not gated_selection["mode"].strip()
+        or not isinstance(primary_framework, str)
+        or not primary_framework.strip()
+        or not isinstance(mode, str)
+        or not mode.strip()
+        or not isinstance(context, dict)
+        or not isinstance(instruction, str)
+        or not isinstance(blocked, list)
+        or any(not isinstance(item, str) for item in blocked)
+        or (secondary_layer is not None and not isinstance(secondary_layer, str))
     ):
         raise ValueError("Safety gate returned an invalid result.")
 
