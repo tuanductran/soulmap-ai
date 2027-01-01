@@ -167,7 +167,12 @@ def test_every_routing_path_calls_safety_gate(
     ) -> dict[str, object]:
         called["count"] += 1
         called["args"] = (message, history, memory, selection)
-        return {"status": "PASS", "reason": "no_override", "flags": [], "selection": selection}
+        return {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": selection,
+        }
 
     monkeypatch.setattr(framework_selector, "apply_safety_gate", fake_apply_safety_gate)
 
@@ -190,13 +195,49 @@ def test_every_routing_path_calls_safety_gate(
     [
         None,
         {},
-        {"status": "UNKNOWN", "reason": "invalid", "flags": [], "selection": {"primary_framework": "MIRROR", "mode": "MIRROR"}},
+        {
+            "status": "UNKNOWN",
+            "reason": "invalid",
+            "flags": [],
+            "selection": {"primary_framework": "MIRROR", "mode": "MIRROR"},
+        },
         {"status": "PASS", "reason": "no_override", "flags": []},
-        {"status": "PASS", "reason": "no_override", "flags": [], "selection": []},
-        {"status": "PASS", "reason": "", "flags": [], "selection": {"primary_framework": "MIRROR", "mode": "MIRROR"}},
-        {"status": "PASS", "reason": "no_override", "flags": "crisis", "selection": {"primary_framework": "MIRROR", "mode": "MIRROR"}},
-        {"status": "PASS", "reason": "no_override", "flags": [], "selection": {"mode": "MIRROR"}},
-        {"status": "PASS", "reason": "no_override", "flags": [], "selection": {"primary_framework": "MIRROR"}},
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": [],
+        },
+        {
+            "status": "PASS",
+            "reason": "",
+            "flags": [],
+            "selection": {"primary_framework": "MIRROR", "mode": "MIRROR"},
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": "crisis",
+            "selection": {"primary_framework": "MIRROR", "mode": "MIRROR"},
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {"mode": "MIRROR"},
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {"primary_framework": "MIRROR"},
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [1],
+            "selection": {"primary_framework": "MIRROR", "mode": "MIRROR"},
+        },
     ],
     ids=[
         "none",
@@ -208,6 +249,7 @@ def test_every_routing_path_calls_safety_gate(
         "non-list-flags",
         "missing-primary-framework",
         "missing-mode",
+        "non-string-flag",
     ],
 )
 def test_selector_fails_closed_on_malformed_safety_gate_result(
