@@ -279,6 +279,69 @@ def test_framework_selector_rejects_non_object_payload() -> None:
     assert json.loads(result.stdout) == {"error": "Input must be a JSON object."}
 
 
+@pytest.mark.parametrize(
+    ("module", "payload", "expected_error"),
+    [
+        (
+            "soulmap.runtime.routing.framework_selector",
+            '{"message": 42, "history": [], "memory": {}}',
+            "Field 'message' must be a string.",
+        ),
+        (
+            "soulmap.runtime.routing.framework_selector",
+            '{"message": "hello", "history": "not-a-list", "memory": {}}',
+            "Field 'history' must be a list.",
+        ),
+        (
+            "soulmap.runtime.routing.framework_selector",
+            '{"message": "hello", "history": [], "memory": []}',
+            "Field 'memory' must be a JSON object.",
+        ),
+        (
+            "soulmap.runtime.routing.framework_selector",
+            '{"message": "hello", "history": [], "memory": {}, "language": 42}',
+            "Field 'language' must be a string when provided.",
+        ),
+        (
+            "soulmap.runtime.routing.scope_classifier",
+            '{"message": "hello", "language": 42}',
+            "Field 'language' must be a string when provided.",
+        ),
+        (
+            "soulmap.runtime.routing.stage_detector",
+            '{"messages": "not-a-list"}',
+            "Field 'messages' must be a list.",
+        ),
+        (
+            "soulmap.runtime.routing.stage_detector",
+            '{"messages": [], "memory": []}',
+            "Field 'memory' must be a JSON object.",
+        ),
+    ],
+)
+def test_routing_cli_rejects_malformed_contract_fields(
+    module: str,
+    payload: str,
+    expected_error: str,
+) -> None:
+    result = run_process([sys.executable, "-m", module], payload)
+
+    assert result.returncode == 1
+    assert "Traceback" not in result.stdout
+    assert json.loads(result.stdout) == {"error": expected_error}
+
+
+def test_stage_detector_accepts_top_level_message_array_payload() -> None:
+    payload = [{"role": "user", "content": "I'm trying to understand myself."}]
+    result = run_process(
+        [sys.executable, "-m", "soulmap.runtime.routing.stage_detector"],
+        json.dumps(payload),
+    )
+
+    assert result.returncode == 0
+    assert json.loads(result.stdout)["stage"] == 1
+
+
 def test_scope_classifier_does_not_blacklist_replaying_as_entertainment() -> None:
     data = run_module(
         "scope_classifier",

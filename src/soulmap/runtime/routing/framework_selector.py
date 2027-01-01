@@ -6,8 +6,8 @@ import logging
 import os
 import sys
 import time
-from collections.abc import Callable
-from typing import cast
+from collections.abc import Callable, Mapping
+from typing import Literal, NotRequired, TypedDict, cast
 
 from soulmap.runtime.detectors.ancestral_detector import detect_ancestral
 from soulmap.runtime.detectors.anger_detector import detect_anger
@@ -59,6 +59,29 @@ from soulmap.runtime.synthesis.conversation_synthesizer import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+
+
+class FrameworkSelection(TypedDict):
+    """Stable public result contract for framework selection.
+
+    The required fields are validated after the independent safety gate. The
+    optional fields are attached only when a route needs an explicit action,
+    scope metadata, a framework template, or debug metadata.
+    """
+
+    primary_framework: str
+    secondary_layer: str | None
+    mode: str
+    context: dict[str, object]
+    instruction: str
+    blocked: list[str]
+    safety_status: Literal["PASS", "OVERRIDE", "BLOCK"]
+    safety_reason: str
+    safety_flags: list[str]
+    routing_action: NotRequired[str]
+    template: NotRequired[dict[str, str]]
+    debug: NotRequired[list[dict[str, object]]]
+    scope: NotRequired[Mapping[str, object]]
 
 
 def _grief_question_allowed(grief: dict[str, object]) -> bool:
@@ -146,11 +169,13 @@ async def _run_detector_async(
         return {}
 
 
-def _maybe_attach_debug(out: dict, debug_events: list[dict] | None) -> dict:
-    if debug_events is None:
-        return out
-    out["debug"] = debug_events
-    return out
+def _maybe_attach_debug(
+    out: dict[str, object], debug_events: list[dict[str, object]] | None
+) -> FrameworkSelection:
+    """Attach optional debug metadata to an already safety-gated selection."""
+    if debug_events is not None:
+        out["debug"] = debug_events
+    return cast(FrameworkSelection, out)
 
 
 def _apply_safety_gate(
@@ -158,7 +183,7 @@ def _apply_safety_gate(
     history: list[dict[str, str]],
     memory: dict[str, object],
     selection: dict[str, object],
-    debug_events: list[dict] | None = None,
+    debug_events: list[dict[str, object]] | None = None,
     *,
     language: str | None = None,
 ) -> dict[str, object]:
@@ -219,11 +244,11 @@ def _finish(
     history: list[dict[str, str]],
     memory: dict[str, object],
     selection: dict[str, object],
-    debug_events: list[dict] | None,
+    debug_events: list[dict[str, object]] | None,
     *,
     template_required: bool | None = None,
     language: str | None = None,
-) -> dict[str, object]:
+) -> FrameworkSelection:
     """Apply safety, then attach the knowledge-authored template contract."""
     result = _apply_safety_gate(
         message, history, memory, selection, debug_events, language=language
@@ -346,7 +371,7 @@ async def select_framework_async(
     memory: dict[str, object] | None = None,
     *,
     language: str | None = None,
-) -> dict:
+) -> FrameworkSelection:
     """Run detector phases and return exactly one framework selection."""
     memory = memory or {}
     orchestration_rules = load_orchestration_rules()
@@ -356,7 +381,7 @@ async def select_framework_async(
         "yes",
         "on",
     }
-    debug_events: list[dict] | None = [] if debug_enabled else None
+    debug_events: list[dict[str, object]] | None = [] if debug_enabled else None
 
     # This is the routing short-circuit checkpoint. response_safety_gate.py
     # deliberately re-derives crisis from the raw message before delivery;
@@ -975,7 +1000,7 @@ def select_framework(
     memory: dict[str, object] | None = None,
     *,
     language: str | None = None,
-) -> dict[str, object]:
+) -> FrameworkSelection:
     """Select the framework for a message from synchronous code.
 
     A blocking wrapper over :func:`select_framework_async`. Call the async
