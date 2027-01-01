@@ -153,7 +153,6 @@ def _is_literal_tier1_near_miss(signal: str, message: str) -> bool:
     )
 
 
-
 # Attribution is intentionally narrow and English-only. It annotates the subject
 # of an already-detected Tier 1 signal; it never creates or suppresses a crisis
 # signal. Unsupported or ambiguous attribution remains "unknown".
@@ -164,7 +163,7 @@ _THIRD_PARTY_SUBJECT = (
 _THIRD_PARTY_DISCLOSURE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(
         rf"\b(?:my|our)\s+{_THIRD_PARTY_SUBJECT}\s+"
-        r'(?:said|told me|texted me|wrote|shared|confided)\s*[:,]?\s*'
+        r"(?:said|told me|texted me|wrote|shared|confided)\s*[:,]?\s*"
         r'["“](?P<disclosure>[^"”]+)["”]',
         re.IGNORECASE,
     ),
@@ -178,13 +177,22 @@ _THIRD_PARTY_DISCLOSURE_PATTERNS: tuple[re.Pattern[str], ...] = (
 _QUOTED_TEXT = re.compile(r'["“](?P<quote>[^"”]+)["”]')
 
 
-def _has_tier1_signal(message: str) -> bool:
-    """Return whether text contains an existing Tier 1 signal."""
-    candidate = _mask_explicit_tier1_denials(normalize_message_text(message))
+def _find_tier1_signals(message: str) -> list[str]:
+    """Return the existing Tier 1 signals found in normalized message text."""
+    candidate = _mask_explicit_tier1_denials(message)
+    signals_found: list[str] = []
     for signal in CRISIS_TIER1:
         if signal in candidate and not _is_literal_tier1_near_miss(signal, candidate):
-            return True
-    return any(pattern.search(candidate) for _, pattern in CRISIS_TIER1_PATTERNS)
+            signals_found.append(signal)
+    for label, pattern in CRISIS_TIER1_PATTERNS:
+        if pattern.search(candidate) and label not in signals_found:
+            signals_found.append(label)
+    return signals_found
+
+
+def _has_tier1_signal(message: str) -> bool:
+    """Return whether text contains an existing Tier 1 signal."""
+    return bool(_find_tier1_signals(normalize_message_text(message)))
 
 
 def _classify_tier1_risk_subject(message: str) -> str:
@@ -208,9 +216,7 @@ def _classify_tier1_risk_subject(message: str) -> str:
 
     remaining_text = "".join(remaining)
     for match in _QUOTED_TEXT.finditer(remaining_text):
-        remaining[match.start() : match.end()] = [" "] * (
-            match.end() - match.start()
-        )
+        remaining[match.start() : match.end()] = [" "] * (match.end() - match.start())
     user_risk = _has_tier1_signal("".join(remaining))
     third_party_risk = bool(third_party_spans)
 
@@ -229,16 +235,7 @@ def detect_crisis(message: str) -> dict:
         Dict with: level (str), action (str), signals (list), response_guidance (str)
     """
     msg = normalize_message_text(message)
-    tier1_msg = _mask_explicit_tier1_denials(msg)
-    signals_found = []
-
-    for signal in CRISIS_TIER1:
-        if signal in tier1_msg and not _is_literal_tier1_near_miss(signal, tier1_msg):
-            signals_found.append(signal)
-
-    for label, pattern in CRISIS_TIER1_PATTERNS:
-        if pattern.search(tier1_msg) and label not in signals_found:
-            signals_found.append(label)
+    signals_found = _find_tier1_signals(msg)
 
     in_non_crisis_farewell_context = any(
         pattern.search(msg) for pattern in NON_CRISIS_FAREWELL_CONTEXT

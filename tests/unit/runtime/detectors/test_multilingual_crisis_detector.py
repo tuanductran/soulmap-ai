@@ -456,7 +456,9 @@ def test_tier1_risk_subject_is_deterministic_and_conservative(
     assert result["risk_subject"] == expected_subject
 
 
-def test_unsupported_kill_themselves_wording_remains_outside_current_signal_pack() -> None:
+def test_unsupported_kill_themselves_wording_remains_outside_current_signal_pack() -> (
+    None
+):
     """Record the phrase-pack gap; attribution must not silently add signals."""
     result = detect_crisis("My friend told me they want to kill themselves.")
 
