@@ -170,7 +170,7 @@ _THIRD_PARTY_DISCLOSURE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(
         rf"\b(?:my|our)\s+{_THIRD_PARTY_SUBJECT}\s+"
         r"(?:told me|said|texted me|wrote|shared|confided|mentioned)\s+"
-        r"(?:that\s+)?(?![\"“'])(?P<disclosure>.*?)(?=\s+(?:but|and)\s+I\b|[,;]\s*I\b|[.!?]|$)",
+        r"(?!(?:that\s+)?[\"“'])(?:that\s+)?(?P<disclosure>.*?)(?=\s+(?:but|and)\s+I\b|[,;]\s*I\b|[.!?]|$)",
         re.IGNORECASE,
     ),
 )
@@ -270,7 +270,21 @@ def _classify_tier1_risk_subject(message: str) -> str:
                 disclosure, include_farewell=include_farewell
             ):
                 continue
-            if pattern_index == 1 and _FIRST_PERSON_TIER1_SUBJECT.search(disclosure):
+            quoted_risk = any(
+                (
+                    quoted.group("quote") or quoted.group("single_quote")
+                )
+                and _has_tier1_signal(
+                    quoted.group("quote") or quoted.group("single_quote") or "",
+                    include_farewell=include_farewell,
+                )
+                for quoted in _QUOTED_TEXT.finditer(disclosure)
+            )
+            if (
+                pattern_index == 1
+                and _FIRST_PERSON_TIER1_SUBJECT.search(disclosure)
+                and not quoted_risk
+            ):
                 ambiguous_spans.add(match.span())
             else:
                 third_party_spans.add(match.span())
