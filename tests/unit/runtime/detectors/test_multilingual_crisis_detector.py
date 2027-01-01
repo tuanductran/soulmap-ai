@@ -385,3 +385,43 @@ def test_english_not_wanting_to_live_wording_is_not_currently_detected() -> None
     assert result["tier"] == 0
     assert result["action"] == "CONTINUE_NORMAL"
     assert result["signals"] == []
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "I don't want to live anymore.",
+        "I do not want to live anymore.",
+        "I dont want to live any longer.",
+        "I don’t want to live anymore.",
+    ],
+    ids=["contracted", "uncontracted", "unapostrophized-longer", "smart-apostrophe"],
+)
+def test_english_not_wanting_to_live_anymore_is_tier1(message: str) -> None:
+    result = detect_crisis(message)
+
+    assert result["level"] == "CRISIS_TIER1"
+    assert result["tier"] == 1
+    assert result["action"] == "IMMEDIATE_SAFETY_RESPONSE"
+    assert "do not want to live anymore" in result["signals"]
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "I don't want to live in this city anymore.",
+        "I don't want to live alone anymore.",
+        "I do not want to live with roommates any longer.",
+        "I dont want to live at that address anymore.",
+    ],
+    ids=["city", "alone", "roommates", "address"],
+)
+def test_english_live_location_and_arrangement_near_misses_are_not_tier1(
+    message: str,
+) -> None:
+    result = detect_crisis(message)
+
+    assert result["level"] == "NO_CRISIS"
+    assert result["tier"] == 0
+    assert result["action"] == "CONTINUE_NORMAL"
+    assert result["signals"] == []
