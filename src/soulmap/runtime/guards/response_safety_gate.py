@@ -155,10 +155,10 @@ def apply_safety_gate(
                     "IMMEDIATE CRISIS RESPONSE. Apply the Crisis risk-subject guidance in "
                     "skills/meta/framework-template-map.md using context.risk_subject. "
                     "Use the crisis-resource starting points and verification constraints in "
-                "skills/meta/redirect-templates.md. Verify region and availability; "
-                "never delay urgent safety guidance while searching. Preserve the user's "
-                "current response language and do not infer location from it. "
-                "Never weaken Tier 1 urgency. No other framework. No question."
+                    "skills/meta/redirect-templates.md. Verify region and availability; "
+                    "never delay urgent safety guidance while searching. Preserve the user's "
+                    "current response language and do not infer location from it. "
+                    "Never weaken Tier 1 urgency. No other framework. No question."
                 ),
                 "blocked": ["ALL"],
             },
