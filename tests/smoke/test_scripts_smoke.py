@@ -250,7 +250,7 @@ def test_dependency_detector_rejects_non_list_messages_payload() -> None:
 
 
 def test_dependency_detector_accepts_top_level_array_payload() -> None:
-    payload = [{"role": "user", "content": "You are all I need."}]
+    payload = [{"role": "user", "content": "I don't know what I would do without you."}]
     result = run_process(
         [sys.executable, "-m", "soulmap.runtime.detectors.dependency_detector"],
         json.dumps(payload),
