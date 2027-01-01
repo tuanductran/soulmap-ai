@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from collections.abc import Mapping
 
 from soulmap.runtime.io.cli_payload import (
     parse_json_object,
@@ -99,7 +100,7 @@ def _count_paragraphs(text: str) -> int:
 
 def grade_response_contract(
     response: str,
-    selection: dict[str, object],
+    selection: Mapping[str, object],
 ) -> dict[str, object]:
     """Check generated response text against the structural response rules.
 
