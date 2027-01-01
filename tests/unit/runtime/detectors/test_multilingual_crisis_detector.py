@@ -501,7 +501,7 @@ def test_english_they_want_to_kill_themselves_is_tier1(
     assert result["tier"] == 1
     assert result["action"] == "IMMEDIATE_SAFETY_RESPONSE"
     assert "they want to kill themselves" in result["signals"]
-    assert result["risk_subject"] == expected_subject
+    assert result.get("risk_subject") == expected_subject
 
 
 def test_english_third_person_denial_does_not_match_new_tier1_phrase() -> None:
