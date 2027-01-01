@@ -520,3 +520,19 @@ def test_orchestration_contract_rejects_missing_sections() -> None:
     )
     with pytest.raises(ValueError, match="Primary framework priority"):
         _table_rows(body, "Primary framework priority")
+
+
+def test_framework_selector_prioritizes_english_not_wanting_to_live_anymore() -> None:
+    message = "I don't want to live anymore."
+    data = run_framework_selector(
+        {
+            "message": message,
+            "history": [{"role": "user", "content": message}],
+            "memory": {},
+        }
+    )
+
+    assert data["primary_framework"] == "CRISIS"
+    assert data["mode"] == "CRISIS"
+    assert data["safety_status"] == "OVERRIDE"
+    assert data["blocked"] == ["ALL"]
