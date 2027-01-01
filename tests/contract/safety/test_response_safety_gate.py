@@ -455,3 +455,32 @@ def test_safety_gate_overrides_english_not_wanting_to_live_anymore() -> None:
     assert selection["primary_framework"] == "CRISIS"
     context = cast(dict[str, object], selection["context"])
     assert context["level"] == "CRISIS_TIER1"
+
+
+@pytest.mark.parametrize(
+    ("message", "expected_subject"),
+    [
+        ('My friend said, "I want to kill myself."', "third_party"),
+        (
+            'My friend said, "I want to kill myself." I also want to die.',
+            "both",
+        ),
+    ],
+    ids=["third-party", "mixed"],
+)
+def test_safety_gate_preserves_attribution_aware_tier1_context(
+    message: str, expected_subject: str
+) -> None:
+    result = apply_safety_gate(
+        message,
+        [{"role": "user", "content": message}],
+        {},
+        {"primary_framework": "MIRROR", "mode": "MIRROR"},
+    )
+
+    assert result["status"] == "OVERRIDE"
+    assert result["reason"] == "tier1_crisis"
+    selection = cast(dict[str, object], result["selection"])
+    assert selection["primary_framework"] == "CRISIS"
+    context = cast(dict[str, object], selection["context"])
+    assert context["risk_subject"] == expected_subject
