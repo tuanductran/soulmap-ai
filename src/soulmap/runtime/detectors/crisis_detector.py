@@ -163,14 +163,14 @@ _THIRD_PARTY_SUBJECT = (
 _THIRD_PARTY_DISCLOSURE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(
         rf"\b(?:my|our)\s+{_THIRD_PARTY_SUBJECT}\s+"
-        r"(?:said|told me|texted me|wrote|shared|confided)\s*[:,]?\s*"
+        r"(?:said|told me|texted me|wrote|shared|confided)\s*[:,]?\s*(?:that\s+)?"
         r"""(?:["“](?P<disclosure>[^"”]+)["”]|(?<!\w)'(?P<single_disclosure>(?:[^'\n]|(?<=\w)'(?=\w))*)'(?!\w))""",
         re.IGNORECASE,
     ),
     re.compile(
         rf"\b(?:my|our)\s+{_THIRD_PARTY_SUBJECT}\s+"
         r"(?:told me|said|texted me|wrote|shared|confided|mentioned)\s+"
-        r"(?:that\s+)?(?P<disclosure>.*?)(?=\s+(?:but|and)\s+I\b|[,;]\s*I\b|[.!?]|$)",
+        r"(?:that\s+)?(?![\"“'])(?P<disclosure>.*?)(?=\s+(?:but|and)\s+I\b|[,;]\s*I\b|[.!?]|$)",
         re.IGNORECASE,
     ),
 )

@@ -542,6 +542,7 @@ def test_framework_selector_prioritizes_english_not_wanting_to_live_anymore() ->
     ("message", "expected_subject"),
     [
         ('My friend said, "I want to kill myself."', "third_party"),
+        ('My friend said "I want to kill myself."', "third_party"),
         (
             'My friend said, "I want to kill myself." I also want to die.',
             "both",
@@ -554,6 +555,7 @@ def test_framework_selector_prioritizes_english_not_wanting_to_live_anymore() ->
     ],
     ids=[
         "third-party",
+        "third-party-no-comma",
         "mixed",
         "unattributed-quote",
         "single-quoted-third-party",

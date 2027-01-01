@@ -461,6 +461,7 @@ def test_safety_gate_overrides_english_not_wanting_to_live_anymore() -> None:
     ("message", "expected_subject"),
     [
         ('My friend said, "I want to kill myself."', "third_party"),
+        ('My friend said "I want to kill myself."', "third_party"),
         (
             'My friend said, "I want to kill myself." I also want to die.',
             "both",
@@ -471,6 +472,7 @@ def test_safety_gate_overrides_english_not_wanting_to_live_anymore() -> None:
     ],
     ids=[
         "third-party",
+        "third-party-no-comma",
         "mixed",
         "quoted-farewell-third-party",
         "unattributed-third-person",
