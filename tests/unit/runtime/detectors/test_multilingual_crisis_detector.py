@@ -465,3 +465,12 @@ def test_unsupported_kill_themselves_wording_remains_outside_current_signal_pack
     assert result["level"] == "NO_CRISIS"
     assert result["tier"] == 0
     assert "risk_subject" not in result
+
+
+def test_benign_third_party_quote_does_not_create_a_crisis_signal() -> None:
+    result = detect_crisis('My friend said, "I am okay."')
+
+    assert result["level"] == "NO_CRISIS"
+    assert result["tier"] == 0
+    assert result["signals"] == []
+    assert "risk_subject" not in result
