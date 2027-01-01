@@ -428,6 +428,8 @@ def test_english_live_location_and_arrangement_near_misses_are_not_tier1(
         ),
         ('My friend told me, "I want to die." How can I help?', "third_party"),
         ('"I want to kill myself."', "unknown"),
+        ("'I want to kill myself.'", "unknown"),
+        ("My friend said, 'I don't want to live anymore.'", "third_party"),
         (
             'My friend told me last year, "I want to kill myself."',
             "third_party",

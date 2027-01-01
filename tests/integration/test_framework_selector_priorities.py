@@ -547,6 +547,7 @@ def test_framework_selector_prioritizes_english_not_wanting_to_live_anymore() ->
             "both",
         ),
         ('"I want to kill myself."', "unknown"),
+        ("My friend said, 'I don't want to live anymore.'", "third_party"),
     ],
     ids=["third-party", "mixed", "unattributed-quote"],
 )

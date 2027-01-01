@@ -164,7 +164,7 @@ _THIRD_PARTY_DISCLOSURE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(
         rf"\b(?:my|our)\s+{_THIRD_PARTY_SUBJECT}\s+"
         r"(?:said|told me|texted me|wrote|shared|confided)\s*[:,]?\s*"
-        r'["“](?P<disclosure>[^"”]+)["”]',
+        r"""(?:["“](?P<disclosure>[^"”]+)["”]|(?<!\w)'(?P<single_disclosure>(?:[^'\n]|(?<=\w)'(?=\w))*)'(?!\w))""",
         re.IGNORECASE,
     ),
     re.compile(
@@ -174,7 +174,9 @@ _THIRD_PARTY_DISCLOSURE_PATTERNS: tuple[re.Pattern[str], ...] = (
         re.IGNORECASE,
     ),
 )
-_QUOTED_TEXT = re.compile(r'["“](?P<quote>[^"”]+)["”]')
+_QUOTED_TEXT = re.compile(
+    r"""["“](?P<quote>[^"”]+)["”]|(?<!\w)'(?P<single_quote>(?:[^'\n]|(?<=\w)'(?=\w))*)'(?!\w)"""
+)
 
 
 def _find_tier1_signals(message: str) -> list[str]:
@@ -207,7 +209,8 @@ def _classify_tier1_risk_subject(message: str) -> str:
     third_party_spans: set[tuple[int, int]] = set()
     for pattern in _THIRD_PARTY_DISCLOSURE_PATTERNS:
         for match in pattern.finditer(normalized):
-            if _has_tier1_signal(match.group("disclosure")):
+            disclosure = match.group("disclosure") or match.group("single_disclosure")
+            if disclosure and _has_tier1_signal(disclosure):
                 third_party_spans.add(match.span())
 
     remaining = list(normalized)
