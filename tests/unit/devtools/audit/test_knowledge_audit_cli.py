@@ -66,6 +66,7 @@ def test_knowledge_audit_does_not_fail_for_active_config(
 
     assert result == 0
 
+
 def test_knowledge_audit_fails_on_unprotected_duplicate_with_zero_budget(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
