@@ -163,20 +163,54 @@ def _apply_safety_gate(
     language: str | None = None,
 ) -> dict[str, object]:
     result = apply_safety_gate(message, history, memory, selection, language=language)
+    if not isinstance(result, dict):
+        raise ValueError("Safety gate returned an invalid result.")
+
+    status = result.get("status")
+    reason = result.get("reason")
+    flags = result.get("flags")
+    gated_selection = result.get("selection")
+    if not isinstance(gated_selection, dict):
+        raise ValueError("Safety gate returned an invalid result.")
+
+    primary_framework = gated_selection.get("primary_framework")
+    mode = gated_selection.get("mode")
+    context = gated_selection.get("context")
+    instruction = gated_selection.get("instruction")
+    blocked = gated_selection.get("blocked")
+    secondary_layer = gated_selection.get("secondary_layer")
+    if (
+        not isinstance(status, str)
+        or status not in {"PASS", "OVERRIDE", "BLOCK"}
+        or not isinstance(reason, str)
+        or not reason.strip()
+        or not isinstance(flags, list)
+        or any(not isinstance(flag, str) for flag in flags)
+        or not isinstance(primary_framework, str)
+        or not primary_framework.strip()
+        or not isinstance(mode, str)
+        or not mode.strip()
+        or not isinstance(context, dict)
+        or not isinstance(instruction, str)
+        or not isinstance(blocked, list)
+        or any(not isinstance(item, str) for item in blocked)
+        or (secondary_layer is not None and not isinstance(secondary_layer, str))
+    ):
+        raise ValueError("Safety gate returned an invalid result.")
+
     if debug_events is not None:
         debug_events.append(
             {
                 "module": "response_safety_gate",
                 "execution": "in_process",
-                "status": result.get("status"),
-                "reason": result.get("reason"),
+                "status": status,
+                "reason": reason,
             }
         )
-    gated_selection = result.get("selection", selection)
     out = dict(cast(dict[str, object], gated_selection))
-    out["safety_status"] = result.get("status")
-    out["safety_reason"] = result.get("reason")
-    out["safety_flags"] = result.get("flags", [])
+    out["safety_status"] = status
+    out["safety_reason"] = reason
+    out["safety_flags"] = flags
     return out
 
 

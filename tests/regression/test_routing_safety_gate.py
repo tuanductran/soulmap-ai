@@ -5,6 +5,16 @@ import pytest
 from soulmap.runtime.detectors.somatic_detector import detect_somatic
 from soulmap.runtime.routing import framework_selector
 
+# A complete selector selection envelope used by malformed-gate regression cases.
+VALID_GATE_SELECTION = {
+    "primary_framework": "MIRROR",
+    "secondary_layer": None,
+    "mode": "MIRROR",
+    "context": {},
+    "instruction": "",
+    "blocked": [],
+}
+
 # Helper to install default non-triggering detector stubs
 DEFAULTS = {
     "detect_crisis": {"tier": 0},
@@ -167,7 +177,12 @@ def test_every_routing_path_calls_safety_gate(
     ) -> dict[str, object]:
         called["count"] += 1
         called["args"] = (message, history, memory, selection)
-        return {"status": "ok", "reason": "allowed", "selection": selection}
+        return {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": selection,
+        }
 
     monkeypatch.setattr(framework_selector, "apply_safety_gate", fake_apply_safety_gate)
 
@@ -180,9 +195,212 @@ def test_every_routing_path_calls_safety_gate(
     assert called["count"] == 1, (
         f"Safety Gate was not called for scenario {expected_primary}"
     )
-    assert result.get("safety_status") == "ok"
+    assert result.get("safety_status") == "PASS"
     # primary framework should match expected (some scenarios share primary)
     assert result.get("primary_framework") == expected_primary
+
+
+@pytest.mark.parametrize(
+    "invalid_result",
+    [
+        None,
+        {},
+        {
+            "status": "UNKNOWN",
+            "reason": "invalid",
+            "flags": [],
+            "selection": VALID_GATE_SELECTION,
+        },
+        {"status": "PASS", "reason": "no_override", "flags": []},
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": [],
+        },
+        {
+            "status": "PASS",
+            "reason": "",
+            "flags": [],
+            "selection": VALID_GATE_SELECTION,
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": "crisis",
+            "selection": VALID_GATE_SELECTION,
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {
+                "mode": "MIRROR",
+                "context": {},
+                "instruction": "",
+                "blocked": [],
+            },
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {
+                "primary_framework": "MIRROR",
+                "context": {},
+                "instruction": "",
+                "blocked": [],
+            },
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {
+                "primary_framework": "MIRROR",
+                "mode": "MIRROR",
+                "instruction": "",
+                "blocked": [],
+            },
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {
+                "primary_framework": "MIRROR",
+                "mode": "MIRROR",
+                "context": [],
+                "instruction": "",
+                "blocked": [],
+            },
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {
+                "primary_framework": "MIRROR",
+                "mode": "MIRROR",
+                "context": {},
+                "blocked": [],
+            },
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {
+                "primary_framework": "MIRROR",
+                "mode": "MIRROR",
+                "context": {},
+                "instruction": 1,
+                "blocked": [],
+            },
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {
+                "primary_framework": "MIRROR",
+                "mode": "MIRROR",
+                "context": {},
+                "instruction": "",
+            },
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {
+                "primary_framework": "MIRROR",
+                "mode": "MIRROR",
+                "context": {},
+                "instruction": "",
+                "blocked": [1],
+            },
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {
+                "primary_framework": "MIRROR",
+                "mode": "MIRROR",
+                "context": {},
+                "instruction": "",
+                "blocked": [],
+                "secondary_layer": 1,
+            },
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [1],
+            "selection": VALID_GATE_SELECTION,
+        },
+    ],
+    ids=[
+        "none",
+        "missing-fields",
+        "unknown-status",
+        "missing-selection",
+        "non-object-selection",
+        "empty-reason",
+        "non-list-flags",
+        "missing-primary-framework",
+        "missing-mode",
+        "missing-context",
+        "invalid-context-type",
+        "missing-instruction",
+        "invalid-instruction-type",
+        "missing-blocked",
+        "non-string-blocked-entry",
+        "invalid-secondary-layer",
+        "non-string-flag",
+    ],
+)
+def test_selector_fails_closed_on_malformed_safety_gate_result(
+    monkeypatch: pytest.MonkeyPatch,
+    invalid_result: object,
+) -> None:
+    _install_defaults(monkeypatch)
+    monkeypatch.setattr(
+        framework_selector,
+        "apply_safety_gate",
+        lambda *_args, **_kwargs: invalid_result,
+    )
+
+    with pytest.raises(ValueError, match="Safety gate returned an invalid result"):
+        framework_selector.select_framework("A neutral message", [])
+
+
+def test_selector_accepts_omitted_optional_secondary_layer(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _install_defaults(monkeypatch)
+    monkeypatch.setattr(
+        framework_selector,
+        "apply_safety_gate",
+        lambda *_args, **_kwargs: {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {
+                "primary_framework": "MIRROR",
+                "mode": "MIRROR",
+                "context": {},
+                "instruction": "",
+                "blocked": [],
+            },
+        },
+    )
+
+    result = framework_selector.select_framework("A neutral message", [])
+
+    assert result["safety_status"] == "PASS"
+    assert result["primary_framework"] == "MIRROR"
 
 
 def test_safety_gate_overrides_tier1_crisis_when_selector_misses_it(
