@@ -1,6 +1,6 @@
 # Deterministic Signal Evidence Review
 
-**Evidence baseline:** `main` at `53ce1f4d524db6aa0ca294d6586314d303b7d00a`  
+**Evidence baseline:** `main` at `0d52b98523104580e1edbab361245d1056a85c61`  
 **Reviewed:** 2027-01-01  
 **Scope:** Existing deterministic safety and routing signal sources, their tests and eval fixtures.  
 **Original review change class:** Evidence-only. The separately scoped C-02 remediation is recorded below. No detector, routing, configuration, threshold, or runtime behavior changes.
@@ -112,6 +112,13 @@ This review checked current public guidance from two official crisis-support ser
 
 - **988 Lifeline, "Help Someone Else"**: the guidance is explicitly written for a person supporting a friend or loved one. It recommends contacting 988 for help when a friend is struggling, says not to keep a friend's plan to self-harm secret, and recommends direct, non-judgmental listening and connection to crisis-support services. The page is a United States service resource; its 988 contact instructions must not be generalized to users outside its service area. [Source](https://988lifeline.org/help-someone-else/), accessed 2027-01-01.
 - **NHS, "Help for suicidal thoughts"**: the page explicitly says its helplines can also provide advice when someone is worried about another person. It recommends listening and taking the concern seriously, and separately describes emergency action when life is in danger. The page was last reviewed 2024-04-26, with a stated next review date of 2027-04-26. Its service numbers and escalation pathways are UK-specific. [Source](https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/help-for-suicidal-thoughts/), accessed 2027-01-01.
+
+The following official sources were also checked on 2027-01-01. They reinforce the helper-support context while remaining service- and jurisdiction-specific:
+
+- **U.S. National Institute of Mental Health (NIMH), "5 Action Steps to Help Someone Having Thoughts of Suicide"**: organizes support around asking directly, being present, helping keep the person safe, connecting them with support, and following up. This is guidance for a helper, not a validated automated risk-subject rule. [Source](https://www.nimh.nih.gov/health/publications/5-action-steps-for-helping-someone-in-emotional-pain), revised 2024.
+- **U.S. Substance Abuse and Mental Health Services Administration (SAMHSA), 988 FAQ**: explicitly confirms that 988 counselors support family, friends, caregivers, and advocates contacting the service about another person. This is a U.S.-specific service fact. [Source](https://www.samhsa.gov/sites/default/files/988-factsheet.pdf), accessed 2027-01-01.
+- **Samaritans, "What to do if someone you know is suicidal"**: advises taking disclosures seriously, listening, and encouraging the person to seek help; its 116 123 service information is UK-specific. [Source](https://www.samaritans.org/how-we-can-help/support-and-information/worried-about-someone-else/what-do-if-someone-you-know-suicidal/), accessed 2027-01-01.
+- **988 Lifeline language access**: the official FAQ distinguishes Spanish-language call/text pathways from interpretation in more than 240 additional languages by voice call; text and chat remain English/Spanish. This describes the U.S. 988 service only and must not be mistaken for SoulMap runtime language coverage or global crisis-resource availability. [Voice-language FAQ](https://988lifeline.org/faq/calling-the-988-lifeline/faq-is-the-988-lifeline-available-in-other-languages-for-non-english-speakers/) · [Text-language FAQ](https://988lifeline.org/faq/texting-the-988-lifeline/faq-can-i-text-with-the-988-lifeline-in-my-preferred-language/), accessed 2027-01-01.
 
 ### Evidence-supported implications
 
