@@ -440,7 +440,7 @@ def test_safety_gate_overrides_quoted_third_party_tier1_phrase() -> None:
     assert context["level"] == "CRISIS_TIER1"
 
 
-def test_safety_gate_overrides_reported_third_party_they_want_to_kill_themselves() -> None:
+def test_safety_gate_overrides_reported_third_party_suicide_phrase() -> None:
     message = "My friend told me they want to kill themselves."
     result = apply_safety_gate(
         message,
