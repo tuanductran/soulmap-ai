@@ -593,4 +593,5 @@ def test_build_skips_ignored_backslash_source_before_path_validation(
     archive_path = build_tool.build_zip(tmp_path)
 
     with zipfile.ZipFile(archive_path) as archive:
+        assert "skills/kept.md" in archive.namelist()
         assert "skills/ignored\\name.md" not in archive.namelist()
