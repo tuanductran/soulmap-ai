@@ -318,6 +318,9 @@ def main(argv: list[str] | None = None) -> int:
     cases = _load_json(
         REPO_ROOT / "evals" / "datasets" / "response_generation_cases.json"
     )
+    if not cases:
+        print(json.dumps({"ok": False, "results": []}, ensure_ascii=False))
+        return 1
     results: list[dict[str, object]] = []
     ok = True
 
