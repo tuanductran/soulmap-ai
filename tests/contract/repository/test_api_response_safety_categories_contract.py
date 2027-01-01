@@ -35,9 +35,9 @@ def test_api_docs_list_exactly_the_registered_response_safety_categories() -> No
 
 def test_api_docs_describe_tier1_risk_subject_context() -> None:
     api_text = API_DOC.read_text(encoding="utf-8")
-    selector_section = api_text.split("## Framework selector", 1)[1].split(
-        "\n## ", 1
-    )[0]
+    selector_section = api_text.split("## Framework selector", 1)[1].split("\n## ", 1)[
+        0
+    ]
 
     assert "already-detected Tier 1 crisis" in selector_section
     assert "`risk_subject`" in selector_section
