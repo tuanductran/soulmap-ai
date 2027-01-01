@@ -90,6 +90,7 @@ def _require_scope_result(
         or category not in scope_categories[tier]
         or not isinstance(explanation, str)
         or not explanation.strip()
+        or "matched_keyword" not in result
         or (matched_keyword is not None and not isinstance(matched_keyword, str))
     ):
         raise ValueError("Scope classifier returned an invalid result.")

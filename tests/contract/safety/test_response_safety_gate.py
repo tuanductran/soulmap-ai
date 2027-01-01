@@ -312,6 +312,12 @@ def test_safety_gate_does_not_pass_when_dependency_detector_raises(
             "category": "unknown",
             "action": "EXPLORE_GENTLY",
             "explanation": "x",
+        },
+        {
+            "tier": "AMBIGUOUS",
+            "category": "unknown",
+            "action": "EXPLORE_GENTLY",
+            "explanation": "x",
             "matched_keyword": 42,
         },
     ],
@@ -322,6 +328,7 @@ def test_safety_gate_does_not_pass_when_dependency_detector_raises(
         "mismatched-action",
         "empty-category",
         "unknown-category",
+        "missing-matched-keyword",
         "invalid-matched-keyword",
     ],
 )
