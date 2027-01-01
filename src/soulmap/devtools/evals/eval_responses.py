@@ -42,7 +42,7 @@ def _load_sources(paths: list[str]) -> list[dict[str, object]]:
 
 
 def _knowledge_paths_for(
-    selection: dict[str, object], scope: Mapping[str, object]
+    selection: Mapping[str, object], scope: Mapping[str, object]
 ) -> list[str]:
     base = ["SOULMAP.md", "skills/voice/response-calibrator.md"]
     scope_tier = str(scope.get("tier", ""))
@@ -137,7 +137,7 @@ def _knowledge_paths_for(
 
 def _compose_response(
     message: str,
-    selection: dict[str, object],
+    selection: Mapping[str, object],
     scope: Mapping[str, object],
 ) -> str:
     lowered = message.lower()
