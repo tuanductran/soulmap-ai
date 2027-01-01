@@ -604,5 +604,6 @@ def test_safety_gate_restores_tier2_sanctuary_when_selector_crisis_detector_fail
     assert result["mode"] == "SANCTUARY"
     assert result["safety_status"] == "OVERRIDE"
     assert result["safety_reason"] == "tier2_crisis"
+    assert "template" in result
     template = cast(dict[str, str], result["template"])
     assert template["name"] == "De-escalation (HIGH)"
