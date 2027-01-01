@@ -228,6 +228,7 @@ def _classify_tier1_risk_subject(message: str) -> str:
         return "user"
     return "unknown"
 
+
 def detect_crisis(message: str) -> dict:
     """Scan a single user message for crisis signals.
 
