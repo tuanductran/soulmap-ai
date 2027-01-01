@@ -126,8 +126,9 @@ back to `GET` when needed, and treat common anti-bot or rate-limit responses suc
 `403` and `429` as warnings unless you also pass `--fail-on-warning`.
 
 The Markdown reference layer uses `markdown-it-py` as a direct project dependency
-because `src/soulmap/runtime/io/markdown.py` imports it for CommonMark tokenization. This makes reference links, link titles, nested destinations,
-autolinks, images, and fenced-code boundaries more reliable than a regex-only scan while
+because `src/soulmap/runtime/io/markdown.py` imports it for CommonMark tokenization.
+This makes reference links, link titles, nested destinations, autolinks, images, and
+fenced-code boundaries more reliable than a regex-only scan while
 keeping SoulMap-specific rules (unsafe schemes, repo-root boundaries, anchor policy,
 accessibility, and canonical wording) in local code. It is not a runtime HTML renderer.
 
