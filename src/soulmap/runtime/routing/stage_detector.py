@@ -102,7 +102,9 @@ def _select_stage(
     return selected, scores[selected]
 
 
-def _confidence(stage: int, score: float, rules: StageClassifierRules) -> str:
+def _confidence(
+    stage: int, score: float, rules: StageClassifierRules
+) -> StageConfidence:
     if stage == 1 and score == 0:
         return "LOW"
     return "HIGH" if score >= rules.thresholds[stage] * 1.5 else "MODERATE"

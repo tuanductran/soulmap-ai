@@ -6,8 +6,10 @@ import json
 from typing import cast
 
 from soulmap.runtime.detectors.crisis_detector import detect_crisis
-from soulmap.runtime.detectors.dependency_detector import DependencyResult
-from soulmap.runtime.detectors.dependency_detector import analyze_dependency
+from soulmap.runtime.detectors.dependency_detector import (
+    DependencyResult,
+    analyze_dependency,
+)
 from soulmap.runtime.io.cli_payload import (
     print_json_error,
     read_stdin_json,
@@ -15,7 +17,10 @@ from soulmap.runtime.io.cli_payload import (
 )
 from soulmap.runtime.knowledge.orchestration_source import load_orchestration_rules
 from soulmap.runtime.knowledge.scope_source import load_scope_rules
-from soulmap.runtime.routing.scope_classifier import ScopeClassification, classify_message
+from soulmap.runtime.routing.scope_classifier import (
+    ScopeClassification,
+    classify_message,
+)
 
 _DEPENDENCY_LEVELS = {
     "NO_DATA",
@@ -68,6 +73,7 @@ def _require_scope_result(
     category = result.get("category")
     action = result.get("action")
     explanation = result.get("explanation")
+    matched_keyword = result.get("matched_keyword")
     rules = load_scope_rules(language)
     scope_categories = {
         "BLACKLIST_PROHIBITED": frozenset(rules.blacklist_prohibited),
@@ -84,6 +90,7 @@ def _require_scope_result(
         or category not in scope_categories[tier]
         or not isinstance(explanation, str)
         or not explanation.strip()
+        or (matched_keyword is not None and not isinstance(matched_keyword, str))
     ):
         raise ValueError("Scope classifier returned an invalid result.")
     return cast(ScopeClassification, result)

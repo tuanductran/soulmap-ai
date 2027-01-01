@@ -71,6 +71,16 @@ The follow-up adds a contract test that statically resolves runtime source IDs (
 
 This test checks source/section wiring, not the semantic quality of every phrase, the LLM's interpretation, or locale parity. Those remain separate evaluation and content-review concerns. No runtime behavior, detector policy, Skills text, or package boundary is changed.
 
+## Typed runtime result-contract follow-up
+
+**Follow-up baseline:** main commit `a7dda307f2bc685282e4910ad1f3fe2e20ac080f`.
+
+The first typed-contract slice formalizes four stable leaf result shapes at their owning modules: crisis detection, dependency analysis, scope classification, and stage detection. The safety gate's dependency and scope boundary validators now return those precise contracts after their existing runtime checks. Scope validation also checks the nullable `matched_keyword` field, which was part of every classifier result but was not previously checked by the gate validator.
+
+This is intentionally not a wholesale conversion of routing dictionaries to dataclasses or a new shared contracts package. The framework selector composes heterogeneous detector context, safety metadata, optional template data, and debug events; its public result remains a separate audit target. CLI JSON payloads also remain untrusted runtime data: `TypedDict` is static documentation for a dictionary shape, not runtime validation. The stage-detector CLI's current cast-based input boundary and other CLI payload extraction paths need a dedicated compatibility review before changing their normalization behavior.
+
+The new result annotations do not migrate semantic phrases, guidance, stage names, weights, thresholds, or locale content out of Skills/Python ownership as defined by ADR 0007. They only describe the executable interfaces that already exist. No detector matching, score, tier, priority, routing, crisis escalation, or user-facing response behavior is intended to change.
+
 ## Package evidence after the audit snapshot
 
 After the audited snapshot, main advanced to `ad1d8c966c4d0d917f97974a1e284721c22c8e2f` and raised the direct runtime dependency floor to `markdown-it-py>=4.4.0`, locked at 4.4.0. This is relevant because `src/soulmap/runtime/io/markdown.py` instantiates the `commonmark` preset. The upstream [4.4.0 changelog](https://github.com/executablebooks/markdown-it-py/blob/master/CHANGELOG.md#440---2026-12-16) documents security fixes for exponential-time HTML-tag matching with non-ASCII whitespace, quadratic HTML-comment scanning, linkify rules, and smart-quote processing. The post-update CI, Python Compatibility, and CodeQL workflows on that main commit all passed. This audit proposes no additional package change.
