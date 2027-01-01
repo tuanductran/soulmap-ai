@@ -66,7 +66,8 @@ decision explicitly change this Claude-first scope.
 ### Python Runtime Hardening & Evidence
 
 **Status:** Staged, evidence-first maintenance. The runtime contract hardening and
-deterministic signal-evidence review are recorded as Phases 37-39 in
+deterministic signal-evidence review and English Tier 1 wording remediation are
+recorded as Phases 37-40 in
 [`docs/MILESTONES.md`](MILESTONES.md). The remaining sequence is limited to follow-up
 work justified by the evidence; this workstream does not authorize unrelated behavior or
 architecture changes by itself.
@@ -84,8 +85,10 @@ paths without a measured reason.
    guidance when another person may be at risk; do not mask or downgrade the signal
    without an explicit policy decision and paired regressions. The separate English
    `I don't want to live anymore` gap has a narrowly scoped remediation tracked in
-   PR #1155, with positive and location/living-arrangement near-miss coverage; merge remains gated on exact-head CI and review.
-   See the [deterministic signal-evidence review](research/deterministic-signal-evidence-review-2027-01.md).
+   PR #1155 and is merged with exact-head CI and post-merge validation complete.
+   The remaining C-01 policy work is tracked in [Issue #1156](https://github.com/tuanductran/soulmap-ai/issues/1156);
+   it must not mask or downgrade third-party risk. See the
+   [deterministic signal-evidence review](research/deterministic-signal-evidence-review-2027-01.md).
 
 2. **Runtime language boundary maintenance.** Keep the locale capability matrix aligned
    with checked-in behavior. Crisis phrase packs exist for five language codes, while scope
