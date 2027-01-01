@@ -1,0 +1,72 @@
+# Python–Skills synchronization audit (2027-01-01)
+
+**Repository:** `tuanductran/soulmap-ai`  
+**Audited main commit:** `672b0ac8144012ec9ac14e9cae365b4dcbe82703`  
+**Evidence:** post-merge CI run [#53136156343](https://github.com/tuanductran/soulmap-ai/actions/runs/53136156343), knowledge inventory artifact `18399832557`.
+
+## Purpose and limits
+
+This is a repository-wide structural and static ownership audit of the Python runtime and shipped Skills surface. It checks the current source registry, Python/Markdown overlap inventory, detector/Markdown overlap inventory, configuration usage, implementation references, package/resource inventory, and Python reachability report.
+
+It is **not** a human linguistic review of every sentence in all 80 Skills files, a claim of language parity, or proof of behavior in an external LLM host. Semantic content review and locale-specific translation quality remain separate work.
+
+## Repository inventory
+
+| Surface | Count |
+| --- | ---: |
+| Python files across the repository | 261 |
+| `src/soulmap/runtime/` Python files | 66 |
+| `src/soulmap/devtools/` Python files | 35 |
+| Python tests under `tests/` | 137 |
+| Shipped `skills/**/*.md` files | 80 |
+| Runtime source registry entries | 30 |
+| Unique Markdown source paths in the registry | 30 |
+
+All 30 registered source paths exist in the audited tree. The registry is intentionally a runtime-consumption map, not an inventory of every shipped Skill. The remaining Skills provide qualitative, specialist, voice, brand, writing, or localized knowledge to the LLM and are not expected to have Python runtime consumers.
+
+## Ownership contract verified
+
+- `skills/` owns semantic phrase groups, domain knowledge, qualitative response guidance, and derivative localized Markdown companions.
+- Python owns executable configuration: weights, thresholds, routing priorities, policy switches, compiled expressions, deterministic mappings, normalization, loading, selection, validation, and enforcement.
+- The crisis detector is a documented exception: its five human-authored language packs remain static Python constants. The independent selector and safety-gate checks continue to call the same detector under ADR 0001.
+- Localized Skills do not imply matching deterministic runtime coverage. English remains canonical under ADR 0009.
+- Tier 1 `risk_subject` is bounded context only and never changes crisis escalation under ADR 0010.
+
+## Static audit results
+
+The post-merge CI inventory reports:
+
+| Check | Result |
+| --- | ---: |
+| Python/Markdown overlaps | 11 |
+| Overlaps classified as `safety_protected_overlap` | 11 |
+| Other `knowledge_duplicate` overlaps | 0 |
+| Exact detector-code/Markdown overlaps | 0 |
+| Active per-language crisis-pack constants | 15 |
+| Orphaned per-language crisis-pack constants | 0 |
+| Markdown implementation-reference findings | 0 |
+| Runtime source-ownership audit | Passed |
+
+The 11 protected overlaps are English Tier 1/Tier 2 crisis-related phrases also present as explanatory detection examples in Skills. The crisis detector does not load those Markdown sections; it consumes the static Python language packs. The audit explicitly classifies these overlaps as protected rather than ordinary duplicate runtime knowledge. They must not be deleted or migrated as a cleanup exercise.
+
+The Python reachability report analyzed 112 production modules and marked 111 reachable. Its only review candidate was `src/soulmap/runtime/config/safety.py`. That file is an empty legacy stub, is not imported, and is documented as such in `docs/engineering/knowledge-architecture.md`. Reachability is review-only evidence, not deletion authorization; the stub is retained.
+
+The resource inventory reports 83 shipped-knowledge entries because it includes the 80 Skills Markdown files plus the three root package files `LICENSE`, `SKILL.md`, and `SOULMAP.md`. It separately inventories internal templates and maintainer-only resources; these remain outside the shipped Skills boundary.
+
+## Corrective action
+
+The CI command previously allowed up to 519 unprotected `knowledge_duplicate` overlaps. The current audited inventory has zero such overlaps; the 11 crisis-related entries are separately classified as protected and are not counted against that limit.
+
+The CI budget is therefore tightened to **zero unprotected knowledge duplicates**. Regression tests verify that an ordinary duplicate fails this budget while a classified safety-protected overlap remains permitted. This changes only the audit threshold and its tests; it does not alter runtime behavior, phrase packs, routing, thresholds, or Skills content.
+
+## Next audit sequence
+
+1. **Typed runtime/CLI contracts:** inspect weakly typed dictionary boundaries in selector, safety gate, detector results, and CLI payloads. Introduce only focused compatible types/validation where a concrete drift risk exists.
+2. **Detector-to-Skills crosswalk:** review each registered detector source and its consumed sections against the detector output and its eval/contract tests. Do not move phrase content or qualitative guidance merely to make file counts symmetrical.
+3. **Safety and locale evidence:** keep the Python crisis-pack exception, attribution limits, locale matrix, and safety enforcement matrix synchronized with current tests and ADRs.
+4. **Devtools and packaging boundary:** verify that maintainers' Python tooling, tests, templates, and local-only resources remain excluded from both shipped Skill artifacts.
+5. **Package maintenance:** continue using the locked toolchain, Deptry, pip-audit, Ruff, Pyright, and CI compatibility matrix. No dependency update is proposed by this audit.
+
+## Validation evidence
+
+On the audited main commit, CI, Python Compatibility, and CodeQL completed successfully. The CI matrix passed lint on Ubuntu 24.04, Ubuntu latest, macOS, and Windows; the build and knowledge-audit jobs passed. The Ubuntu-latest job reported `PASS knowledge ownership boundaries` and `No known vulnerabilities found` from `pip-audit`. No local test execution is claimed by this report.

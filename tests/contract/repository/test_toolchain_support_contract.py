@@ -101,7 +101,7 @@ def test_ci_and_release_use_the_same_pytest_diagnostics_helper() -> None:
     assert "name: Knowledge consistency inventory" not in ci_text
     assert "name: Knowledge migration guard" not in ci_text
     assert (
-        "uv run soulmap audit-knowledge --max-knowledge-duplicates 519 > knowledge-inventory.txt"
+        "uv run soulmap audit-knowledge --max-knowledge-duplicates 0 > knowledge-inventory.txt"
         in ci_text
     )
     assert ci_text.count("uv run soulmap audit-knowledge ") == 1
