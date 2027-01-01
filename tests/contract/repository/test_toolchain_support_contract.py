@@ -165,9 +165,7 @@ def test_markdown_parser_is_a_security_pinned_runtime_dependency() -> None:
     markdown_package = next(
         package for package in lock["package"] if package["name"] == "markdown-it-py"
     )
-    locked_version = tuple(
-        int(part) for part in markdown_package["version"].split(".")
-    )
+    locked_version = tuple(int(part) for part in markdown_package["version"].split("."))
     assert locked_version >= (4, 4, 0)
 
     root_package = next(
