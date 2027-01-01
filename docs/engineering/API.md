@@ -104,7 +104,7 @@ Notes:
 - `secondary_layer` is optional and is only an annotation.
 - `safety_status`, `safety_reason`, and `safety_flags` expose the result of the
   independent safety gate after framework selection. The selector accepts only
-  `PASS`, `OVERRIDE`, or `BLOCK`, requires a non-empty reason, string flags, and
+  `PASS`, `OVERRIDE`, or `BLOCK`, requires a non-empty reason, a list of string flags, and
   a selection containing a non-empty `primary_framework` and `mode`. A malformed
   gate result produces a JSON error instead of returning the ungated selection.
 - `instruction` points to which knowledge file to use and the constraints to follow.
