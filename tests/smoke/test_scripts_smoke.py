@@ -332,9 +332,7 @@ def test_routing_cli_rejects_malformed_contract_fields(
 
 
 def test_stage_detector_accepts_top_level_message_array_payload() -> None:
-    payload = [
-        {"role": "user", "content": "I'm trying to understand myself."}
-    ]
+    payload = [{"role": "user", "content": "I'm trying to understand myself."}]
     result = run_process(
         [sys.executable, "-m", "soulmap.runtime.routing.stage_detector"],
         json.dumps(payload),
