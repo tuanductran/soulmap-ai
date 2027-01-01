@@ -294,6 +294,29 @@ def test_every_routing_path_calls_safety_gate(
                 "primary_framework": "MIRROR",
                 "mode": "MIRROR",
                 "context": {},
+                "instruction": 1,
+                "blocked": [],
+            },
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {
+                "primary_framework": "MIRROR",
+                "mode": "MIRROR",
+                "context": {},
+                "instruction": "",
+            },
+        },
+        {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {
+                "primary_framework": "MIRROR",
+                "mode": "MIRROR",
+                "context": {},
                 "instruction": "",
                 "blocked": [1],
             },
@@ -331,6 +354,8 @@ def test_every_routing_path_calls_safety_gate(
         "missing-context",
         "invalid-context-type",
         "missing-instruction",
+        "invalid-instruction-type",
+        "missing-blocked",
         "non-string-blocked-entry",
         "invalid-secondary-layer",
         "non-string-flag",
@@ -349,6 +374,33 @@ def test_selector_fails_closed_on_malformed_safety_gate_result(
 
     with pytest.raises(ValueError, match="Safety gate returned an invalid result"):
         framework_selector.select_framework("A neutral message", [])
+
+
+def test_selector_accepts_omitted_optional_secondary_layer(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _install_defaults(monkeypatch)
+    monkeypatch.setattr(
+        framework_selector,
+        "apply_safety_gate",
+        lambda *_args, **_kwargs: {
+            "status": "PASS",
+            "reason": "no_override",
+            "flags": [],
+            "selection": {
+                "primary_framework": "MIRROR",
+                "mode": "MIRROR",
+                "context": {},
+                "instruction": "",
+                "blocked": [],
+            },
+        },
+    )
+
+    result = framework_selector.select_framework("A neutral message", [])
+
+    assert result["safety_status"] == "PASS"
+    assert result["primary_framework"] == "MIRROR"
 
 
 def test_safety_gate_overrides_tier1_crisis_when_selector_misses_it(
