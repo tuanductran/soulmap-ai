@@ -31,3 +31,19 @@ def test_api_docs_list_exactly_the_registered_response_safety_categories() -> No
 
     assert len(documented_categories) == len(set(documented_categories))
     assert set(documented_categories) == set(registered_categories)
+
+
+def test_api_docs_describe_tier1_risk_subject_context() -> None:
+    api_text = API_DOC.read_text(encoding="utf-8")
+    selector_section = api_text.split("## Framework selector", 1)[1].split("\n## ", 1)[
+        0
+    ]
+
+    assert "already-detected Tier 1 crisis" in selector_section
+    assert "`risk_subject`" in selector_section
+    for value in ("user", "third_party", "both", "unknown"):
+        assert f"`{value}`" in selector_section
+    assert "never weakens Tier 1 escalation" in selector_section
+    assert "Do not assume this field is present for Tier 2 or non-crisis" in (
+        selector_section
+    )

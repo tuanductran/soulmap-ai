@@ -6,7 +6,7 @@
 > **Status:** Actively maintained
 > **Latest published release:** v0.16.0, published 2026-12-03.
 > **Repository baseline reviewed:** `main` as of 2027-01-01.
-> **Baseline commit:** `0d52b98523104580e1edbab361245d1056a85c61`.
+> **Baseline commit:** `1e7df4edda12a05717604bd100f5b91773b99b2f`.
 
 This document is the **living roadmap** for SoulMap AI. It describes work that is still
 planned, conditional, or intentionally deferred. Completed phases and historical outcomes
@@ -65,9 +65,9 @@ decision explicitly change this Claude-first scope.
 
 ### Python Runtime Hardening & Evidence
 
-**Status:** Staged, evidence-first maintenance. The runtime contract hardening and
-deterministic signal-evidence review and English Tier 1 wording remediation are
-recorded as Phases 37-40 in
+**Status:** Staged, evidence-first maintenance. The runtime contract hardening,
+deterministic signal-evidence review, English Tier 1 wording remediation, and
+attribution-aware Tier 1 response context are recorded as Phases 37-41 in
 [`docs/MILESTONES.md`](MILESTONES.md). The remaining sequence is limited to follow-up
 work justified by the evidence; this workstream does not authorize unrelated behavior or
 architecture changes by itself.
@@ -80,15 +80,17 @@ paths without a measured reason.
 
 **Priority sequence:**
 
-1. **Resolve the remaining third-party attribution policy question.** The quoted
-   third-party Tier 1 phrase currently routes to CRISIS. Preserve appropriate safety
-   guidance when another person may be at risk; do not mask or downgrade the signal
-   without an explicit policy decision and paired regressions. The separate English
-   `I don't want to live anymore` gap has a narrowly scoped remediation tracked in
-   PR #1155 and is merged with exact-head CI and post-merge validation complete.
-   The remaining C-01 policy work is tracked in [Issue #1156](https://github.com/tuanductran/soulmap-ai/issues/1156);
-   it must not mask or downgrade third-party risk. See the
-   [deterministic signal-evidence review](research/deterministic-signal-evidence-review-2027-01.md).
+1. **Maintain evidence-backed Tier 1 crisis coverage.** The C-01 attribution
+   ambiguity was addressed by PRs #1162-#1163 under ADR 0010, preserving Tier 1
+   escalation while adding the bounded `user` / `third_party` / `both` / `unknown`
+   context. The English `I don't want to live anymore` wording gap was addressed
+   by PR #1155, and the separate `they want to kill themselves` phrase gap by
+   PR #1164. Issue #1156 is closed. Preserve the independent safety-gate re-check
+   and positive/near-miss regressions. These narrow changes do not imply broad
+   paraphrase coverage or language parity. ADR 0003 remains Proposed; fuzzy
+   matching is not authorized. See the
+   [attribution ADR](engineering/adr/0010-attribution-aware-crisis-response-context.md)
+   and [deterministic signal-evidence review](research/deterministic-signal-evidence-review-2027-01.md).
 
 2. **Runtime language boundary maintenance.** Keep the locale capability matrix aligned
    with checked-in behavior. Crisis phrase packs exist for five language codes, while scope

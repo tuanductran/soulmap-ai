@@ -16,9 +16,15 @@ Upstream: [Mistune][2].
 
 The repository README describes a fast Python Markdown parser with renderers and plugins. The observed repository page showed 3.1k stars, 843 commits, release v3.3.4 dated Jul 22, 2026, and BSD-3-Clause licensing. Mistune is a credible alternative for rendering or custom AST/plugin work, but markdown-it-py is the closer fit for CommonMark/GFM-compatible token-level linting and link/anchor analysis.
 
-## Initial gap assessment
+## Current implementation and dependency ownership
 
-SoulMap currently has no runtime dependency and uses a deliberately small regex/subset parser in `src/soulmap/devtools/support/markdown.py`. The likely high-value gap is parser-backed structural analysis for Markdown contracts, not adding a renderer to the runtime package. Any adoption should remain a dev dependency, preserve the existing CLI contract, and keep SoulMap-specific checks outside the third-party parser.
+`markdown-it-py` is now a direct project dependency, locked at 4.4.0 in `uv.lock`. The runtime imports `MarkdownIt` from `src/soulmap/runtime/io/markdown.py` and uses the CommonMark token stream for code-block boundaries and Markdown link/image references. It is a parser, not SoulMap's HTML response renderer. Repository-specific policy (unsafe schemes, root boundaries, anchors, accessibility, and canonical wording) remains in SoulMap code.
+
+Because the import is under `src/soulmap/runtime/`, the package belongs in `[project].dependencies`, not only in the development dependency group. The lockfile currently resolves 4.4.0; the declared minimum version is reviewed separately against upstream security fixes and the tested Python baseline.
+
+## Historical initial gap assessment
+
+The initial 2026-08 research described the pre-adoption state: no parser dependency and a deliberately small regex/subset parser in the maintainer tooling. That assessment is historical and must not be used to describe the current implementation.
 
 ## mdformat
 
