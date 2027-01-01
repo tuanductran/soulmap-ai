@@ -1371,7 +1371,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "markdown-it-py", specifier = ">=4.2.0" }]
+requires-dist = [{ name = "markdown-it-py", specifier = ">=4.4.0" }]
 
 [package.metadata.requires-dev]
 dev = [
