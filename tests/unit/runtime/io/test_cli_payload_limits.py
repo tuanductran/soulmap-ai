@@ -12,10 +12,10 @@ from soulmap.runtime.io.cli_payload import (
     read_stdin_json_value,
     require_dict_field,
     require_list_field,
-    require_message_list,
     require_message_history_fields,
     require_message_history_memory_fields,
     require_message_history_memory_selection_fields,
+    require_message_list,
     require_non_empty_str_field,
     require_str_field,
 )
