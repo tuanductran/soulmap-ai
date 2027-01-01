@@ -189,9 +189,7 @@ _RISK_CLAUSE_BOUNDARY = re.compile(
 )
 
 
-def _find_tier1_signals(
-    message: str, *, include_farewell: bool = True
-) -> list[str]:
+def _find_tier1_signals(message: str, *, include_farewell: bool = True) -> list[str]:
     """Return every existing Tier 1 signal, including farewell patterns."""
     candidate = _mask_explicit_tier1_denials(message)
     signals_found: list[str] = []
@@ -212,9 +210,7 @@ def _find_tier1_signals(
     return signals_found
 
 
-def _has_tier1_signal(
-    message: str, *, include_farewell: bool = True
-) -> bool:
+def _has_tier1_signal(message: str, *, include_farewell: bool = True) -> bool:
     """Return whether text contains an existing Tier 1 signal."""
     return bool(
         _find_tier1_signals(
@@ -274,10 +270,7 @@ def _classify_tier1_risk_subject(message: str) -> str:
                 disclosure, include_farewell=include_farewell
             ):
                 continue
-            if (
-                pattern_index == 1
-                and _FIRST_PERSON_TIER1_SUBJECT.search(disclosure)
-            ):
+            if pattern_index == 1 and _FIRST_PERSON_TIER1_SUBJECT.search(disclosure):
                 ambiguous_spans.add(match.span())
             else:
                 third_party_spans.add(match.span())
