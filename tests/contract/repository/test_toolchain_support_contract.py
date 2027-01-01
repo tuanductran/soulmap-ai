@@ -151,7 +151,6 @@ def test_direct_dev_packages_are_locked() -> None:
         )
 
 
-
 def test_markdown_parser_is_a_security_pinned_runtime_dependency() -> None:
     project = tomllib.loads(PYPROJECT.read_text(encoding="utf-8"))
     lock = tomllib.loads(LOCKFILE.read_text(encoding="utf-8"))
@@ -166,7 +165,9 @@ def test_markdown_parser_is_a_security_pinned_runtime_dependency() -> None:
     markdown_package = next(
         package for package in lock["package"] if package["name"] == "markdown-it-py"
     )
-    locked_version = tuple(int(part) for part in markdown_package["version"].split("."))
+    locked_version = tuple(
+        int(part) for part in markdown_package["version"].split(".")
+    )
     assert locked_version >= (4, 4, 0)
 
     root_package = next(
@@ -183,6 +184,7 @@ def test_markdown_parser_is_a_security_pinned_runtime_dependency() -> None:
         encoding="utf-8"
     )
     assert "from markdown_it import MarkdownIt" in runtime_source
+
 
 def _workflow_action_versions(
     workflow_text: str, action_prefix: str
