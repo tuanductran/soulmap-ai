@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 
-from soulmap.devtools.packaging import build_skill
+from soulmap.devtools.packaging.members import source_members
 from soulmap.devtools.support.markdown import (
     is_external_markdown_target,
     iter_markdown_references,
@@ -77,14 +77,7 @@ def test_other_platforms_are_link_only_in_the_upload_guide() -> None:
 def test_integration_readme_upload_references_ship_in_standard_archive() -> None:
     """Any package file linked from deployment guidance must be in the zip build."""
     guide = REPO_ROOT / "docs" / "integrations" / "README.md"
-    shipped = {
-        path.relative_to(REPO_ROOT).as_posix()
-        for path in build_skill._iter_inputs(REPO_ROOT)
-        if not build_skill._is_ignored(
-            path.relative_to(REPO_ROOT).as_posix(),
-            build_skill._load_distignore(REPO_ROOT),
-        )
-    }
+    shipped = source_members(REPO_ROOT, include_plugin=False)
     package_references: set[str] = set()
 
     for reference in iter_markdown_references(
