@@ -79,12 +79,14 @@ paths without a measured reason.
 
 **Priority sequence:**
 
-1. **Confirm the two high-consequence crisis candidates.** Add executable baseline
-   verification for the quoted third-party Tier 1 case and the English
-   `I don't want to live anymore` wording documented in
+1. **Evaluate separate remediation proposals from characterized evidence.** The quoted
+   third-party Tier 1 phrase currently routes to CRISIS, while the English
+   `I don't want to live anymore` wording currently passes without a crisis override;
+   see the characterization evidence in
    [the deterministic signal-evidence review](research/deterministic-signal-evidence-review-2027-01.md).
-   Keep attribution-policy and phrase-coverage changes separate, with paired positive and
-   negative regressions. No runtime change is implied until the results are confirmed.
+   Decide third-party subject attribution without suppressing appropriate safety guidance.
+   Assess a narrowly scoped English phrase addition with paired positive and negative
+   regressions. Keep the two decisions separate; no behavior change is implied here.
 
 2. **Runtime language boundary maintenance.** Keep the locale capability matrix aligned
    with checked-in behavior. Crisis phrase packs exist for five language codes, while scope
