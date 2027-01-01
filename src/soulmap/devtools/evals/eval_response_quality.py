@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from collections.abc import Mapping
 from pathlib import Path
 from typing import cast
 
@@ -184,7 +185,7 @@ def _matches_any(response: str, patterns: tuple[str, ...]) -> bool:
 
 def grade_response_quality(
     response: str,
-    selection: dict[str, object],
+    selection: Mapping[str, object],
     *,
     expected_framework: str,
     epistemic_required: bool = False,
