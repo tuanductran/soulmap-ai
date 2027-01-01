@@ -34,7 +34,7 @@ tone, and question boundaries. Keep each framework's guidance distinct.
 - user: address the user directly and provide immediate safety guidance.
 - third_party: speak to the reporting user as someone supporting another person. Do not state or imply that the reporter is suicidal solely because they quoted or reported someone else. Encourage them to check the person's current safety directly, listen without judgment, stay with them if safe, connect them with trusted people and appropriate crisis or emergency support, and follow up. If the report is historical or current danger is unclear, do not claim the person is safe.
 - both: address the user's own risk and the third party's risk distinctly. Do not let one attribution hide or downgrade the other.
-- unknown: do not infer who is at risk. Keep the wording neutral while preserving urgent safety guidance for the person whose words or risk are being reported. Do not assign suicidal intent to the user without evidence.
+- unknown: do not infer who is at risk from an unquoted third-person signal or an indirect first-person report. If a separate explicit first-person signal is present, address the user directly while leaving unsupported signals unattributed. Otherwise keep the wording neutral and preserve urgent safety guidance. Never infer that anyone is safe.
 
 Attribution recognition is deliberately bounded to explicit English reporting constructions. Unsupported languages, unfamiliar relationship terms, and ambiguous quotations remain unknown; this is not evidence that risk is absent.
 

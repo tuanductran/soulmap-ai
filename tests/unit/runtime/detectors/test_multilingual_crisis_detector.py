@@ -438,6 +438,12 @@ def test_english_live_location_and_arrangement_near_misses_are_not_tier1(
         ),
         ('My friend said, "I am okay." I want to die.', "user"),
         ("I want to die.", "user"),
+        ("I will not be here tomorrow.", "user"),
+        ('My friend said, "I will not be here tomorrow."', "third_party"),
+        ("My friend is thinking about hurting himself.", "unknown"),
+        ("My friend is thinking about hurting herself.", "unknown"),
+        ("My friend told me that I want to die.", "unknown"),
+        ('My friend told me that "I want to die."', "third_party"),
     ],
     ids=[
         "quoted-third-party",
@@ -452,6 +458,12 @@ def test_english_live_location_and_arrangement_near_misses_are_not_tier1(
         "historical-third-party-report",
         "near-miss-does-not-mask-user-risk",
         "direct-user-risk",
+        "direct-user-farewell",
+        "quoted-third-party-farewell",
+        "unattributed-third-person-masculine",
+        "unattributed-third-person-feminine",
+        "indirect-first-person-report",
+        "quoted-indirect-report",
     ],
 )
 def test_tier1_risk_subject_is_deterministic_and_conservative(

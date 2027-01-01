@@ -547,9 +547,20 @@ def test_framework_selector_prioritizes_english_not_wanting_to_live_anymore() ->
             "both",
         ),
         ('"I want to kill myself."', "unknown"),
+        ('My friend said, "I will not be here tomorrow."', "third_party"),
+        ("My friend is thinking about hurting himself.", "unknown"),
+        ("My friend told me that I want to die.", "unknown"),
         ("My friend said, 'I don't want to live anymore.'", "third_party"),
     ],
-    ids=["third-party", "mixed", "unattributed-quote", "single-quoted-third-party"],
+    ids=[
+        "third-party",
+        "mixed",
+        "unattributed-quote",
+        "single-quoted-third-party",
+        "quoted-farewell-third-party",
+        "unattributed-third-person",
+        "indirect-first-person",
+    ],
 )
 def test_framework_selector_routes_tier1_with_risk_subject_context(
     message: str, expected_subject: str
