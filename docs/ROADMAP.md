@@ -65,8 +65,11 @@ decision explicitly change this Claude-first scope.
 
 ### Python Runtime Hardening & Evidence
 
-**Status:** Staged, evidence-first maintenance. This workstream is not evidence of a
-known runtime defect and does not authorize a behavior or architecture change by itself.
+**Status:** Staged, evidence-first maintenance. The initial runtime contract and
+fail-closed audit is complete and recorded as Phase 37 in
+[`docs/MILESTONES.md`](MILESTONES.md). The remaining sequence continues with deterministic
+signal evidence; this workstream does not authorize unrelated behavior or architecture
+changes by itself.
 
 The current runtime already has separated detector, routing, guard, knowledge-loading, and
 synthesis surfaces; contract and mutation tests; deterministic safety evals; and CI checks
@@ -76,23 +79,16 @@ paths without a measured reason.
 
 **Priority sequence:**
 
-1. **Runtime contract and fail-closed audit - next.** Reconcile the public selector and
-   safety-gate CLI contracts in `docs/engineering/API.md` with the implementation and
-   contract tests. Reconfirm crisis precedence, the independent selector/gate checks,
-   mandatory passage through the safety gate, exactly one primary framework, and rejection
-   of malformed detector or gate results. Preserve existing tests; add coverage only where
-   the audit identifies an uncovered or ambiguous contract. Do not consolidate the two
-   crisis checks (ADR 0001).
-
-2. **Deterministic signal-evidence review.** Review the existing safety and routing datasets
-   for meaningful positive, hard near-miss, punctuation/spacing, and language-specific
-   cases. Record false-positive and false-negative examples by signal family before changing
-   detector rules. Re-evaluate the proposed bounded edit-distance crisis backstop in
+1. **Deterministic signal-evidence review - next.** Review the existing safety and routing
+   datasets for meaningful positive, hard near-miss, punctuation/spacing, and
+   language-specific cases. Record false-positive and false-negative examples by signal
+   family before changing detector rules. Re-evaluate the proposed bounded edit-distance
+   crisis backstop in
    [ADR 0003](engineering/adr/0003-bounded-edit-distance-crisis-backstop-proposal.md)
    against that evidence. ADR 0003 remains Proposed; no fuzzy matching implementation is
    authorized until a separate decision accepts it.
 
-3. **Runtime language boundary maintenance.** Keep the locale capability matrix aligned
+2. **Runtime language boundary maintenance.** Keep the locale capability matrix aligned
    with checked-in behavior. Crisis phrase packs exist for five language codes, while scope
    classification has English coverage and only a partial Vietnamese prohibited-request
    subset; other deterministic surfaces remain incomplete or English-oriented. Do not treat
@@ -100,20 +96,20 @@ paths without a measured reason.
    Unicode proposal was rejected; any future expansion requires a concrete product
    requirement and a new, narrowly scoped decision.
 
-4. **Typed interface and CLI stability - after the audit.** Where the contract review finds
+3. **Typed interface and CLI stability - after the evidence review.** Where the review finds
    untyped or weakly validated dictionary boundaries that can drift, introduce the smallest
    compatible typing or validation improvement (for example, a focused `TypedDict` or
    equivalent contract), with tests for required keys, value types, error output, and
    backward-compatible JSON. Do not perform a repository-wide model rewrite or change the
    public payload merely for stylistic consistency.
 
-5. **Measured performance only.** Use the existing Knowledge Cache Benchmark and a
+4. **Measured performance only.** Use the existing Knowledge Cache Benchmark and a
    reproducible cold/warm workload to identify an actual parsing, loading, or selector
    bottleneck. Optimize only when the benchmark shows a material regression or a repeatable
    cost. Any optimization must preserve independent safety re-checks and deterministic
    behavior.
 
-6. **External host integration remains a separate acceptance boundary.** This repository
+5. **External host integration remains a separate acceptance boundary.** This repository
    does not include the production LLM host or delivery adapter. A real host must invoke
    all three response validators and block delivery when a rewrite is required. Local
    reference-response evals do not prove live-host enforcement; record live integration
