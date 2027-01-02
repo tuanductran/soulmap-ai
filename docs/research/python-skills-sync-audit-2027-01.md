@@ -187,3 +187,44 @@ Codex identified two edge cases during review: reporting a truncated prefix as t
 The current-main comparison does not show Python/Skills semantic drift requiring a broad runtime refactor. Python continues to own executable policy and deterministic enforcement; Markdown continues to own semantic knowledge and qualitative response guidance. The Phase 3/4 companions remain derivative and do not claim runtime language parity. The stdin work is isolated input-boundary hardening and does not alter detector behavior, framework routing, crisis precedence, or safety policy.
 
 This verification is structural and source-backed. It does not claim a human linguistic review of every localized sentence, comprehensive detector phrase coverage, or verification of the external LLM host.
+
+## Current-main delta verification (2027-01-02, after PR #1185)
+
+**Verified main commit:** `2525b77b89304f824bb8f1ee75b1793007342955`.  
+**Previous report baseline:** `bb879789e0eb9a0fd98f334942ed5a2b731f3a46` (PR #1183).
+
+PR #1185 closes the remaining unbounded stdin reads in the runtime CLI entrypoints. The shared bounded reader introduced in PR #1183 is now used by all four remaining runtime CLIs:
+
+- `src/soulmap/runtime/detectors/dependency_detector.py`
+- `src/soulmap/runtime/guards/resource_sanitizer.py`
+- `src/soulmap/runtime/guards/response_contract.py`
+- `src/soulmap/runtime/guards/response_safety_contract.py`
+
+The PR also updates `src/soulmap/runtime/io/cli_payload.py` to expose bounded text input while preserving empty-input behavior, and adds or adjusts regression coverage in:
+
+- `tests/unit/runtime/io/test_cli_payload_limits.py`
+- `tests/contract/safety/test_response_safety_cli.py`
+- `tests/contract/safety/test_response_validators.py`
+
+The dependency detector preserves its empty-input `NO_DATA` contract and error JSON/exit-code behavior. The other three CLIs now use the shared bounded JSON reader. The configured input limit is checked against the original UTF-8 input before optional whitespace stripping. This is input-boundary hardening only: it does not change detector signals, response categories, routing, crisis precedence, safety policy, or generated wording.
+
+PR #1185 changed eight existing files and did not add or remove Python modules, Skills Markdown, or package members. Accordingly, the previous structural inventory remains applicable; this delta update does not claim a fresh repository-wide recount or a new linguistic review of Skills.
+
+### Validation evidence for PR #1185
+
+The exact PR head `7791f1d7face544187508aece1ad0594c2f3cc34` passed its required CI matrix before squash merge. The post-merge workflows were then verified on the exact main commit `2525b77b89304f824bb8f1ee75b1793007342955`:
+
+| Workflow | Run | Result |
+| --- | ---: | --- |
+| CI (knowledge audit, cross-platform lint, tests/evals, build) | [53293018840](https://github.com/tuanductran/soulmap-ai/actions/runs/53293018840) | Passed |
+| Python Compatibility (3.11-3.14) | [53293018784](https://github.com/tuanductran/soulmap-ai/actions/runs/53293018784) | Passed |
+| Knowledge Cache Benchmark | [53293018780](https://github.com/tuanductran/soulmap-ai/actions/runs/53293018780) | Passed |
+| CodeQL Python | [53293018774](https://github.com/tuanductran/soulmap-ai/actions/runs/53293018774) | Passed |
+
+CodeRabbit skipped review under its OSS eligibility configuration. The Codex review attempt could not complete because the usage limit was reached. The exact final diff was manually reviewed, no unresolved review threads remained, and the required exact-head CI checks passed before merge. No local test execution is claimed.
+
+The implementation follows the Python 3.11 `TextIOBase.read(size)` contract: a non-negative size bounds returned characters, while a negative or omitted size reads until EOF ([Python 3.11 I/O documentation](https://docs.python.org/3.11/library/io.html)). The implementation therefore bounds each read and separately validates the complete bounded input's UTF-8 byte length.
+
+### Updated disposition
+
+As of `2525b77b89304f824bb8f1ee75b1793007342955`, all four runtime CLI entrypoints identified in the prior review use the shared bounded stdin boundary. The Python/Skills ownership conclusion remains unchanged: Python owns executable policy and deterministic enforcement; Markdown owns semantic knowledge and qualitative response guidance. No evidence from this PR justifies a broad Python-to-Markdown migration, detector phrase expansion, locale-runtime expansion, or unrelated runtime refactor. Reopen those audits only when a concrete source change or reproducible behavior/evaluation gap provides new evidence.
