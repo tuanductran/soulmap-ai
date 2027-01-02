@@ -3,7 +3,7 @@
 **Evidence snapshot:** 2027-01-02  
 **Last reviewed:** 2027-01-02  
 **Runtime baseline:** `main` at `1e7df4edda12a05717604bd100f5b91773b99b2f`. This revision includes the attribution-aware Tier 1 context and the narrow English `they want to kill themselves` phrase variant.  
-**Localized knowledge inventory:** Phase 1-4 companion content snapshot at `737aa8e6c78646a94ee1f8c1e27f483fd5f492a0` (proposed Phase 4 PR branch). This snapshot includes cross-cutting language companions, six primary-framework summaries, the Relationship Reflection supporting guide in four languages, and the six explicitly authored Vietnamese prohibited-request categories. The runtime baseline below remains a separate, unchanged evidence snapshot.  
+**Localized knowledge inventory:** `main` at `3a6e013fcc09f9bb40c1cde2e3333b170e47b113`. This revision includes cross-cutting language companions, six primary-framework summaries, the Relationship Reflection supporting guide in four languages, and the six explicitly authored Vietnamese prohibited-request categories. The runtime baseline below remains a separate, unchanged evidence snapshot.  
 **Purpose:** Describe the repository's English-canonical authoring policy, localized semantic knowledge, and the actual language-dependent behavior of deterministic runtime surfaces. This matrix is not an end-to-end language-support guarantee.
 
 ## Product language policy
