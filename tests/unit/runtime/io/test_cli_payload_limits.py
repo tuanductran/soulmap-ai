@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import io
 import sys
+from collections.abc import Callable
 
 import pytest
 
@@ -297,7 +298,7 @@ def test_require_message_list_rejects_non_list_payload() -> None:
 )
 def test_runtime_cli_entrypoints_bound_stdin_reads(
     monkeypatch: pytest.MonkeyPatch,
-    cli_main: object,
+    cli_main: Callable[[], int],
     handles_input_error: bool,
 ) -> None:
     """Every runtime JSON CLI must share the bounded stdin reader."""
@@ -307,11 +308,11 @@ def test_runtime_cli_entrypoints_bound_stdin_reads(
 
     if handles_input_error:
         with pytest.raises(SystemExit) as error:
-            cli_main()  # type: ignore[operator]
+            cli_main()
         assert error.value.code == 1
     else:
         with pytest.raises(ValueError, match="Input exceeds the configured size limit"):
-            cli_main()  # type: ignore[operator]
+            cli_main()
 
     assert stream.read_sizes
     assert all(0 < size <= 11 for size in stream.read_sizes)
