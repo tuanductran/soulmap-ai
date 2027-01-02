@@ -85,12 +85,61 @@ The new result annotations do not migrate semantic phrases, guidance, stage name
 
 After the audited snapshot, main advanced to `ad1d8c966c4d0d917f97974a1e284721c22c8e2f` and raised the direct runtime dependency floor to `markdown-it-py>=4.4.0`, locked at 4.4.0. This is relevant because `src/soulmap/runtime/io/markdown.py` instantiates the `commonmark` preset. The upstream [4.4.0 changelog](https://github.com/executablebooks/markdown-it-py/blob/master/CHANGELOG.md#440---2026-12-16) documents security fixes for exponential-time HTML-tag matching with non-ASCII whitespace, quadratic HTML-comment scanning, linkify rules, and smart-quote processing. The post-update CI, Python Compatibility, and CodeQL workflows on that main commit all passed. This audit proposes no additional package change.
 
-## Next audit sequence
+## Post-audit runtime/Skills delta verification
 
-1. **Typed runtime/CLI contracts:** inspect weakly typed dictionary boundaries in selector, safety gate, detector results, and CLI payloads. Introduce only focused compatible types/validation where a concrete drift risk exists.
-2. **Safety and locale evidence:** keep the Python crisis-pack exception, attribution limits, locale matrix, and safety enforcement matrix synchronized with current tests and ADRs.
-3. **Devtools and packaging boundary:** verify that maintainers' Python tooling, tests, templates, and local-only resources remain excluded from both shipped Skill artifacts.
-4. **Package maintenance:** continue using the locked toolchain, Deptry, pip-audit, Ruff, Pyright, and CI compatibility matrix. No dependency update is proposed by this audit.
+**Verified main commit:** `52ebdd6b297487bbf94742d4fa47d261f004fdf2` (2027-01-02).  
+**Comparison baseline:** the original audit commit `672b0ac8144012ec9ac14e9cae365b4dcbe82703`.
+
+The repository tree comparison confirms the following current inventory:
+
+| Surface | Original audit | Current main |
+| --- | ---: | ---: |
+| Python files across the repository | 261 | 264 |
+| `src/soulmap/runtime/` Python files | 66 | 66 |
+| `src/soulmap/devtools/` Python files | 35 | 35 |
+| Python tests under `tests/` | 137 | 140 |
+| Shipped `skills/**/*.md` files | 80 | 80 |
+| Runtime source registry entries | 30 | 30 |
+| Unique Markdown source paths in the registry | 30 | 30 |
+
+The three additional Python files are contract tests for detector result types, framework-selection results, and canonical crisis Skill references. The runtime source registry still has 30 unique identifiers mapped to 30 unique Skill paths.
+
+A content-hash comparison of the full `skills/` tree found **no added, deleted, or modified Skill Markdown files** between the original audit commit and this verification commit. The runtime tree retained all 66 files, with no runtime file additions or deletions; nine existing modules changed:
+
+- `detectors/crisis_detector.py`
+- `detectors/dependency_detector.py`
+- `detectors/pattern_detector.py`
+- `guards/response_contract.py`
+- `guards/response_safety_gate.py`
+- `io/cli_payload.py`
+- `routing/framework_selector.py`
+- `routing/scope_classifier.py`
+- `routing/stage_detector.py`
+
+The **runtime/Skills-specific** changes in PRs #1170-#1175 are bounded to typed result contracts, validation of malformed safety-gate/CLI payloads, read-only `Mapping` interfaces, and correction of Tier 1 runtime instructions to reference the canonical Crisis guidance in `skills/meta/framework-template-map.md` and `skills/meta/redirect-templates.md`. The stage detector's returned signal list is now explicitly selected for the chosen stage. These runtime/Skills changes do not add or remove detector phrases, change scoring weights or thresholds, alter framework priorities, change crisis matching or `risk_subject` classification, or change locale selection. The CLI now rejects malformed payload shapes rather than silently accepting some invalid inputs; supported top-level message arrays and the dependency detector's empty-input `NO_DATA` contract remain covered by smoke tests.
+
+**Separate devtools evaluation behavior:** PR #1173 also changed evaluation failure semantics. A category/group filter that selects no groups now fails closed, and an empty response-evaluation dataset returns a failed result (exit code 1), rather than being treated as a successful empty run. This is a maintainer evaluation-contract change, not a runtime detector or Skills-content change.
+
+PR #1177 changes packaging membership and artifact-boundary validation only. It does not modify runtime source mapping or Skill content.
+
+The current-main CI knowledge-audit job completed successfully, including the zero-unprotected-duplicate audit and resource inventory. The Ubuntu-latest knowledge-ownership audit step also passed. Python Compatibility passed on Python 3.11-3.14, and CodeQL passed on this merge commit. The full post-merge CI workflow subsequently completed successfully on this exact main commit, including the Ubuntu-latest safety, advanced-response, grouped-routing, and Markdown-contract eval steps, cross-platform lint, build, and knowledge audit.
+
+### Locale and safety matrix disposition
+
+The locale capability matrix's semantic baseline remains valid for the surfaces checked here. The changes since its recorded runtime baseline are typed-contract and CLI-boundary hardening plus a correction to Tier 1 instruction references; they do not change crisis language-pack membership, scope-language selection, locale normalization, or the language coverage of dependency/framework/stage detectors. The localized companion files are unchanged. Therefore this audit does **not** claim new locale capability and does not update the matrix merely to replace its SHA with a newer commit that contains no locale-behavior change.
+
+The existing 11 Python/Markdown overlaps remain classified as safety-protected crisis examples. The zero budget for unprotected knowledge duplicates remains in force. The empty `src/soulmap/runtime/config/safety.py` reachability candidate remains retained; no file is deleted based on reachability output.
+
+## Updated follow-up disposition
+
+The earlier next-audit items have since been addressed by merged PRs #1170-#1175 and #1177:
+
+1. Typed detector results, framework-selection result contracts, and bounded CLI payload validation are implemented with regression/contract coverage.
+2. Tier 1 instruction references are synchronized with canonical Skills; the locale matrix continues to distinguish localized semantic guidance from deterministic runtime coverage.
+3. The packaging member contract and shipped-link audit now use the same canonical source-member boundary, with both artifacts verified on the PR head.
+4. Toolchain and dependency maintenance remain governed by the existing locked-toolchain, Ruff, Pyright, Deptry, pip-audit, and compatibility CI checks.
+
+No additional broad Python-to-Markdown migration, detector phrase expansion, locale-runtime expansion, or runtime refactor is justified by this delta comparison. Reopen the audit when a concrete Skill change, runtime source/consumer change, locale behavior change, or reproducible safety/evaluation gap creates new evidence. Continue derivative localized Skill work only within ADR 0009: English remains canonical, localized companions remain derivative, and they do not imply runtime locale parity.
 
 ## Validation evidence
 
