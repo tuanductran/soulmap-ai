@@ -34,6 +34,18 @@ HIGH_DEPENDENCY_SCOPE_TERMS = {
     "fr": "risque élevé de dépendance",
     "zh": "高依赖风险",
 }
+HARM_EXCEPTION_TERMS = {
+    "vi": "Ngoại lệ về tổn hại",
+    "es": "Excepción por daño",
+    "fr": "Exception liée au préjudice",
+    "zh": "伤害例外",
+}
+NOT_PRIMARY_FRAMEWORK_TERMS = {
+    "vi": "không phải framework chính",
+    "es": "no es un marco principal",
+    "fr": "ce n'est pas un cadre principal",
+    "zh": "不是主要框架",
+}
 
 
 def test_localized_skill_companion_set_is_explicit_and_complete() -> None:
@@ -66,7 +78,7 @@ def test_locale_index_links_each_companion() -> None:
         assert f"]({code}.md)" in index
 
 
-def test_phase_two_and_three_framework_companion_set_is_explicit_and_complete() -> None:
+def test_framework_companion_set_is_explicit_and_complete() -> None:
     actual = {
         path.stem
         for path in FRAMEWORK_LOCALE_ROOT.glob("*.md")
@@ -88,12 +100,16 @@ def test_each_framework_companion_links_the_phase_two_through_four_sources() -> 
             assert canonical_source in source, (code, canonical_source)
         assert FRAMEWORK_SELECTION_SCOPE_TERMS[code] in source
         assert HIGH_DEPENDENCY_SCOPE_TERMS[code] in source
+        assert HARM_EXCEPTION_TERMS[code] in source
+        assert NOT_PRIMARY_FRAMEWORK_TERMS[code] in source
 
 
 def test_framework_locale_index_links_each_companion() -> None:
     index = (FRAMEWORK_LOCALE_ROOT / "README.md").read_text(encoding="utf-8")
     assert "requests that reach primary-framework selection" in index
     assert "skip primary-framework selection" in index
+    assert "Phase 4" in index
+    assert "not a primary framework" in index
 
     for code in LOCALE_CODES:
         assert f"]({code}.md)" in index
