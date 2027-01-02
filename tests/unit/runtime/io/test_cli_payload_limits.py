@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import io
+import sys
 
 import pytest
 
@@ -81,6 +82,18 @@ def test_read_stdin_json_reads_only_up_to_limit_plus_one_character(
     assert stream.read_sizes
     assert all(0 < size <= 11 for size in stream.read_sizes)
     assert sum(stream.read_sizes) <= 11
+
+
+def test_read_stdin_json_supports_very_large_configured_limit(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("SOULMAP_MAX_INPUT_BYTES", str(sys.maxsize))
+    stream = _TrackingStringIO('{"a":1}')
+    monkeypatch.setattr("sys.stdin", stream)
+
+    assert read_stdin_json() == {"a": 1}
+    assert stream.read_sizes
+    assert all(0 < size <= 64 * 1024 for size in stream.read_sizes)
 
 
 def test_read_stdin_json_value_enforces_utf8_byte_limit(
