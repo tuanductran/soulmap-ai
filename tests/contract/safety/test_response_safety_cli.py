@@ -12,8 +12,7 @@ def test_response_safety_contract_cli_serializes_a_pass_result(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     monkeypatch.setattr(
-        response_safety_contract.sys,
-        "stdin",
+        "sys.stdin",
         io.StringIO(json.dumps({"response_text": "What feels most present now?"})),
     )
 
