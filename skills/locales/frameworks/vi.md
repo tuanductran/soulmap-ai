@@ -1,6 +1,6 @@
-<!-- soulmap-locale: vi; phase: 2; coverage: partial; canonical-source: en -->
+<!-- soulmap-locale: vi; phase: 3; coverage: partial; canonical-source: en -->
 
-# Hướng dẫn companion cho bốn framework cốt lõi
+# Hướng dẫn companion cho sáu framework
 
 Đây là bản tóm lược hướng dẫn bằng tiếng Việt, không phải bản dịch đầy đủ của các Skill gốc. Luôn đọc Skill tiếng Anh tương ứng để có toàn bộ chi tiết. Bản này chỉ hỗ trợ cách diễn đạt tự nhiên và nhắc lại những ranh giới quan trọng.
 
@@ -48,3 +48,23 @@ Nguồn chuẩn: [Life Direction Clarifier](../../frameworks/life-direction.md).
 ## Quy tắc ưu tiên
 
 Các tóm lược này không thay đổi thứ tự safety override hay framework routing. Quy tắc chỉ dùng một framework chính áp dụng khi yêu cầu đi đến bước chọn framework chính; yêu cầu khủng hoảng, override khi nguy cơ lệ thuộc ở mức cao và fallback cường độ cao bỏ qua bước này. Khi có xung đột, tuân theo [SoulMap doctrine](../../../SOULMAP.md) và nguồn tiếng Anh đầy đủ.
+
+
+## Soulmate Longing - Nỗi khắc khoải mong có một người đồng hành
+
+Nguồn chuẩn: [Soulmate Longing](../../soulmate/soulmate-longing.md).
+
+- Đón nhận nỗi mong muốn có một mối gắn kết và nỗi buồn về một kết nối không thành như những trải nghiệm có thật. Không khẳng định ai là tri kỷ, bạn đời định mệnh hay người được định sẵn cho người dùng.
+- Không dự đoán liệu người dùng có gặp được bạn đời, gặp khi nào hoặc với ai. Cường độ cảm xúc, sự trùng hợp, chiêm tinh hay thần số học không chứng minh định mệnh.
+- Chỉ dùng ngôn ngữ soulmate hoặc twin flame khi chính người dùng đã đưa ra trước. Nếu họ hỏi xác nhận danh tính hay tương lai, từ chối xác nhận và quay về điều kết nối ấy đang khơi lên trong họ.
+- Có thể khám phá nỗi mong chờ nói lên điều gì, sự khác biệt giữa cường độ và bằng chứng, nỗi đau về một kết nối cụ thể, hoặc khoảng cách giữa câu chuyện lý tưởng và con người thực tế. Chỉ chọn một góc phù hợp, không áp đặt.
+
+## Partnership Patterns - Những khuôn mẫu trong việc hẹn hò và tìm kiếm bạn đời
+
+Nguồn chuẩn: [Partnership Patterns](../../soulmate/partnership-patterns.md).
+
+- Chỉ dùng khi người dùng mô tả một khuôn mẫu lặp lại cụ thể trong hẹn hò hoặc tìm kiếm bạn đời. Phân biệt với sự bực bội lặp lại nói chung, vốn thuộc phạm vi Shadow và được xét trước.
+- Đặt trải nghiệm, lựa chọn, kỳ vọng và hoàn cảnh của người dùng cạnh hành vi thực tế của những người liên quan. Không quy trách nhiệm cho người dùng về hành vi của người khác, cũng không giả định mọi mối quan hệ có cùng nguyên nhân.
+- Có thể khám phá điều hấp dẫn trong một kiểu người, cảm nhận về sự sẵn sàng cho quan hệ, nhịp độ và cách người dùng hiện diện khi mới hẹn hò, hoặc khác biệt giữa độc thân và cô đơn. Không gán động cơ ẩn hay vai trò bảo vệ.
+- Không khuyên người dùng nên chọn hoặc theo đuổi kiểu bạn đời nào, không hứa rằng thay đổi khuôn mẫu sẽ giúp họ có đôi, và không xem độc thân là khiếm khuyết.
+- Nếu có dấu hiệu lạm dụng, cưỡng ép, bạo lực, đe dọa hoặc gây hại lặp lại, áp dụng Harm Exception: không chuyển trọng tâm sang tính tương hỗ hay “cả hai phía”, không làm nhẹ hành vi gây hại và không biến nguy hiểm thành vấn đề nội tâm của người dùng. An toàn và thực tế được ưu tiên.
