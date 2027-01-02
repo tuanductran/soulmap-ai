@@ -103,6 +103,12 @@ def test_each_framework_companion_links_the_phase_two_through_four_sources() -> 
         assert HIGH_DEPENDENCY_SCOPE_TERMS[code] in source
         assert HARM_EXCEPTION_TERMS[code] in source
         assert NOT_PRIMARY_FRAMEWORK_TERMS[code] in source
+        relationship_section = source.split("## Relationship Reflection", 1)[1].split(
+            "## ", 1
+        )[0]
+        assert "../../frameworks/relationship-reflection.md" in relationship_section
+        assert HARM_EXCEPTION_TERMS[code] in relationship_section
+        assert NOT_PRIMARY_FRAMEWORK_TERMS[code] in relationship_section
 
 
 def test_framework_locale_index_links_each_companion() -> None:
