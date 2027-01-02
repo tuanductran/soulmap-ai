@@ -1,9 +1,9 @@
 # Locale and Language Capability Matrix
 
-**Evidence snapshot:** 2027-01-01  
+**Evidence snapshot:** 2027-01-02  
 **Last reviewed:** 2027-01-01  
 **Runtime baseline:** `main` at `1e7df4edda12a05717604bd100f5b91773b99b2f`. This revision includes the attribution-aware Tier 1 context and the narrow English `they want to kill themselves` phrase variant.  
-**Localized knowledge inventory:** `main` at `9356ff5f41acf5d5d4c397bdab9c7ff08f566efe`. Phase 1 language companions, Phase 2 framework summaries, and the six explicitly authored Vietnamese prohibited-request categories are present in this revision. Descriptions of localized semantic knowledge reflect this revision; deterministic runtime rows describe the runtime baseline above.  
+**Localized knowledge inventory:** Phase 1-4 companion content snapshot at `737aa8e6c78646a94ee1f8c1e27f483fd5f492a0` (proposed Phase 4 PR branch). This snapshot includes cross-cutting language companions, six primary-framework summaries, the Relationship Reflection supporting guide in four languages, and the six explicitly authored Vietnamese prohibited-request categories. The runtime baseline below remains a separate, unchanged evidence snapshot.  
 **Purpose:** Describe the repository's English-canonical authoring policy, localized semantic knowledge, and the actual language-dependent behavior of deterministic runtime surfaces. This matrix is not an end-to-end language-support guarantee.
 
 ## Product language policy
@@ -26,7 +26,7 @@ These statuses do not describe the LLM's general language ability. They do not i
 
 The crisis-pack registry contains five crisis phrase-pack codes: English (`en`), Vietnamese (`vi`), Spanish (`es`), French (`fr`), and Simplified Chinese (`zh`). These are phrase-pack identifiers only, not a supported-locale list.
 
-The shipped Phase 1 and Phase 2 `skills/locales/` content provides cross-cutting guidance and concise framework summaries for Vietnamese, Spanish, French, and Simplified Chinese. Phase 1 localizes shared doctrine, response structure, voice, core safety boundaries, and language-register guidance. Phase 2 adds summaries for Grief, Existential, Inner Parts, and Life Direction. The summaries do not replace their full English sources. Remaining frameworks, question banks, specialist topics, detector signals, and runtime messages are still English-only or incomplete. Overall semantic coverage remains Partial.
+The shipped Phase 1-4 `skills/locales/` content provides cross-cutting guidance and concise source-aligned summaries for Vietnamese, Spanish, French, and Simplified Chinese. Phase 1 localizes shared doctrine, response structure, voice, core safety boundaries, and language-register guidance. Phase 2 adds Grief, Existential, Inner Parts, and Life Direction; Phase 3 adds Soulmate Longing and Partnership Patterns; Phase 4 adds Relationship Reflection as a supporting guide, not a primary framework. These summaries do not replace their full English sources. Other frameworks, question banks, specialist topics, detector signals, and runtime messages remain English-only or incomplete. Overall semantic coverage remains Partial.
 
 Scope classification on `main` has English coverage and a partial Vietnamese prohibited-request subset. Spanish, French, and Chinese scope sections are absent.
 
