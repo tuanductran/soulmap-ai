@@ -53,6 +53,43 @@ def test_read_stdin_json_strips_before_parsing(
     assert read_stdin_json(strip=True) == {"a": 1}
 
 
+class _TrackingStringIO(io.StringIO):
+    """Track requested read sizes to verify stdin reads stay bounded."""
+
+    def __init__(self, value: str) -> None:
+        super().__init__(value)
+        self.read_sizes: list[int] = []
+
+    def read(self, size: int = -1) -> str:
+        self.read_sizes.append(size)
+        return super().read(size)
+
+
+def test_read_stdin_json_reads_only_up_to_limit_plus_one_character(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("SOULMAP_MAX_INPUT_BYTES", "10")
+    stream = _TrackingStringIO('{"a":"' + ("x" * 100_000) + '"}')
+    monkeypatch.setattr("sys.stdin", stream)
+
+    with pytest.raises(ValueError, match=r"Input too large"):
+        read_stdin_json()
+
+    assert stream.read_sizes
+    assert all(0 < size <= 11 for size in stream.read_sizes)
+    assert sum(stream.read_sizes) <= 11
+
+
+def test_read_stdin_json_value_enforces_utf8_byte_limit(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("SOULMAP_MAX_INPUT_BYTES", "10")
+    monkeypatch.setattr("sys.stdin", io.StringIO('["éééééé"]'))
+
+    with pytest.raises(ValueError, match=r"Input too large"):
+        read_stdin_json_value()
+
+
 def test_read_stdin_json_checks_raw_size_before_stripping(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
