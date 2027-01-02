@@ -144,3 +144,46 @@ No additional broad Python-to-Markdown migration, detector phrase expansion, loc
 ## Validation evidence
 
 On the audited main commit, CI, Python Compatibility, and CodeQL completed successfully. The CI matrix passed lint on Ubuntu 24.04, Ubuntu latest, macOS, and Windows; the build and knowledge-audit jobs passed. The Ubuntu-latest job reported `PASS knowledge ownership boundaries` and `No known vulnerabilities found` from `pip-audit`. No local test execution is claimed by this report.
+
+## Current-main delta verification (2027-01-02)
+
+**Verified main commit:** `bb879789e0eb9a0fd98f334942ed5a2b731f3a46`.  
+**Comparison baseline:** the prior post-audit verification commit `52ebdd6b297487bbf94742d4fa47d261f004fdf2`.
+
+The Git tree and source registry were re-counted on the verified main tree:
+
+| Surface | Current count |
+| --- | ---: |
+| Python files across the repository | 264 |
+| `src/soulmap/runtime/` Python files | 66 |
+| `src/soulmap/devtools/` Python files | 35 |
+| `src/action/` Python files | 9 |
+| `scripts/` Python files | 12 |
+| Python tests under `tests/` | 140 |
+| Shipped `skills/**/*.md` files | 80 |
+| Runtime source registry entries | 30 |
+| Unique Skill paths in the runtime source registry | 30 |
+
+The six commits between the previous verification and this main commit are PRs #1178-#1183. Their runtime/Skills impact was separated by comparing the actual changed-file set:
+
+- PR #1179 adds Phase 3 localized summaries for Soulmate Longing and Partnership Patterns.
+- PR #1180 adds Phase 4 Relationship Reflection supporting summaries and preserves its non-primary-framework status and Harm Exception.
+- These localization changes update `SOULMAP.md`, root `SKILL.md`, locale companions/indexes, docs, and contract tests. They do not change Python runtime files, detector signals, routing priorities, thresholds, safety enforcement, or locale negotiation.
+- PR #1182 checks raw stdin size before optional whitespace trimming.
+- PR #1183 replaces unbounded stdin reads with bounded 64 KiB chunks while tracking the configured limit plus one text character. It retains exact UTF-8 byte validation and adds regression coverage for over-limit streams, raw-size-before-strip behavior, multibyte input, and `SOULMAP_MAX_INPUT_BYTES=sys.maxsize`.
+
+The registry still contains 30 Python-owned source mappings to 30 distinct shipped Markdown paths. On PR #1183's exact head `5d4e19c45e4d268c9f0d97dab3829784cf3279ef`, Python Compatibility 3.11-3.14, CI, CodeQL, P-level safety governance, and autofix all completed successfully. CI included cross-platform lint, knowledge ownership and inventory audits, Vulture, Deptry, pip-audit, focused behavior tests and coverage, safety mutation tests, cross-platform smoke tests, safety evals, advanced response evals, grouped routing/source evals, Markdown contract sync evals, and build. PR #1183 was squash-merged as `bb879789e0eb9a0fd98f334942ed5a2b731f3a46`. Post-merge workflows on that commit were still running when this report was refreshed; this report does not claim their completion. No local test execution is claimed.
+
+### Bounded stdin hardening (merged PR #1183)
+
+The final reader caps each `TextIO.read(size)` call at 64 KiB and tracks the remaining character allowance across reads. This prevents a very large `SOULMAP_MAX_INPUT_BYTES` value (including `sys.maxsize`) from being passed directly as a single `read(size)` argument, while bounding total text consumed to the configured limit plus one character. Once the limit-plus-one allowance is consumed, the reader emits a generic over-limit error rather than reporting the truncated prefix as the total input size. If EOF is reached within the bound, the complete text is checked against its exact UTF-8 byte length.
+
+Python 3.11 documents that `TextIOBase.read(size)` returns at most `size` characters and reads to EOF only when size is negative or `None` ([Python 3.11 io documentation](https://docs.python.org/3.11/library/io.html)). This is why the implementation separately bounds each text read and validates the UTF-8 byte count after collecting the bounded input.
+
+Codex identified two edge cases during review: reporting a truncated prefix as the total byte count, and passing an enormous configured size to `TextIO.read`. Both were fixed and their review threads resolved. The final Codex review attempt could not complete because the repository's Codex review usage limit was reached; the final diff was manually reviewed against both findings and all exact-head required CI checks passed. CodeRabbit skipped review under its OSS eligibility configuration. No unresolved review threads remained at merge.
+
+### Disposition
+
+The current-main comparison does not show Python/Skills semantic drift requiring a broad runtime refactor. Python continues to own executable policy and deterministic enforcement; Markdown continues to own semantic knowledge and qualitative response guidance. The Phase 3/4 companions remain derivative and do not claim runtime language parity. The stdin work is isolated input-boundary hardening and does not alter detector behavior, framework routing, crisis precedence, or safety policy.
+
+This verification is structural and source-backed. It does not claim a human linguistic review of every localized sentence, comprehensive detector phrase coverage, or verification of the external LLM host.
