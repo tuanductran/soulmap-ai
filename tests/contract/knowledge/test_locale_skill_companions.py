@@ -92,7 +92,8 @@ def test_each_framework_companion_links_the_phase_two_through_four_sources() -> 
     for code in LOCALE_CODES:
         source = (FRAMEWORK_LOCALE_ROOT / f"{code}.md").read_text(encoding="utf-8")
         marker = re.compile(
-            rf"<!-- soulmap-locale: {code}; phase: 4; coverage: partial; canonical-source: en -->"
+            rf"<!-- soulmap-locale: {code}; phase: 4; "
+            "coverage: partial; canonical-source: en -->"
         )
 
         assert marker.search(source), code
@@ -132,6 +133,7 @@ def test_localized_companion_links_resolve_inside_shipped_knowledge() -> None:
 def test_canonical_entrypoints_load_phase_two_through_four_companions() -> None:
     soulmap = (REPO_ROOT / "SOULMAP.md").read_text(encoding="utf-8")
     skill = (REPO_ROOT / "SKILL.md").read_text(encoding="utf-8")
-    for framework in ("Soulmate Longing", "Partnership Patterns", "Relationship Reflection"):
+    frameworks = ("Soulmate Longing", "Partnership Patterns", "Relationship Reflection")
+    for framework in frameworks:
         assert framework in soulmap
         assert framework in skill
