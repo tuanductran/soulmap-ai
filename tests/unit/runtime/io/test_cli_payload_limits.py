@@ -307,9 +307,7 @@ def test_runtime_cli_entrypoints_bound_stdin_reads(
     monkeypatch.setattr("sys.stdin", stream)
 
     if handles_input_error:
-        with pytest.raises(SystemExit) as error:
-            cli_main()
-        assert error.value.code == 1
+        assert cli_main() == 1
     else:
         with pytest.raises(
             ValueError, match="Input exceeds the configured size limit"
