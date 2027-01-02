@@ -63,8 +63,7 @@ def test_response_contract_cli_returns_serialized_grade(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     monkeypatch.setattr(
-        response_contract.sys,
-        "stdin",
+        "sys.stdin",
         io.StringIO(
             json.dumps(
                 {
