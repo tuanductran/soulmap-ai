@@ -175,7 +175,7 @@ def main() -> int:
         ValueError: If the payload is not a JSON object or is missing a
             required field.
     """
-    data = parse_json_object(sys.stdin.read())
+    data = read_stdin_json()
     response = require_str_field(data, "response")
     selection = require_dict_field(data, "selection")
     result = grade_response_contract(response, selection)
