@@ -43,6 +43,7 @@ from __future__ import annotations
 
 import json
 import re
+
 from soulmap.runtime.guards.resource_sanitizer import BANNED_DEPENDENCY_PHRASES
 from soulmap.runtime.io.cli_payload import read_stdin_json, require_str_field
 
