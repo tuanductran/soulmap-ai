@@ -313,9 +313,7 @@ def test_runtime_cli_entrypoints_bound_stdin_reads(
     if handles_input_error:
         assert cli_main() == 1
     else:
-        with pytest.raises(
-            ValueError, match="Input exceeds the configured size limit"
-        ):
+        with pytest.raises(ValueError, match="Input exceeds the configured size limit"):
             cli_main()
 
     assert stream.read_sizes
