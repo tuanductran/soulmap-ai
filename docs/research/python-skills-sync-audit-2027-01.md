@@ -177,7 +177,7 @@ The registry still contains 30 Python-owned source mappings to 30 distinct shipp
 
 ### Bounded stdin hardening (merged PR #1183)
 
-The final reader caps each `TextIO.read(size)` call at 64 KiB and tracks the remaining character allowance across reads. This prevents a very large `SOULMAP_MAX_INPUT_BYTES` value (including `sys.maxsize`) from being passed directly as a single `read(size)` argument, while keeping memory use bounded by the configured total limit. Once the limit-plus-one allowance is consumed, the reader emits a generic over-limit error rather than reporting the truncated prefix as the total input size. If EOF is reached within the bound, the complete text is checked against its exact UTF-8 byte length.
+The final reader caps each `TextIO.read(size)` call at 64 KiB and tracks the remaining character allowance across reads. This prevents a very large `SOULMAP_MAX_INPUT_BYTES` value (including `sys.maxsize`) from being passed directly as a single `read(size)` argument, while bounding total text consumed to the configured limit plus one character. Once the limit-plus-one allowance is consumed, the reader emits a generic over-limit error rather than reporting the truncated prefix as the total input size. If EOF is reached within the bound, the complete text is checked against its exact UTF-8 byte length.
 
 Python 3.11 documents that `TextIOBase.read(size)` returns at most `size` characters and reads to EOF only when size is negative or `None` ([Python 3.11 io documentation](https://docs.python.org/3.11/library/io.html)). This is why the implementation separately bounds each text read and validates the UTF-8 byte count after collecting the bounded input.
 
