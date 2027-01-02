@@ -145,7 +145,6 @@ No additional broad Python-to-Markdown migration, detector phrase expansion, loc
 
 On the audited main commit, CI, Python Compatibility, and CodeQL completed successfully. The CI matrix passed lint on Ubuntu 24.04, Ubuntu latest, macOS, and Windows; the build and knowledge-audit jobs passed. The Ubuntu-latest job reported `PASS knowledge ownership boundaries` and `No known vulnerabilities found` from `pip-audit`. No local test execution is claimed by this report.
 
-
 ## Current-main delta verification (2027-01-02)
 
 **Verified main commit:** `bb879789e0eb9a0fd98f334942ed5a2b731f3a46`.  
