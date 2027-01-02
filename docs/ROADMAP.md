@@ -5,8 +5,8 @@
 > **License:** MIT
 > **Status:** Actively maintained
 > **Latest published release:** v0.16.0, published 2026-12-03.
-> **Repository baseline reviewed:** `main` as of 2027-01-01.
-> **Baseline commit:** `4bf896a145ae9955382036c1d51133af4f2b4d2f`.
+> **Repository baseline reviewed:** `main` as of 2027-01-02.
+> **Baseline commit:** `437a5a1e05ef4fe95b621ff371083f1f20c4fd0f`.
 
 This document is the **living roadmap** for SoulMap AI. It describes work that is still
 planned, conditional, or intentionally deferred. Completed phases and historical outcomes
@@ -163,10 +163,13 @@ maintainer decision.
 Continue the staged localized-Skills work from the English canonical source. Phase 1
 provides cross-cutting companions for vi, es, fr, and Simplified Chinese (zh). Phase 2
 adds concise source-aligned summaries for Grief, Existential, Inner Parts, and Life
-Direction in all four languages. These summaries supplement, but do not replace, the
-full English framework sources. Remaining frameworks, specialist knowledge, question
-banks, and runtime surfaces still require separate work. Preserve idiomatic language
-and safety invariants, and keep the capability matrix explicit about remaining gaps.
+Direction. Phase 3 adds Soulmate Longing and Partnership Patterns. Phase 4 adds
+Relationship Reflection as a supporting guide for romantic, family, friendship, and
+work contexts; it is not a primary framework and does not alter routing. All summaries
+supplement, but do not replace, their full English sources. Remaining frameworks,
+specialist knowledge, question banks, and runtime surfaces still require separate work.
+Preserve idiomatic language and safety invariants, and keep the capability matrix explicit
+about remaining gaps.
 
 Any new framework must preserve the existing knowledge-first model and reuse the shared
 routing, template, question-bank, and safety infrastructure rather than creating a

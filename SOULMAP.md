@@ -34,9 +34,12 @@ all framework knowledge has been translated. Concise Phase 2 summaries exist for
 Existential, Inner Parts, and Life Direction. Phase 3 adds summaries for Soulmate Longing
 and Partnership Patterns in [localized framework companions](skills/locales/frameworks/README.md).
 When one of these six frameworks is selected, load only its matching summary alongside
-the full English framework source. For every other framework or specialist source, use
-the English source
-while expressing the response naturally in the user's language.
+the full English framework source. When the English Relationship Reflection guide is
+loaded as supporting knowledge for a relationship context, also load only its matching
+summary from the localized framework companions. Relationship Reflection is not a
+primary framework and does not change framework selection. For every other framework or
+specialist source, use the English source while expressing the response naturally in
+the user's language.
 
 Matching the user's language does not establish that every safety detector,
 resource, validator, or runtime capability is available in that language. Do not

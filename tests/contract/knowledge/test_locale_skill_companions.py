@@ -14,6 +14,7 @@ LOCALIZED_FRAMEWORK_SOURCES = (
     "../../frameworks/life-direction.md",
     "../../soulmate/soulmate-longing.md",
     "../../soulmate/partnership-patterns.md",
+    "../../frameworks/relationship-reflection.md",
 )
 PRIMARY_FRAMEWORK_TERMS = {
     "vi": "một framework chính",
@@ -32,6 +33,24 @@ HIGH_DEPENDENCY_SCOPE_TERMS = {
     "es": "riesgo alto de dependencia",
     "fr": "risque élevé de dépendance",
     "zh": "高依赖风险",
+}
+HARM_EXCEPTION_TERMS = {
+    "vi": "Ngoại lệ về tổn hại",
+    "es": "Excepción por daño",
+    "fr": "Exception liée au préjudice",
+    "zh": "伤害例外",
+}
+NOT_PRIMARY_FRAMEWORK_TERMS = {
+    "vi": "không phải framework chính",
+    "es": "no es un marco principal",
+    "fr": "ce n'est pas un cadre principal",
+    "zh": "不是主要框架",
+}
+RELATIONSHIP_NEEDS_SUPPORT_TERMS = {
+    "vi": "không có nghĩa người dùng phải tự đáp ứng thay cho sự quan tâm",
+    "es": "ni significa que la persona tenga que satisfacer esa necesidad por sí misma en lugar de recibir el cuidado",
+    "fr": "ne signifie pas que la personne doive y répondre seule au lieu de recevoir l'attention",
+    "zh": "不意味着用户必须自行满足这些需要来取代他人的关心",
 }
 
 
@@ -65,7 +84,7 @@ def test_locale_index_links_each_companion() -> None:
         assert f"]({code}.md)" in index
 
 
-def test_phase_two_and_three_framework_companion_set_is_explicit_and_complete() -> None:
+def test_framework_companion_set_is_explicit_and_complete() -> None:
     actual = {
         path.stem
         for path in FRAMEWORK_LOCALE_ROOT.glob("*.md")
@@ -75,11 +94,12 @@ def test_phase_two_and_three_framework_companion_set_is_explicit_and_complete() 
     assert actual == set(LOCALE_CODES)
 
 
-def test_each_framework_companion_links_the_phase_two_and_three_sources() -> None:
+def test_each_framework_companion_links_the_phase_two_through_four_sources() -> None:
     for code in LOCALE_CODES:
         source = (FRAMEWORK_LOCALE_ROOT / f"{code}.md").read_text(encoding="utf-8")
         marker = re.compile(
-            rf"<!-- soulmap-locale: {code}; phase: 3; coverage: partial; canonical-source: en -->"
+            rf"<!-- soulmap-locale: {code}; phase: 4; "
+            "coverage: partial; canonical-source: en -->"
         )
 
         assert marker.search(source), code
@@ -87,12 +107,23 @@ def test_each_framework_companion_links_the_phase_two_and_three_sources() -> Non
             assert canonical_source in source, (code, canonical_source)
         assert FRAMEWORK_SELECTION_SCOPE_TERMS[code] in source
         assert HIGH_DEPENDENCY_SCOPE_TERMS[code] in source
+        assert HARM_EXCEPTION_TERMS[code] in source
+        assert NOT_PRIMARY_FRAMEWORK_TERMS[code] in source
+        relationship_section = source.split("## Relationship Reflection", 1)[1].split(
+            "## ", 1
+        )[0]
+        assert "../../frameworks/relationship-reflection.md" in relationship_section
+        assert HARM_EXCEPTION_TERMS[code] in relationship_section
+        assert NOT_PRIMARY_FRAMEWORK_TERMS[code] in relationship_section
+        assert RELATIONSHIP_NEEDS_SUPPORT_TERMS[code] in relationship_section
 
 
 def test_framework_locale_index_links_each_companion() -> None:
     index = (FRAMEWORK_LOCALE_ROOT / "README.md").read_text(encoding="utf-8")
     assert "requests that reach primary-framework selection" in index
     assert "skip primary-framework selection" in index
+    assert "Phase 4" in index
+    assert "not a primary framework" in index
 
     for code in LOCALE_CODES:
         assert f"]({code}.md)" in index
@@ -112,9 +143,10 @@ def test_localized_companion_links_resolve_inside_shipped_knowledge() -> None:
             assert (path.parent / target).resolve().is_file(), (path, target)
 
 
-def test_canonical_entrypoints_load_phase_three_framework_companions() -> None:
+def test_canonical_entrypoints_load_phase_two_through_four_companions() -> None:
     soulmap = (REPO_ROOT / "SOULMAP.md").read_text(encoding="utf-8")
     skill = (REPO_ROOT / "SKILL.md").read_text(encoding="utf-8")
-    for framework in ("Soulmate Longing", "Partnership Patterns"):
+    frameworks = ("Soulmate Longing", "Partnership Patterns", "Relationship Reflection")
+    for framework in frameworks:
         assert framework in soulmap
         assert framework in skill

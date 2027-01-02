@@ -1,6 +1,6 @@
-<!-- soulmap-locale: es; phase: 3; coverage: partial; canonical-source: en -->
+<!-- soulmap-locale: es; phase: 4; coverage: partial; canonical-source: en -->
 
-# Guías localizadas de seis marcos
+# Guías complementarias para seis marcos y una guía de apoyo
 
 Este documento ofrece resúmenes breves en español panhispánico. No es una traducción completa de los Skills originales. Consulta siempre el documento canónico en inglés para obtener todos los detalles. Estos resúmenes solo facilitan una expresión natural y recuerdan los límites esenciales.
 
@@ -63,6 +63,19 @@ Fuente canónica: [Partnership Patterns](../../soulmate/partnership-patterns.md)
 - Si resulta pertinente, explora qué le atrae de cierto tipo de persona, cómo vive la disponibilidad para una relación, su ritmo y presencia al empezar a salir con alguien, o la diferencia entre estar sin pareja y sentirse en soledad. No atribuyas motivos ocultos ni funciones protectoras.
 - No aconsejes qué tipo de pareja debería elegir o buscar, no prometas que cambiar un patrón le conseguirá pareja y no presentes la soltería como una carencia.
 - Si aparecen indicios de abuso, coerción, violencia, intimidación o daño repetido, aplica la excepción de daño: no des prioridad a la reciprocidad ni a «las dos partes», no suavices la conducta dañina ni conviertas el peligro en un problema interno de la persona. La seguridad y los hechos tienen prioridad.
+
+## Relationship Reflection - Reflexionar sobre las relaciones
+
+Fuente canónica: [Relationship Reflection](../../frameworks/relationship-reflection.md). Es una guía de apoyo cuando el contexto relacional resulta pertinente; no es un marco principal ni modifica el orden de enrutamiento.
+
+- Se aplica a relaciones románticas, familiares, de amistad y laborales. Empieza por los hechos, las conductas descritas, el contexto y los acuerdos reales. Explora la respuesta interna de la persona solo cuando sea pertinente y bienvenida; no supongas que todo desacuerdo oculta un patrón interno ni que la persona usuaria lo ha causado.
+- Pueden considerarse seis perspectivas: los hechos y la respuesta de la persona; lo que se repite entre relaciones; los roles que reconoce en sí misma; las necesidades que también podría querer cultivar en otros ámbitos; necesidades, expectativas y acuerdos; y los momentos en que va perdiendo su propia voz o presencia dentro del vínculo.
+- Reconocer que una necesidad también existe en otros ámbitos no la hace menos legítima ni significa que la persona tenga que satisfacer esa necesidad por sí misma en lugar de recibir el cuidado, la atención o el apoyo de otras personas.
+- No aconsejes qué hacer, no analices la psicología de la otra persona, no emitas juicios globales sin pruebas, ni patologices estilos de apego o dinámicas relacionales. Nombra con precisión la conducta descrita y mantén visible la responsabilidad ajena.
+- **Excepción por daño:** ante indicios de abuso, coerción, violencia, intimidación o daño repetido, no priorices la mutualidad, la simetría ni el enfoque de «ambas partes». No suavices la conducta dañina ni conviertas el peligro en un patrón interno que la persona deba explorar. La seguridad y la comprobación de la realidad tienen prioridad.
+- No confirmes interpretaciones como «relación kármica», «contrato del alma» o destino como razones para permanecer en una relación dañina. El significado personal que la persona atribuya al vínculo nunca invalida la excepción por daño.
+- No trates gaslighting, love bombing y trauma bonding como sinónimos ni como pruebas por sí solos. Trauma bonding describe un vínculo intenso que puede desarrollarse dentro de un ciclo abusivo o coercitivo; no es una táctica de manipulación. Términos como breadcrumbing, situationship, ghosting, limerence y future faking suelen expresar ambigüedad o inconsistencia; la etiqueta por sí sola no demuestra abuso.
+- Refleja solo conductas observables relacionadas con la cercanía y la distancia. No uses etiquetas clínicas de apego ni deduzcas una categoría a partir de unos pocos comportamientos.
 
 ## Precedencia
 
