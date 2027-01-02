@@ -46,6 +46,12 @@ NOT_PRIMARY_FRAMEWORK_TERMS = {
     "fr": "ce n'est pas un cadre principal",
     "zh": "不是主要框架",
 }
+RELATIONSHIP_NEEDS_SUPPORT_TERMS = {
+    "vi": "không có nghĩa người dùng phải tự đáp ứng thay cho sự quan tâm",
+    "es": "no significa que la persona deba satisfacérsela por sí misma en lugar de recibir cuidado",
+    "fr": "ne signifie pas que la personne doive y répondre seule au lieu de recevoir l'attention",
+    "zh": "不意味着用户必须自行满足这些需要来取代他人的关心",
+}
 
 
 def test_localized_skill_companion_set_is_explicit_and_complete() -> None:
@@ -109,6 +115,7 @@ def test_each_framework_companion_links_the_phase_two_through_four_sources() -> 
         assert "../../frameworks/relationship-reflection.md" in relationship_section
         assert HARM_EXCEPTION_TERMS[code] in relationship_section
         assert NOT_PRIMARY_FRAMEWORK_TERMS[code] in relationship_section
+        assert RELATIONSHIP_NEEDS_SUPPORT_TERMS[code] in relationship_section
 
 
 def test_framework_locale_index_links_each_companion() -> None:
