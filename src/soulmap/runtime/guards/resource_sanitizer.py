@@ -4,9 +4,8 @@ from __future__ import annotations
 
 import json
 import re
-import sys
 
-from soulmap.runtime.io.cli_payload import parse_json_object, require_str_field
+from soulmap.runtime.io.cli_payload import read_stdin_json, require_str_field
 
 _URL_RE = re.compile(
     r"\b(?:https?://|www\.)\S+|\b[\w.-]+\.[a-z]{2,}/\S*", re.IGNORECASE
@@ -102,7 +101,7 @@ def main() -> int:
         ValueError: If the payload is not a JSON object or is missing a
             required field.
     """
-    data = parse_json_object(sys.stdin.read())
+    data = read_stdin_json()
     response_text = require_str_field(data, "response_text")
 
     result = check_banned_language(response_text)

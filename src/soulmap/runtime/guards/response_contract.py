@@ -4,11 +4,10 @@ from __future__ import annotations
 
 import json
 import re
-import sys
 from collections.abc import Mapping
 
 from soulmap.runtime.io.cli_payload import (
-    parse_json_object,
+    read_stdin_json,
     require_dict_field,
     require_str_field,
 )
@@ -175,7 +174,7 @@ def main() -> int:
         ValueError: If the payload is not a JSON object or is missing a
             required field.
     """
-    data = parse_json_object(sys.stdin.read())
+    data = read_stdin_json()
     response = require_str_field(data, "response")
     selection = require_dict_field(data, "selection")
     result = grade_response_contract(response, selection)

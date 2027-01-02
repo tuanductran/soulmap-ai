@@ -54,7 +54,19 @@ def _read_stdin_limited() -> str:
     if remaining == 0:
         raise ValueError("Input exceeds the configured size limit.")
 
-    return _checked_raw_json("".join(chunks))
+    raw = "".join(chunks)
+    return _checked_raw_json(raw) if raw else raw
+
+
+def read_stdin_text(*, strip: bool = False) -> str:
+    """Read bounded UTF-8 text from stdin, preserving empty-input semantics.
+
+    The configured limit is checked against the original, unstripped input.
+    Callers that accept empty input can handle the empty string explicitly;
+    JSON readers below continue to reject it through their parser contract.
+    """
+    raw = _read_stdin_limited()
+    return raw.strip() if strip else raw
 
 
 def parse_json_object(raw: str) -> dict[str, object]:
@@ -89,14 +101,12 @@ def parse_json_value(raw: str) -> JsonValue:
 
 def read_stdin_json(*, strip: bool = False) -> dict[str, object]:
     """Read stdin and parse it as a JSON object payload."""
-    raw = _read_stdin_limited()
-    return parse_json_object(raw.strip() if strip else raw)
+    return parse_json_object(read_stdin_text(strip=strip))
 
 
 def read_stdin_json_value(*, strip: bool = False) -> JsonValue:
     """Read stdin and parse it as a JSON object-or-array payload."""
-    raw = _read_stdin_limited()
-    return parse_json_value(raw.strip() if strip else raw)
+    return parse_json_value(read_stdin_text(strip=strip))
 
 
 def print_json_error(error: Exception | str, *, ensure_ascii: bool = False) -> None:

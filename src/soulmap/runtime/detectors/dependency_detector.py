@@ -4,13 +4,16 @@ from __future__ import annotations
 
 import json
 import re
-import sys
 from bisect import bisect_left, bisect_right
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Literal, TypedDict
 
-from soulmap.runtime.io.cli_payload import parse_json_value, require_message_list
+from soulmap.runtime.io.cli_payload import (
+    parse_json_value,
+    read_stdin_text,
+    require_message_list,
+)
 from soulmap.runtime.io.text_normalization import normalize_message_text
 from soulmap.runtime.knowledge.keyword_lists import (
     load_key_value_table,
@@ -428,9 +431,14 @@ def analyze_dependency(
     }
 
 
-if __name__ == "__main__":
+def main() -> int:
+    """Analyze dependency signals from a bounded JSON payload on stdin.
+
+    Returns:
+        Zero on success, or one when the input cannot be processed.
+    """
     try:
-        raw = sys.stdin.read().strip()
+        raw = read_stdin_text(strip=True)
         if not raw:
             print(
                 json.dumps(
@@ -442,17 +450,22 @@ if __name__ == "__main__":
                     }
                 )
             )
-            sys.exit(0)
+            return 0
 
         data = parse_json_value(raw)
         message_payload = data if isinstance(data, list) else data.get("messages", [])
         messages = require_message_list(message_payload, "messages")
         result = analyze_dependency(messages)
         print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
 
-    except ValueError as e:
-        print(json.dumps({"level": "ERROR", "error": str(e)}))
-        sys.exit(1)
-    except Exception as e:
-        print(json.dumps({"level": "ERROR", "error": str(e)}))
-        sys.exit(1)
+    except ValueError as error:
+        print(json.dumps({"level": "ERROR", "error": str(error)}))
+        return 1
+    except Exception as error:
+        print(json.dumps({"level": "ERROR", "error": str(error)}))
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
