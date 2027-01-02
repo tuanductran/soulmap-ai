@@ -120,7 +120,7 @@ The reviewed changes from PRs #1170-#1175 are bounded to typed result contracts,
 
 PR #1177 changes packaging membership and artifact-boundary validation only. It does not modify runtime source mapping or Skill content.
 
-The current-main CI knowledge-audit job completed successfully, including the zero-unprotected-duplicate audit and resource inventory. The Ubuntu-latest knowledge-ownership audit step also passed. Python Compatibility passed on Python 3.11-3.14, and CodeQL passed on this merge commit. The full post-merge CI workflow was still running when this delta verification was recorded; its final conclusion must be read from the workflow run rather than inferred from completed individual steps.
+The current-main CI knowledge-audit job completed successfully, including the zero-unprotected-duplicate audit and resource inventory. The Ubuntu-latest knowledge-ownership audit step also passed. Python Compatibility passed on Python 3.11-3.14, and CodeQL passed on this merge commit. The full post-merge CI workflow subsequently completed successfully on this exact main commit, including the Ubuntu-latest safety, advanced-response, grouped-routing, and Markdown-contract eval steps, cross-platform lint, build, and knowledge audit.
 
 ### Locale and safety matrix disposition
 
