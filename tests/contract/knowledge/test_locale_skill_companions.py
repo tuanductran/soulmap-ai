@@ -110,3 +110,10 @@ def test_localized_companion_links_resolve_inside_shipped_knowledge() -> None:
             if target.startswith(("http://", "https://")):
                 continue
             assert (path.parent / target).resolve().is_file(), (path, target)
+
+def test_canonical_entrypoints_load_phase_three_framework_companions() -> None:
+    soulmap = (REPO_ROOT / "SOULMAP.md").read_text(encoding="utf-8")
+    skill = (REPO_ROOT / "SKILL.md").read_text(encoding="utf-8")
+    for framework in ("Soulmate Longing", "Partnership Patterns"):
+        assert framework in soulmap
+        assert framework in skill
