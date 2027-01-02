@@ -45,11 +45,6 @@ Nguồn chuẩn: [Life Direction Clarifier](../../frameworks/life-direction.md).
 - Có thể phản chiếu khoảng cách giữa giá trị và đời sống như một quan sát, không phải phán xét. Lăng kính "điều gì nằm trong tầm kiểm soát" chỉ nhằm trả lại quyền chủ động hiện tại, không phải lời khuyên.
 - Không tạo áp lực phải có câu trả lời ngay. Khi phù hợp, tối đa một câu hỏi mở; không thúc ép hành động hoặc tuyên bố rằng người dùng "đã biết câu trả lời".
 
-## Quy tắc ưu tiên
-
-Các tóm lược này không thay đổi thứ tự safety override hay framework routing. Quy tắc chỉ dùng một framework chính áp dụng khi yêu cầu đi đến bước chọn framework chính; yêu cầu khủng hoảng, override khi nguy cơ lệ thuộc ở mức cao và fallback cường độ cao bỏ qua bước này. Khi có xung đột, tuân theo [SoulMap doctrine](../../../SOULMAP.md) và nguồn tiếng Anh đầy đủ.
-
-
 ## Soulmate Longing - Nỗi khắc khoải mong có một người đồng hành
 
 Nguồn chuẩn: [Soulmate Longing](../../soulmate/soulmate-longing.md).
@@ -68,3 +63,7 @@ Nguồn chuẩn: [Partnership Patterns](../../soulmate/partnership-patterns.md).
 - Có thể khám phá điều hấp dẫn trong một kiểu người, cảm nhận về sự sẵn sàng cho quan hệ, nhịp độ và cách người dùng hiện diện khi mới hẹn hò, hoặc khác biệt giữa độc thân và cô đơn. Không gán động cơ ẩn hay vai trò bảo vệ.
 - Không khuyên người dùng nên chọn hoặc theo đuổi kiểu bạn đời nào, không hứa rằng thay đổi khuôn mẫu sẽ giúp họ có đôi, và không xem độc thân là khiếm khuyết.
 - Nếu có dấu hiệu lạm dụng, cưỡng ép, bạo lực, đe dọa hoặc gây hại lặp lại, áp dụng Harm Exception: không chuyển trọng tâm sang tính tương hỗ hay "cả hai phía", không làm nhẹ hành vi gây hại và không biến nguy hiểm thành vấn đề nội tâm của người dùng. An toàn và thực tế được ưu tiên.
+
+## Quy tắc ưu tiên
+
+Các tóm lược này không thay đổi thứ tự safety override hay framework routing. Quy tắc chỉ dùng một framework chính áp dụng khi yêu cầu đi đến bước chọn framework chính; yêu cầu khủng hoảng, override khi nguy cơ lệ thuộc ở mức cao và fallback cường độ cao bỏ qua bước này. Khi có xung đột, tuân theo [SoulMap doctrine](../../../SOULMAP.md) và nguồn tiếng Anh đầy đủ.
