@@ -99,7 +99,7 @@ def test_read_stdin_json_checks_raw_size_before_stripping(
     monkeypatch.setenv("SOULMAP_MAX_INPUT_BYTES", "10")
     monkeypatch.setattr("sys.stdin", io.StringIO((" " * 20) + '{"a":1}'))
 
-    with pytest.raises(ValueError, match=r"Input too large"):
+    with pytest.raises(ValueError, match=r"Input exceeds the configured size limit"):
         read_stdin_json(strip=True)
 
 
@@ -109,7 +109,7 @@ def test_read_stdin_json_value_checks_raw_size_before_stripping(
     monkeypatch.setenv("SOULMAP_MAX_INPUT_BYTES", "10")
     monkeypatch.setattr("sys.stdin", io.StringIO((" " * 20) + "[1]"))
 
-    with pytest.raises(ValueError, match=r"Input too large"):
+    with pytest.raises(ValueError, match=r"Input exceeds the configured size limit"):
         read_stdin_json_value(strip=True)
 
 
