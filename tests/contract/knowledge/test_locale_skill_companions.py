@@ -48,7 +48,7 @@ NOT_PRIMARY_FRAMEWORK_TERMS = {
 }
 RELATIONSHIP_NEEDS_SUPPORT_TERMS = {
     "vi": "không có nghĩa người dùng phải tự đáp ứng thay cho sự quan tâm",
-    "es": "no significa que la persona deba satisfacérsela por sí misma en lugar de recibir cuidado",
+    "es": "ni significa que la persona tenga que satisfacerla por sí misma en lugar de recibir el cuidado",
     "fr": "ne signifie pas que la personne doive y répondre seule au lieu de recevoir l'attention",
     "zh": "不意味着用户必须自行满足这些需要来取代他人的关心",
 }
