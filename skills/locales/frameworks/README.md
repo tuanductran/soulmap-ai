@@ -17,8 +17,8 @@ These files provide concise, source-aligned framework guidance in the user's res
 4. Do not load all framework sections or all locale files. Do not treat these summaries as translations of detector signals, question banks, or specialist resources.
 5. If a translation is incomplete or appears to conflict with English, follow the English source and preserve every safety and autonomy invariant.
 
-## Phase 2 coverage
+## Phase 2 and Phase 3 coverage
 
-The current localized summaries cover four high-priority frameworks: Grief, Existential, Inner Parts, and Life Direction. The remaining framework Skills and specialist knowledge are still English-only. Overall localized semantic coverage remains **partial**.
+Phase 2 covers Grief, Existential, Inner Parts, and Life Direction. Phase 3 adds Soulmate Longing and Partnership Patterns, two distinct primary frameworks in the canonical priority hierarchy. The summaries do not localize the general relationship-reflection guide, detector signals, question banks, or specialist resources. Other framework Skills and specialist knowledge remain English-only. Overall localized semantic coverage remains **partial**.
 
-The summaries deliberately omit English detector phrase inventories. Those are not executable multilingual detectors and are not translated by this phase.
+The summaries deliberately omit English detector phrase inventories. They are not executable multilingual detectors.
