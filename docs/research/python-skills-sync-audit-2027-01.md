@@ -188,7 +188,6 @@ The current-main comparison does not show Python/Skills semantic drift requiring
 
 This verification is structural and source-backed. It does not claim a human linguistic review of every localized sentence, comprehensive detector phrase coverage, or verification of the external LLM host.
 
-
 ## Current-main delta verification (2027-01-02, after PR #1185)
 
 **Verified main commit:** `2525b77b89304f824bb8f1ee75b1793007342955`.  
