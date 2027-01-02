@@ -161,7 +161,7 @@ when a concrete knowledge gap is demonstrated by research, evaluation, user need
 maintainer decision.
 
 The initial localized-Skills sequence (Phases 1-4) is complete and recorded in
-[ MILESTONES.md ](MILESTONES.md). It provides cross-cutting companions and concise
+[MILESTONES.md](MILESTONES.md). It provides cross-cutting companions and concise
 source-aligned summaries for selected frameworks and the Relationship Reflection
 supporting guide in vi, es, fr, and Simplified Chinese (zh). English remains canonical;
 all localized summaries supplement, never replace, their full English sources. Overall
