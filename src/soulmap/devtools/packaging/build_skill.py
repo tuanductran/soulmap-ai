@@ -11,23 +11,22 @@ import zipfile
 from pathlib import Path
 
 from soulmap.devtools.checks.skills_boundary import audit as audit_shipped_content
-from soulmap.devtools.packaging.members import is_ignored as _is_ignored
-from soulmap.devtools.packaging.members import is_safe_member_path, source_paths
-from soulmap.devtools.packaging.members import load_distignore as _load_distignore
+from soulmap.devtools.packaging.members import is_safe_member_path, source_members
 from soulmap.devtools.support.repo import REPO_ROOT
 
 
 def _iter_inputs(repo_root: Path) -> list[Path]:
     """Return files shared by the ZIP and .skill archives."""
-    return source_paths(repo_root, include_plugin=False)
+    members = source_members(repo_root, include_plugin=False)
+    return [repo_root / name for name in sorted(members)]
 
 
 def _iter_claude_plugin_inputs(repo_root: Path) -> list[Path]:
     """Return plugin files preserved only in the .skill archive."""
     return [
-        path
-        for path in source_paths(repo_root, include_plugin=True)
-        if path.relative_to(repo_root).as_posix().startswith(".claude-plugin/")
+        repo_root / name
+        for name in sorted(source_members(repo_root, include_plugin=True))
+        if name.startswith(".claude-plugin/")
     ]
 
 
@@ -66,8 +65,12 @@ def _build_archive(
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / output_name
 
-    patterns = _load_distignore(repo_root)
     inputs = _iter_inputs(repo_root)
+    has_shipped_skills = any(
+        path.relative_to(repo_root).as_posix().startswith("skills/") for path in inputs
+    )
+    if not has_shipped_skills:
+        raise ValueError(".distignore excludes every source file under skills/")
     if include_claude_plugin:
         _assert_single_skill_entrypoint(repo_root)
         inputs = sorted(set(inputs + _iter_claude_plugin_inputs(repo_root)))
@@ -75,8 +78,6 @@ def _build_archive(
     with zipfile.ZipFile(out_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for path in inputs:
             relative = path.relative_to(repo_root).as_posix()
-            if _is_ignored(relative, patterns):
-                continue
             if not is_safe_member_path(relative):
                 raise ValueError(f"Unsafe package source path: {relative}")
             archive.write(path, arcname=relative)

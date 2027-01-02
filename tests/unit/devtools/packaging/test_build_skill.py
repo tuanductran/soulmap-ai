@@ -11,7 +11,11 @@ from soulmap import cli as cli_tool
 from soulmap.devtools.checks.skills_boundary import audit_markdown, audit_text
 from soulmap.devtools.packaging import build_skill as build_tool
 from soulmap.devtools.packaging import dev as dev_tool
-from soulmap.devtools.packaging.members import is_safe_member_path
+from soulmap.devtools.packaging.members import (
+    is_ignored,
+    is_safe_member_path,
+    load_distignore,
+)
 
 
 def _write(root: Path, relative_path: str, content: str = "content\n") -> Path:
@@ -29,7 +33,7 @@ def _archive_names(path: Path) -> set[str]:
 def test_distignore_loader_handles_missing_comments_and_patterns(
     tmp_path: Path,
 ) -> None:
-    assert build_tool._load_distignore(tmp_path) == []
+    assert load_distignore(tmp_path) == []
 
     _write(
         tmp_path,
@@ -37,17 +41,16 @@ def test_distignore_loader_handles_missing_comments_and_patterns(
         "# internal files\n\nskills/private.md\n*.tmp\n.claude-plugin/README.md\n",
     )
 
-    assert build_tool._load_distignore(tmp_path) == [
+    assert load_distignore(tmp_path) == [
         "skills/private.md",
         "*.tmp",
         ".claude-plugin/README.md",
     ]
-    assert build_tool._is_ignored("skills/private.md", ["skills/private.md"])
-    assert build_tool._is_ignored("notes.tmp", ["*.tmp"])
-    assert build_tool._is_ignored(
-        ".claude-plugin/README.md", [".claude-plugin/README.md"]
-    )
-    assert not build_tool._is_ignored("skills/public.md", ["*.tmp"])
+    assert is_ignored("skills/private.md", ["skills/private.md"])
+    assert is_ignored("notes.tmp", ["*.tmp"])
+    assert is_ignored(".claude-plugin/README.md", [".claude-plugin/README.md"])
+    assert not is_ignored("skills/public.md", ["*.tmp"])
+    assert not is_ignored("skills/private.md", ["SKILLS/private.md"])
 
 
 def _create_source_tree(root: Path) -> set[str]:
@@ -83,6 +86,17 @@ def _create_source_tree(root: Path) -> set[str]:
         "skills/private.md\n.claude-plugin/README.md\n",
     )
     return {"LICENSE", "SOULMAP.md", "SKILL.md", "skills/public.md"}
+
+
+def test_build_fails_when_distignore_excludes_every_skill_source(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _create_source_tree(tmp_path)
+    (tmp_path / ".distignore").write_text("skills/*\n", encoding="utf-8")
+    monkeypatch.setattr(build_tool, "audit_shipped_content", lambda _root: [])
+
+    with pytest.raises(ValueError, match="excludes every source file under skills/"):
+        build_tool.build_zip(tmp_path)
 
 
 def test_build_archives_respect_shipped_and_skill_only_boundaries(
@@ -208,6 +222,7 @@ def test_dev_rejects_unsafe_archive_member_paths(tmp_path: Path) -> None:
 
 def test_build_zip_replaces_an_existing_archive(tmp_path: Path) -> None:
     _write(tmp_path, "LICENSE")
+    _write(tmp_path, "skills/example.md")
     first_archive = build_tool.build_zip(tmp_path)
     first_archive.write_text("not a zip", encoding="utf-8")
 
@@ -215,7 +230,7 @@ def test_build_zip_replaces_an_existing_archive(tmp_path: Path) -> None:
 
     assert rebuilt_archive == first_archive
     assert zipfile.is_zipfile(rebuilt_archive)
-    assert _archive_names(rebuilt_archive) == {"LICENSE"}
+    assert _archive_names(rebuilt_archive) == {"LICENSE", "skills/example.md"}
 
 
 def test_dev_rejects_archive_content_that_differs_from_source(tmp_path: Path) -> None:
@@ -571,6 +586,7 @@ def test_build_skips_ignored_backslash_source_before_path_validation(
     _write(tmp_path, "LICENSE")
     _write(tmp_path, "SOULMAP.md")
     _write(tmp_path, "SKILL.md")
+    _write(tmp_path, "skills/kept.md")
     _write(tmp_path, "skills/ignored\\name.md")
     (tmp_path / ".distignore").write_text("skills/ignored\\name.md\n", encoding="utf-8")
     monkeypatch.setattr(build_tool, "audit_shipped_content", lambda _root: [])
@@ -578,4 +594,5 @@ def test_build_skips_ignored_backslash_source_before_path_validation(
     archive_path = build_tool.build_zip(tmp_path)
 
     with zipfile.ZipFile(archive_path) as archive:
+        assert "skills/kept.md" in archive.namelist()
         assert "skills/ignored\\name.md" not in archive.namelist()

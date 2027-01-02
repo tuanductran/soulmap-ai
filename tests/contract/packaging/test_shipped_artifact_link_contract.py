@@ -16,16 +16,15 @@ absent is correct content; linking to it is the defect. A substring rule cannot
 tell those apart, and would have to either fail on correct prose or carry a
 per-file exemption.
 
-The shipped set comes from the packager's own `_iter_inputs`, so this follows
-the real boundary rather than restating it. If the packager starts shipping
-another file, that file is checked here automatically.
+The shipped set comes from the canonical `source_members` contract, including
+`.distignore` exclusions, so the link audit follows the exact artifact boundary.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from soulmap.devtools.packaging.build_skill import _iter_inputs
+from soulmap.devtools.packaging.members import source_members
 from soulmap.devtools.support.markdown import (
     is_external_markdown_target,
     iter_markdown_references,
@@ -37,7 +36,7 @@ from soulmap.devtools.support.repo import REPO_ROOT
 
 def _shipped_relative_paths(repo_root: Path = REPO_ROOT) -> set[str]:
     """Return every shipped file as a POSIX path relative to the repo root."""
-    return {path.relative_to(repo_root).as_posix() for path in _iter_inputs(repo_root)}
+    return source_members(repo_root, include_plugin=False)
 
 
 def _shipped_directories(files: set[str]) -> set[str]:
@@ -127,21 +126,23 @@ def test_shipped_link_audit_parses_reference_links_and_nested_destinations(
         "# Skill\n\n"
         "[Guide][guide]\n"
         "[Missing][missing]\n"
-        "[Nested](skills/assets/logo_(dark).png)\n"
-        "![Absent](skills/assets/missing_(dark).png)\n\n"
+        "[Nested](skills/assets/logo_(dark).md)\n"
+        "![Absent](skills/assets/missing_(dark).md)\n\n"
         "[guide]: skills/guide.md\n"
         "[missing]: skills/not-present.md\n",
         encoding="utf-8",
     )
     (tmp_path / "skills" / "assets").mkdir(parents=True)
     (tmp_path / "skills" / "guide.md").write_text("# Guide\n", encoding="utf-8")
-    (tmp_path / "skills" / "assets" / "logo_(dark).png").write_bytes(b"image")
+    (tmp_path / "skills" / "assets" / "logo_(dark).md").write_text(
+        "# Placeholder\n", encoding="utf-8"
+    )
 
     findings = _broken_links(tmp_path)
 
     assert len(findings) == 2
     assert any("skills/not-present.md" in finding for finding in findings)
-    assert any("missing_(dark).png" in finding for finding in findings)
+    assert any("missing_(dark).md" in finding for finding in findings)
 
 
 def test_shipped_link_audit_rejects_targets_that_escape_package_root(
