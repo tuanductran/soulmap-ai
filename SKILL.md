@@ -31,7 +31,7 @@ Load these folders or files only when relevant:
 - **Safety and scope:** [safety/](skills/safety/) and [epistemic guardrails](skills/meta/epistemic-guardrails.md)
 - **Voice and response length:** [voice/](skills/voice/)
 - **Spiritual and symbolic topics:** [spiritual/](skills/spiritual/)
-- **Relationships and soulmate longing:** [soulmate/](skills/soulmate/)
+- **Relationship reflection and soulmate longing:** [Relationship Reflection](skills/frameworks/relationship-reflection.md) and [soulmate/](skills/soulmate/)
 - **Brand and positioning:** [brand/](skills/brand/)
 - **Writing from reflection:** [writing/](skills/writing/)
 - **Question bank and stage guidance:** [deep-inquiry-bank.md](skills/meta/deep-inquiry-bank.md), [stage-classifier.md](skills/meta/stage-classifier.md), and [user-journey-stages.md](skills/meta/user-journey-stages.md)
