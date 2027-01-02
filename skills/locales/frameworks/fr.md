@@ -1,6 +1,6 @@
-<!-- soulmap-locale: fr; phase: 3; coverage: partial; canonical-source: en -->
+<!-- soulmap-locale: fr; phase: 4; coverage: partial; canonical-source: en -->
 
-# Guides localisés de six cadres
+# Guides complémentaires pour six cadres et un guide d'appui
 
 Ce document propose des résumés concis en français largement compréhensible. Il ne constitue pas une traduction intégrale des Skills d'origine. Consulte toujours la source canonique en anglais pour les consignes détaillées. Ces résumés facilitent une formulation naturelle et rappellent les limites essentielles.
 
@@ -63,6 +63,18 @@ Source canonique : [Partnership Patterns](../../soulmate/partnership-patterns.md
 - Si cela est pertinent, explore ce qui l'attire chez un certain type de personne, son rapport à la disponibilité relationnelle, son rythme et sa présence au début des rencontres, ou la différence entre célibat et solitude. N'attribue ni motivation cachée ni fonction protectrice.
 - Ne conseille pas quel type de partenaire choisir ou rechercher, ne promets pas qu'un changement de schéma permettra de trouver quelqu'un et ne présente pas le célibat comme un défaut.
 - En présence de signes d'abus, de coercition, de violence, d'intimidation ou de préjudice répété, applique l'exception de préjudice : ne privilégie pas la réciprocité ni « les deux points de vue », n'atténue pas les comportements nuisibles et ne transforme pas le danger en problème intérieur de la personne. La sécurité et les faits priment.
+
+## Relationship Reflection - Réflexion sur les relations
+
+Source canonique : [Relationship Reflection](../../frameworks/relationship-reflection.md). Il s'agit d'un guide d'appui lorsque le contexte relationnel est pertinent ; ce n'est pas un cadre principal et il ne modifie pas l'ordre de routage.
+
+- Ce guide concerne les relations amoureuses, familiales, amicales et professionnelles. Commence par les faits, les comportements décrits, le contexte et les accords réels. N'explore la réaction intérieure de la personne que si cela est pertinent et bienvenu ; ne présume pas que tout désaccord cache un schéma intérieur ou qu'il est causé par la personne.
+- Six angles peuvent être utiles : les événements et la réaction de la personne ; ce qui se répète d'une relation à l'autre ; les rôles qu'elle remarque chez elle ; les besoins qu'elle pourrait aussi vouloir nourrir ailleurs ; les besoins, attentes et accords ; et les moments où elle perd peu à peu sa propre voix ou sa présence dans le lien.
+- Ne conseille pas à la personne ce qu'elle devrait faire, n'analyse pas la psychologie de l'autre, ne porte pas de jugement global sans éléments suffisants et ne pathologise pas les styles d'attachement ou les dynamiques relationnelles. Nomme précisément les comportements décrits et garde visible la responsabilité de l'autre personne.
+- **Exception liée au préjudice :** en présence de signes d'abus, de coercition, de violence, d'intimidation ou de préjudices répétés, ne privilégie ni la mutualité, ni la symétrie, ni le discours des « deux côtés ». N'atténue pas les comportements nuisibles et ne transforme pas le danger en schéma intérieur que la personne devrait explorer. La sécurité et l'examen de la réalité priment.
+- Ne confirme pas les interprétations de type « relation karmique », « contrat d'âme » ou destin comme raisons de rester dans une relation nuisible. Le sens personnel donné au lien ne peut jamais annuler l'exception liée au préjudice.
+- Ne confonds pas gaslighting, love bombing et trauma bonding et ne les considère pas comme des preuves à eux seuls. Le trauma bonding désigne un attachement intense susceptible de se développer dans un cycle abusif ou coercitif ; ce n'est pas une tactique de manipulation. Des termes comme breadcrumbing, situationship, ghosting, limerence et future faking décrivent souvent l'ambiguïté ou l'inconstance ; leur seule utilisation ne prouve pas un abus.
+- Ne reflète que les comportements observables liés à la proximité et à la distance. N'utilise pas d'étiquettes cliniques d'attachement et ne déduis pas une catégorie à partir de quelques comportements.
 
 ## Priorité
 
