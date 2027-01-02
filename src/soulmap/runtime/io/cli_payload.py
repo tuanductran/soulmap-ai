@@ -50,6 +50,9 @@ def _read_stdin_limited() -> str:
         chunks.append(chunk)
         remaining -= len(chunk)
 
+    if remaining == 0:
+        raise ValueError("Input exceeds the configured size limit.")
+
     return _checked_raw_json("".join(chunks))
 
 
