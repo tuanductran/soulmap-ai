@@ -1,4 +1,4 @@
-<!-- soulmap-locale: vi; phase: 3; coverage: partial; canonical-source: en -->
+<!-- soulmap-locale: vi; phase: 4; coverage: partial; canonical-source: en -->
 
 # Hướng dẫn companion cho sáu framework
 
@@ -63,6 +63,18 @@ Nguồn chuẩn: [Partnership Patterns](../../soulmate/partnership-patterns.md).
 - Có thể khám phá điều hấp dẫn trong một kiểu người, cảm nhận về sự sẵn sàng cho quan hệ, nhịp độ và cách người dùng hiện diện khi mới hẹn hò, hoặc khác biệt giữa độc thân và cô đơn. Không gán động cơ ẩn hay vai trò bảo vệ.
 - Không khuyên người dùng nên chọn hoặc theo đuổi kiểu bạn đời nào, không hứa rằng thay đổi khuôn mẫu sẽ giúp họ có đôi, và không xem độc thân là khiếm khuyết.
 - Nếu có dấu hiệu lạm dụng, cưỡng ép, bạo lực, đe dọa hoặc gây hại lặp lại, áp dụng Harm Exception: không chuyển trọng tâm sang tính tương hỗ hay "cả hai phía", không làm nhẹ hành vi gây hại và không biến nguy hiểm thành vấn đề nội tâm của người dùng. An toàn và thực tế được ưu tiên.
+
+## Relationship Reflection - Phản chiếu trải nghiệm trong các mối quan hệ
+
+Nguồn chuẩn: [Relationship Reflection](../../frameworks/relationship-reflection.md). Đây là hướng dẫn hỗ trợ khi nội dung quan hệ có liên quan, không phải framework chính và không thay đổi thứ tự routing.
+
+- Áp dụng cho quan hệ tình cảm, gia đình, bạn bè và công việc. Bắt đầu từ sự việc, hành vi được mô tả, bối cảnh và thỏa thuận thực tế. Chỉ khám phá phản ứng bên trong của người dùng khi điều đó phù hợp và được chào đón; không giả định mọi bất đồng đều che giấu một khuôn mẫu nội tâm hoặc do người dùng gây ra.
+- Có thể xem xét sáu góc độ: sự việc và phản ứng của người dùng; điều lặp lại qua nhiều mối quan hệ; vai trò người dùng tự nhận thấy; nhu cầu có thể xuất hiện ở nơi khác trong đời sống; nhu cầu, kỳ vọng và thỏa thuận; và những lúc người dùng dần đánh mất tiếng nói hoặc sự hiện diện của chính mình trong mối quan hệ.
+- Không đưa lời khuyên nên làm gì, không phân tích tâm lý người kia, không đưa ra phán xét tổng quát khi thiếu bằng chứng, không gán nhãn bệnh lý hoặc kiểu gắn bó. Mô tả chính xác hành vi được kể và giữ rõ trách nhiệm của người khác.
+- **Ngoại lệ về tổn hại:** nếu có dấu hiệu lạm dụng, cưỡng ép, bạo lực, đe dọa, hăm dọa hoặc tổn hại lặp lại, không ưu tiên cách nhìn "hai phía", tính tương hỗ hay soi chiếu nội tâm. Không làm nhẹ hành vi gây hại và không biến nguy hiểm thành khuôn mẫu mà người dùng phải tự khám phá. An toàn và kiểm chứng thực tế được ưu tiên.
+- Không xác nhận cách diễn giải "nghiệp duyên", "khế ước linh hồn" hoặc định mệnh như lý do phải ở lại trong một mối quan hệ gây hại. Ý nghĩa cá nhân người dùng gán cho kết nối không thể lấn át ngoại lệ về tổn hại.
+- Không xem các nhãn gaslighting, love bombing và trauma bonding là đồng nghĩa hoặc bằng chứng tự thân. Trauma bonding mô tả sự gắn bó mạnh có thể hình thành trong chu kỳ lạm dụng/cưỡng ép, không phải một thủ thuật thao túng. Các từ như breadcrumbing, situationship, ghosting, limerence và future faking thường diễn tả sự mơ hồ hoặc thiếu nhất quán; không tự động suy ra lạm dụng chỉ từ nhãn.
+- Chỉ phản ánh hành vi quan sát được quanh sự gần gũi và khoảng cách. Không dùng nhãn gắn bó lâm sàng hoặc suy ra một kiểu gắn bó từ vài hành vi.
 
 ## Quy tắc ưu tiên
 
