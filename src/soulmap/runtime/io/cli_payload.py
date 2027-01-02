@@ -9,19 +9,24 @@ import sys
 JsonValue = dict[str, object] | list[object]
 
 
+def _max_input_bytes() -> int:
+    """Return the configured maximum UTF-8 input size."""
+    max_bytes_env = os.getenv("SOULMAP_MAX_INPUT_BYTES", "").strip()
+    if not max_bytes_env:
+        return 200_000
+
+    try:
+        return int(max_bytes_env)
+    except ValueError:
+        raise ValueError("SOULMAP_MAX_INPUT_BYTES must be an integer.") from None
+
+
 def _checked_raw_json(raw: str) -> str:
     """Validate raw stdin size and environment-based byte limits."""
     if not raw:
         raise ValueError("No input provided.")
 
-    max_bytes_env = os.getenv("SOULMAP_MAX_INPUT_BYTES", "").strip()
-    max_bytes = 200_000
-    if max_bytes_env:
-        try:
-            max_bytes = int(max_bytes_env)
-        except ValueError:
-            raise ValueError("SOULMAP_MAX_INPUT_BYTES must be an integer.") from None
-
+    max_bytes = _max_input_bytes()
     raw_bytes = raw.encode("utf-8")
     if len(raw_bytes) > max_bytes:
         raise ValueError(
@@ -29,6 +34,23 @@ def _checked_raw_json(raw: str) -> str:
         )
 
     return raw
+
+
+def _read_stdin_limited() -> str:
+    """Read at most the configured input limit plus one text character."""
+    max_bytes = _max_input_bytes()
+    max_chars = max(0, max_bytes) + 1
+    chunks: list[str] = []
+    remaining = max_chars
+
+    while remaining:
+        chunk = sys.stdin.read(remaining)
+        if not chunk:
+            break
+        chunks.append(chunk)
+        remaining -= len(chunk)
+
+    return _checked_raw_json("".join(chunks))
 
 
 def parse_json_object(raw: str) -> dict[str, object]:
@@ -63,15 +85,13 @@ def parse_json_value(raw: str) -> JsonValue:
 
 def read_stdin_json(*, strip: bool = False) -> dict[str, object]:
     """Read stdin and parse it as a JSON object payload."""
-    raw = sys.stdin.read()
-    _checked_raw_json(raw)
+    raw = _read_stdin_limited()
     return parse_json_object(raw.strip() if strip else raw)
 
 
 def read_stdin_json_value(*, strip: bool = False) -> JsonValue:
     """Read stdin and parse it as a JSON object-or-array payload."""
-    raw = sys.stdin.read()
-    _checked_raw_json(raw)
+    raw = _read_stdin_limited()
     return parse_json_value(raw.strip() if strip else raw)
 
 
