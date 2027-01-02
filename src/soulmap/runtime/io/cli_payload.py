@@ -64,12 +64,14 @@ def parse_json_value(raw: str) -> JsonValue:
 def read_stdin_json(*, strip: bool = False) -> dict[str, object]:
     """Read stdin and parse it as a JSON object payload."""
     raw = sys.stdin.read()
+    _checked_raw_json(raw)
     return parse_json_object(raw.strip() if strip else raw)
 
 
 def read_stdin_json_value(*, strip: bool = False) -> JsonValue:
     """Read stdin and parse it as a JSON object-or-array payload."""
     raw = sys.stdin.read()
+    _checked_raw_json(raw)
     return parse_json_value(raw.strip() if strip else raw)
 
 
