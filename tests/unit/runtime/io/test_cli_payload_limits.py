@@ -292,7 +292,11 @@ def test_require_message_list_rejects_non_list_payload() -> None:
     [
         pytest.param(resource_sanitizer_main, False, id="resource-sanitizer"),
         pytest.param(response_contract_main, False, id="response-contract"),
-        pytest.param(response_safety_contract_main, False, id="response-safety-contract"),
+        pytest.param(
+            response_safety_contract_main,
+            False,
+            id="response-safety-contract",
+        ),
         pytest.param(dependency_detector_main, True, id="dependency-detector"),
     ],
 )
@@ -325,7 +329,6 @@ def test_read_stdin_text_preserves_empty_input_for_callers(
     """Raw bounded readers preserve the dependency CLI's empty-input contract."""
     monkeypatch.setattr("sys.stdin", io.StringIO(""))
     assert read_stdin_text(strip=True) == ""
-
 
 
 def test_dependency_detector_cli_preserves_empty_input_no_data(
