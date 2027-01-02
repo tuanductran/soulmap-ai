@@ -4,11 +4,10 @@ from __future__ import annotations
 
 import json
 import re
-import sys
 from collections.abc import Mapping
 
 from soulmap.runtime.io.cli_payload import (
-    parse_json_object,
+    read_stdin_json,
     require_dict_field,
     require_str_field,
 )
