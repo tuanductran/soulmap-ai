@@ -7,6 +7,7 @@ import os
 import sys
 
 JsonValue = dict[str, object] | list[object]
+_STDIN_READ_CHUNK_SIZE = 64 * 1024
 
 
 def _max_input_bytes() -> int:
@@ -44,7 +45,7 @@ def _read_stdin_limited() -> str:
     remaining = max_chars
 
     while remaining:
-        chunk = sys.stdin.read(remaining)
+        chunk = sys.stdin.read(min(remaining, _STDIN_READ_CHUNK_SIZE))
         if not chunk:
             break
         chunks.append(chunk)
