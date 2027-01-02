@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import io
+import json
 import sys
 from collections.abc import Callable
 
@@ -286,7 +287,6 @@ def test_require_message_list_rejects_non_list_payload() -> None:
         require_message_list("not-a-list", "messages")
 
 
-
 @pytest.mark.parametrize(
     ("cli_main", "handles_input_error"),
     [
@@ -311,7 +311,9 @@ def test_runtime_cli_entrypoints_bound_stdin_reads(
             cli_main()
         assert error.value.code == 1
     else:
-        with pytest.raises(ValueError, match="Input exceeds the configured size limit"):
+        with pytest.raises(
+            ValueError, match="Input exceeds the configured size limit"
+        ):
             cli_main()
 
     assert stream.read_sizes
@@ -325,3 +327,15 @@ def test_read_stdin_text_preserves_empty_input_for_callers(
     """Raw bounded readers preserve the dependency CLI's empty-input contract."""
     monkeypatch.setattr("sys.stdin", io.StringIO(""))
     assert read_stdin_text(strip=True) == ""
+
+
+
+def test_dependency_detector_cli_preserves_empty_input_no_data(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The bounded reader must not change the detector's empty-input response."""
+    monkeypatch.setattr("sys.stdin", io.StringIO(""))
+
+    assert dependency_detector_main() == 0
+    assert json.loads(capsys.readouterr().out)["level"] == "NO_DATA"
