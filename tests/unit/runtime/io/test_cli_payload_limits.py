@@ -60,7 +60,7 @@ class _TrackingStringIO(io.StringIO):
         super().__init__(value)
         self.read_sizes: list[int] = []
 
-    def read(self, size: int = -1) -> str:
+    def read(self, size: int | None = -1) -> str:
         self.read_sizes.append(size)
         return super().read(size)
 
