@@ -65,7 +65,7 @@ def test_locale_index_links_each_companion() -> None:
         assert f"]({code}.md)" in index
 
 
-def test_phase_two_framework_companion_set_is_explicit_and_complete() -> None:
+def test_phase_two_and_three_framework_companion_set_is_explicit_and_complete() -> None:
     actual = {
         path.stem
         for path in FRAMEWORK_LOCALE_ROOT.glob("*.md")
