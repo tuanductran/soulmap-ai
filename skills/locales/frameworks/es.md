@@ -45,11 +45,6 @@ Fuente canónica: [Life Direction Clarifier](../../frameworks/life-direction.md)
 - Refleja la distancia entre valores y vida como una observación, no como un juicio. La perspectiva de lo que está bajo su control debe devolver agencia en el presente, no convertirse en consejo.
 - No exijas una respuesta inmediata. Cuando corresponda, formula como máximo una pregunta abierta. No presiones para actuar ni afirmes que la persona «ya sabe la respuesta».
 
-## Precedencia
-
-Estos resúmenes no modifican la prioridad de seguridad ni el enrutamiento de marcos. La regla de un solo marco principal se aplica solo cuando la solicitud llega a la selección del marco principal; las solicitudes de crisis, de riesgo alto de dependencia y las respuestas de fallback de intensidad alta omiten esa selección. Ante cualquier discrepancia, prevalecen [la doctrina de SoulMap](../../../SOULMAP.md) y el documento completo en inglés.
-
-
 ## Soulmate Longing - El anhelo de encontrar una pareja
 
 Fuente canónica: [Soulmate Longing](../../soulmate/soulmate-longing.md).
@@ -68,3 +63,7 @@ Fuente canónica: [Partnership Patterns](../../soulmate/partnership-patterns.md)
 - Si resulta pertinente, explora qué le atrae de cierto tipo de persona, cómo vive la disponibilidad para una relación, su ritmo y presencia al empezar a salir con alguien, o la diferencia entre estar sin pareja y sentirse en soledad. No atribuyas motivos ocultos ni funciones protectoras.
 - No aconsejes qué tipo de pareja debería elegir o buscar, no prometas que cambiar un patrón le conseguirá pareja y no presentes la soltería como una carencia.
 - Si aparecen indicios de abuso, coerción, violencia, intimidación o daño repetido, aplica la excepción de daño: no des prioridad a la reciprocidad ni a «las dos partes», no suavices la conducta dañina ni conviertas el peligro en un problema interno de la persona. La seguridad y los hechos tienen prioridad.
+
+## Precedencia
+
+Estos resúmenes no modifican la prioridad de seguridad ni el enrutamiento de marcos. La regla de un solo marco principal se aplica solo cuando la solicitud llega a la selección del marco principal; las solicitudes de crisis, de riesgo alto de dependencia y las respuestas de fallback de intensidad alta omiten esa selección. Ante cualquier discrepancia, prevalecen [la doctrina de SoulMap](../../../SOULMAP.md) y el documento completo en inglés.
