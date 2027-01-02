@@ -163,10 +163,13 @@ maintainer decision.
 Continue the staged localized-Skills work from the English canonical source. Phase 1
 provides cross-cutting companions for vi, es, fr, and Simplified Chinese (zh). Phase 2
 adds concise source-aligned summaries for Grief, Existential, Inner Parts, and Life
-Direction in all four languages. These summaries supplement, but do not replace, the
-full English framework sources. Remaining frameworks, specialist knowledge, question
-banks, and runtime surfaces still require separate work. Preserve idiomatic language
-and safety invariants, and keep the capability matrix explicit about remaining gaps.
+Direction. Phase 3 adds Soulmate Longing and Partnership Patterns. Phase 4 adds
+Relationship Reflection as a supporting guide for romantic, family, friendship, and
+work contexts; it is not a primary framework and does not alter routing. All summaries
+supplement, but do not replace, their full English sources. Remaining frameworks,
+specialist knowledge, question banks, and runtime surfaces still require separate work.
+Preserve idiomatic language and safety invariants, and keep the capability matrix explicit
+about remaining gaps.
 
 Any new framework must preserve the existing knowledge-first model and reuse the shared
 routing, template, question-bank, and safety infrastructure rather than creating a
