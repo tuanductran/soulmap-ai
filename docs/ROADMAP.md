@@ -6,7 +6,7 @@
 > **Status:** Actively maintained
 > **Latest published release:** v0.16.0, published 2026-12-03.
 > **Repository baseline reviewed:** `main` as of 2027-01-02.
-> **Baseline commit:** `437a5a1e05ef4fe95b621ff371083f1f20c4fd0f`.
+> **Baseline commit:** `3a6e013fcc09f9bb40c1cde2e3333b170e47b113`.
 
 This document is the **living roadmap** for SoulMap AI. It describes work that is still
 planned, conditional, or intentionally deferred. Completed phases and historical outcomes
@@ -160,16 +160,15 @@ New frameworks, content, routing, or orchestration changes should enter the road
 when a concrete knowledge gap is demonstrated by research, evaluation, user need, or a
 maintainer decision.
 
-Continue the staged localized-Skills work from the English canonical source. Phase 1
-provides cross-cutting companions for vi, es, fr, and Simplified Chinese (zh). Phase 2
-adds concise source-aligned summaries for Grief, Existential, Inner Parts, and Life
-Direction. Phase 3 adds Soulmate Longing and Partnership Patterns. Phase 4 adds
-Relationship Reflection as a supporting guide for romantic, family, friendship, and
-work contexts; it is not a primary framework and does not alter routing. All summaries
-supplement, but do not replace, their full English sources. Remaining frameworks,
-specialist knowledge, question banks, and runtime surfaces still require separate work.
-Preserve idiomatic language and safety invariants, and keep the capability matrix explicit
-about remaining gaps.
+The initial localized-Skills sequence (Phases 1-4) is complete and recorded in
+[MILESTONES.md](MILESTONES.md). It provides cross-cutting companions and concise
+source-aligned summaries for selected frameworks and the Relationship Reflection
+supporting guide in vi, es, fr, and Simplified Chinese (zh). English remains canonical;
+all localized summaries supplement, never replace, their full English sources. Overall
+semantic coverage remains partial. Further localization is demand-driven: identify a
+concrete gap through research, evaluation, user need, or a maintainer decision before
+selecting another framework or specialist source. Keep the capability matrix explicit
+about semantic and deterministic-runtime boundaries.
 
 Any new framework must preserve the existing knowledge-first model and reuse the shared
 routing, template, question-bank, and safety infrastructure rather than creating a
