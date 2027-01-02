@@ -5,12 +5,23 @@ import sys
 
 import pytest
 
+from soulmap.runtime.detectors.dependency_detector import (
+    main as dependency_detector_main,
+)
+from soulmap.runtime.guards.resource_sanitizer import (
+    main as resource_sanitizer_main,
+)
+from soulmap.runtime.guards.response_contract import main as response_contract_main
+from soulmap.runtime.guards.response_safety_contract import (
+    main as response_safety_contract_main,
+)
 from soulmap.runtime.io.cli_payload import (
     parse_json_object,
     parse_json_value,
     print_json_error,
     read_stdin_json,
     read_stdin_json_value,
+    read_stdin_text,
     require_dict_field,
     require_list_field,
     require_message_history_fields,
@@ -272,3 +283,44 @@ def test_require_message_list_normalizes_top_level_array_payload() -> None:
 def test_require_message_list_rejects_non_list_payload() -> None:
     with pytest.raises(ValueError, match="Field 'messages' must be a list"):
         require_message_list("not-a-list", "messages")
+
+
+
+@pytest.mark.parametrize(
+    ("cli_main", "handles_input_error"),
+    [
+        pytest.param(resource_sanitizer_main, False, id="resource-sanitizer"),
+        pytest.param(response_contract_main, False, id="response-contract"),
+        pytest.param(response_safety_contract_main, False, id="response-safety-contract"),
+        pytest.param(dependency_detector_main, True, id="dependency-detector"),
+    ],
+)
+def test_runtime_cli_entrypoints_bound_stdin_reads(
+    monkeypatch: pytest.MonkeyPatch,
+    cli_main: object,
+    handles_input_error: bool,
+) -> None:
+    """Every runtime JSON CLI must share the bounded stdin reader."""
+    monkeypatch.setenv("SOULMAP_MAX_INPUT_BYTES", "10")
+    stream = _TrackingStringIO('{"payload":"' + ("x" * 100_000) + '"}')
+    monkeypatch.setattr("sys.stdin", stream)
+
+    if handles_input_error:
+        with pytest.raises(SystemExit) as error:
+            cli_main()  # type: ignore[operator]
+        assert error.value.code == 1
+    else:
+        with pytest.raises(ValueError, match="Input exceeds the configured size limit"):
+            cli_main()  # type: ignore[operator]
+
+    assert stream.read_sizes
+    assert all(0 < size <= 11 for size in stream.read_sizes)
+    assert sum(stream.read_sizes) <= 11
+
+
+def test_read_stdin_text_preserves_empty_input_for_callers(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Raw bounded readers preserve the dependency CLI's empty-input contract."""
+    monkeypatch.setattr("sys.stdin", io.StringIO(""))
+    assert read_stdin_text(strip=True) == ""
