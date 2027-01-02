@@ -5,8 +5,8 @@
 > **License:** MIT
 > **Status:** Actively maintained
 > **Latest published release:** v0.16.0, published 2026-12-03.
-> **Repository baseline reviewed:** `main` as of 2027-01-01.
-> **Baseline commit:** `4bf896a145ae9955382036c1d51133af4f2b4d2f`.
+> **Repository baseline reviewed:** `main` as of 2027-01-02.
+> **Baseline commit:** `437a5a1e05ef4fe95b621ff371083f1f20c4fd0f`.
 
 This document is the **living roadmap** for SoulMap AI. It describes work that is still
 planned, conditional, or intentionally deferred. Completed phases and historical outcomes
