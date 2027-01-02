@@ -1,6 +1,6 @@
 <!-- soulmap-locale: es; phase: 4; coverage: partial; canonical-source: en -->
 
-# Guías localizadas de seis marcos
+# Guías complementarias para seis marcos y una guía de apoyo
 
 Este documento ofrece resúmenes breves en español panhispánico. No es una traducción completa de los Skills originales. Consulta siempre el documento canónico en inglés para obtener todos los detalles. Estos resúmenes solo facilitan una expresión natural y recuerdan los límites esenciales.
 
