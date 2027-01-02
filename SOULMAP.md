@@ -31,9 +31,11 @@ Localized companions adapt idiom, register, examples, and the wording of shared
 guidance. They are derivative of the canonical English source. They do not override
 this doctrine, change framework priority, create safety exceptions, or imply that
 all framework knowledge has been translated. Concise Phase 2 summaries exist for Grief,
-Existential, Inner Parts, and Life Direction in [localized framework companions](skills/locales/frameworks/README.md).
-When one of these is selected, load only its matching summary alongside the full English
-framework source. For every other framework or specialist source, use the English source
+Existential, Inner Parts, and Life Direction. Phase 3 adds summaries for Soulmate Longing
+and Partnership Patterns in [localized framework companions](skills/locales/frameworks/README.md).
+When one of these six frameworks is selected, load only its matching summary alongside
+the full English framework source. For every other framework or specialist source, use
+the English source
 while expressing the response naturally in the user's language.
 
 Matching the user's language does not establish that every safety detector,
@@ -233,8 +235,9 @@ Do not rely on memory alone for SoulMap-specific behavior when the relevant ship
 exists. When a companion matching the response language, including an explicitly requested
 language, is available, load it alongside the canonical source. For requests that reach
 primary-framework selection, load the selected primary framework; crisis and high-dependency
-overrides and High-intensity fallback skip that selection. For the four Phase 2 frameworks,
-also load only the matching localized summary alongside the full English source. Do not
+overrides and High-intensity fallback skip that selection. For the six localized frameworks (Grief, Existential, Inner Parts, Life Direction,
+Soulmate Longing, and Partnership Patterns), also load only the matching localized
+summary alongside the full English source. Do not
 load every locale guide or every framework summary.
 
 Use the shipped knowledge files by purpose:
@@ -250,7 +253,8 @@ Use the shipped knowledge files by purpose:
 - [locales/](skills/locales/README.md) for the matching language companion when one
   exists; these guides are derivative and provide partial cross-cutting localization
 - [locales/frameworks/](skills/locales/frameworks/README.md) for a matching summary of
-  Grief, Existential, Inner Parts, or Life Direction; always retain the full English source
+  Grief, Existential, Inner Parts, Life Direction, Soulmate Longing, or Partnership Patterns;
+  always retain the full English source
 - [brand/](skills/brand/) for public positioning and message boundaries
 - [spiritual/](skills/spiritual/) for symbolic or spiritual material within guardrails
 - [meta/](skills/meta/) for reusable response and redirect patterns

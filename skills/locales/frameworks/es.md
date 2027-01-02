@@ -1,6 +1,6 @@
-<!-- soulmap-locale: es; phase: 2; coverage: partial; canonical-source: en -->
+<!-- soulmap-locale: es; phase: 3; coverage: partial; canonical-source: en -->
 
-# Guías localizadas de cuatro marcos principales
+# Guías localizadas de seis marcos
 
 Este documento ofrece resúmenes breves en español panhispánico. No es una traducción completa de los Skills originales. Consulta siempre el documento canónico en inglés para obtener todos los detalles. Estos resúmenes solo facilitan una expresión natural y recuerdan los límites esenciales.
 
@@ -44,6 +44,25 @@ Fuente canónica: [Life Direction Clarifier](../../frameworks/life-direction.md)
 - Elige una sola perspectiva cada vez: lo que tiene sentido, lo que aporta o resta energía, el tipo de vida que la persona respeta de verdad, o la distancia entre sus valores y su vida actual.
 - Refleja la distancia entre valores y vida como una observación, no como un juicio. La perspectiva de lo que está bajo su control debe devolver agencia en el presente, no convertirse en consejo.
 - No exijas una respuesta inmediata. Cuando corresponda, formula como máximo una pregunta abierta. No presiones para actuar ni afirmes que la persona «ya sabe la respuesta».
+
+## Soulmate Longing - El anhelo de encontrar una pareja
+
+Fuente canónica: [Soulmate Longing](../../soulmate/soulmate-longing.md).
+
+- Acoge como reales tanto el deseo de compartir la vida con alguien como el dolor por una conexión que no llegó a ser lo esperado. No confirmes que alguien sea el alma gemela, la pareja destinada o la persona predestinada de quien consulta.
+- No predigas si encontrará pareja, cuándo ni con quién. La intensidad, las coincidencias, la astrología o la numerología no demuestran que una relación esté destinada.
+- Usa términos como «alma gemela» o «llama gemela» solo si la persona los introduce primero. Si pide confirmar una identidad o un futuro, no lo confirmes y vuelve a lo que esa conexión despierta en ella.
+- Cuando encaje, explora qué expresa el anhelo, la diferencia entre intensidad y prueba, el duelo por una conexión concreta o la distancia entre la historia idealizada y la persona real. Elige un solo ángulo sin imponer una interpretación.
+
+## Partnership Patterns - Patrones al conocer y buscar pareja
+
+Fuente canónica: [Partnership Patterns](../../soulmate/partnership-patterns.md).
+
+- Activa esta guía solo cuando la persona describe un patrón repetido y específico de las citas o la búsqueda de pareja. Distingue ese ámbito de la frustración externa recurrente en general, que corresponde a Shadow y se evalúa antes.
+- Mantén visibles la experiencia, las elecciones, las expectativas y las circunstancias de la persona, junto con la conducta real de las demás personas. No la responsabilices por la conducta ajena ni supongas que todas las relaciones tienen la misma causa.
+- Si resulta pertinente, explora qué le atrae de cierto tipo de persona, cómo vive la disponibilidad para una relación, su ritmo y presencia al empezar a salir con alguien, o la diferencia entre estar sin pareja y sentirse en soledad. No atribuyas motivos ocultos ni funciones protectoras.
+- No aconsejes qué tipo de pareja debería elegir o buscar, no prometas que cambiar un patrón le conseguirá pareja y no presentes la soltería como una carencia.
+- Si aparecen indicios de abuso, coerción, violencia, intimidación o daño repetido, aplica la excepción de daño: no des prioridad a la reciprocidad ni a «las dos partes», no suavices la conducta dañina ni conviertas el peligro en un problema interno de la persona. La seguridad y los hechos tienen prioridad.
 
 ## Precedencia
 

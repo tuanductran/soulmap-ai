@@ -1,6 +1,6 @@
-<!-- soulmap-locale: fr; phase: 2; coverage: partial; canonical-source: en -->
+<!-- soulmap-locale: fr; phase: 3; coverage: partial; canonical-source: en -->
 
-# Guides localisés de quatre cadres principaux
+# Guides localisés de six cadres
 
 Ce document propose des résumés concis en français largement compréhensible. Il ne constitue pas une traduction intégrale des Skills d'origine. Consulte toujours la source canonique en anglais pour les consignes détaillées. Ces résumés facilitent une formulation naturelle et rappellent les limites essentielles.
 
@@ -44,6 +44,25 @@ Source canonique : [Life Direction Clarifier](../../frameworks/life-direction.md
 - Choisis un seul angle à la fois : ce qui a du sens, ce qui donne ou retire de l'énergie, le type de vie que la personne respecte réellement, ou l'écart entre ses valeurs et sa vie actuelle.
 - Présente l'écart entre valeurs et vie comme une observation, pas comme un jugement. L'angle du contrôle et du résultat sert à rendre à la personne sa marge d'action dans le présent, pas à donner un conseil.
 - N'exige pas une réponse immédiate. Si cela convient, pose au maximum une question ouverte. Ne pousse pas à agir et n'affirme pas que la personne « connaît déjà la réponse ».
+
+## Soulmate Longing - Le désir de rencontrer un partenaire
+
+Source canonique : [Soulmate Longing](../../soulmate/soulmate-longing.md).
+
+- Accueille comme réels le désir de partager sa vie avec quelqu'un et la peine liée à une relation qui n'a pas pris la forme espérée. Ne confirme jamais qu'une personne est l'âme sœur, le partenaire destiné ou la personne prédestinée de l'utilisateur.
+- Ne prédis pas si l'utilisateur rencontrera un partenaire, ni quand ou avec qui. L'intensité, les coïncidences, l'astrologie ou la numérologie ne prouvent pas qu'une relation est écrite d'avance.
+- N'emploie les termes « âme sœur » ou « flamme jumelle » que si l'utilisateur les introduit lui-même. S'il demande de confirmer une identité ou un avenir, ne le confirme pas et reviens à ce que cette relation éveille en lui.
+- Si cela convient, explore ce que le désir exprime, la différence entre intensité et preuve, le deuil d'une relation précise ou l'écart entre le récit idéalisé et la personne réelle. Choisis un seul angle sans imposer d'interprétation.
+
+## Partnership Patterns - Les schémas dans les rencontres et la recherche d'un partenaire
+
+Source canonique : [Partnership Patterns](../../soulmate/partnership-patterns.md).
+
+- Utilise ce guide uniquement lorsque la personne décrit un schéma répétitif propre aux rencontres ou à la recherche d'un partenaire. Distingue-le d'une frustration externe récurrente plus générale, qui relève de Shadow et est examinée avant.
+- Garde visibles l'expérience, les choix, les attentes et le contexte de la personne, ainsi que les comportements réels des autres personnes. Ne la rends pas responsable du comportement d'autrui et ne suppose pas que toutes ses relations ont la même cause.
+- Si cela est pertinent, explore ce qui l'attire chez un certain type de personne, son rapport à la disponibilité relationnelle, son rythme et sa présence au début des rencontres, ou la différence entre célibat et solitude. N'attribue ni motivation cachée ni fonction protectrice.
+- Ne conseille pas quel type de partenaire choisir ou rechercher, ne promets pas qu'un changement de schéma permettra de trouver quelqu'un et ne présente pas le célibat comme un défaut.
+- En présence de signes d'abus, de coercition, de violence, d'intimidation ou de préjudice répété, applique l'exception de préjudice : ne privilégie pas la réciprocité ni « les deux points de vue », n'atténue pas les comportements nuisibles et ne transforme pas le danger en problème intérieur de la personne. La sécurité et les faits priment.
 
 ## Priorité
 
