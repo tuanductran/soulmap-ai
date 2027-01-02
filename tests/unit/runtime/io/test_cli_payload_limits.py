@@ -72,9 +72,12 @@ def test_read_stdin_json_reads_only_up_to_limit_plus_one_character(
     stream = _TrackingStringIO('{"a":"' + ("x" * 100_000) + '"}')
     monkeypatch.setattr("sys.stdin", stream)
 
-    with pytest.raises(ValueError, match=r"Input too large"):
+    with pytest.raises(
+        ValueError, match=r"Input exceeds the configured size limit"
+    ) as error:
         read_stdin_json()
 
+    assert "11 bytes" not in str(error.value)
     assert stream.read_sizes
     assert all(0 < size <= 11 for size in stream.read_sizes)
     assert sum(stream.read_sizes) <= 11
