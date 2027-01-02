@@ -10,7 +10,11 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Literal, TypedDict
 
-from soulmap.runtime.io.cli_payload import parse_json_value, require_message_list
+from soulmap.runtime.io.cli_payload import (
+    parse_json_value,
+    read_stdin_text,
+    require_message_list,
+)
 from soulmap.runtime.io.text_normalization import normalize_message_text
 from soulmap.runtime.knowledge.keyword_lists import (
     load_key_value_table,
@@ -430,7 +434,7 @@ def analyze_dependency(
 
 if __name__ == "__main__":
     try:
-        raw = sys.stdin.read().strip()
+        raw = read_stdin_text(strip=True)
         if not raw:
             print(
                 json.dumps(
