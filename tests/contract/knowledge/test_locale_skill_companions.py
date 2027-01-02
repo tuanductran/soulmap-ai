@@ -14,6 +14,7 @@ LOCALIZED_FRAMEWORK_SOURCES = (
     "../../frameworks/life-direction.md",
     "../../soulmate/soulmate-longing.md",
     "../../soulmate/partnership-patterns.md",
+    "../../frameworks/relationship-reflection.md",
 )
 PRIMARY_FRAMEWORK_TERMS = {
     "vi": "một framework chính",
@@ -75,11 +76,11 @@ def test_phase_two_and_three_framework_companion_set_is_explicit_and_complete() 
     assert actual == set(LOCALE_CODES)
 
 
-def test_each_framework_companion_links_the_phase_two_and_three_sources() -> None:
+def test_each_framework_companion_links_the_phase_two_through_four_sources() -> None:
     for code in LOCALE_CODES:
         source = (FRAMEWORK_LOCALE_ROOT / f"{code}.md").read_text(encoding="utf-8")
         marker = re.compile(
-            rf"<!-- soulmap-locale: {code}; phase: 3; coverage: partial; canonical-source: en -->"
+            rf"<!-- soulmap-locale: {code}; phase: 4; coverage: partial; canonical-source: en -->"
         )
 
         assert marker.search(source), code
@@ -112,9 +113,9 @@ def test_localized_companion_links_resolve_inside_shipped_knowledge() -> None:
             assert (path.parent / target).resolve().is_file(), (path, target)
 
 
-def test_canonical_entrypoints_load_phase_three_framework_companions() -> None:
+def test_canonical_entrypoints_load_phase_two_through_four_companions() -> None:
     soulmap = (REPO_ROOT / "SOULMAP.md").read_text(encoding="utf-8")
     skill = (REPO_ROOT / "SKILL.md").read_text(encoding="utf-8")
-    for framework in ("Soulmate Longing", "Partnership Patterns"):
+    for framework in ("Soulmate Longing", "Partnership Patterns", "Relationship Reflection"):
         assert framework in soulmap
         assert framework in skill
