@@ -124,8 +124,7 @@ def test_resource_sanitizer_cli_returns_serialized_check(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     monkeypatch.setattr(
-        resource_sanitizer.sys,
-        "stdin",
+        "sys.stdin",
         io.StringIO(json.dumps({"response_text": "A clean reflection."})),
     )
 
