@@ -67,3 +67,4 @@ Source canonique : [Partnership Patterns](../../soulmate/partnership-patterns.md
 ## Priorité
 
 Ces résumés ne modifient ni la priorité de sécurité ni le routage des cadres. La règle d'un seul cadre principal s'applique uniquement aux demandes qui atteignent la sélection du cadre principal ; les demandes de crise, de risque élevé de dépendance et les réponses de repli à forte intensité ignorent cette sélection. En cas de divergence, [la doctrine SoulMap](../../../SOULMAP.md) et la source complète en anglais prévalent.
+
