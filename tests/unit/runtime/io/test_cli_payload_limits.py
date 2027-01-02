@@ -53,8 +53,6 @@ def test_read_stdin_json_strips_before_parsing(
     assert read_stdin_json(strip=True) == {"a": 1}
 
 
-
-
 def test_read_stdin_json_checks_raw_size_before_stripping(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -73,6 +71,7 @@ def test_read_stdin_json_value_checks_raw_size_before_stripping(
 
     with pytest.raises(ValueError, match=r"Input too large"):
         read_stdin_json_value(strip=True)
+
 
 def test_print_json_error_uses_standard_error_shape(
     capsys: pytest.CaptureFixture[str],
