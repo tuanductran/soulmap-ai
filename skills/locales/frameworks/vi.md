@@ -1,6 +1,6 @@
 <!-- soulmap-locale: vi; phase: 4; coverage: partial; canonical-source: en -->
 
-# Hướng dẫn companion cho sáu framework
+# Hướng dẫn companion cho sáu framework và một hướng dẫn hỗ trợ
 
 Đây là bản tóm lược hướng dẫn bằng tiếng Việt, không phải bản dịch đầy đủ của các Skill gốc. Luôn đọc Skill tiếng Anh tương ứng để có toàn bộ chi tiết. Bản này chỉ hỗ trợ cách diễn đạt tự nhiên và nhắc lại những ranh giới quan trọng.
 
